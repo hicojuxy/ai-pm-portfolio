@@ -23,6 +23,9 @@ function quoteRouter(){
   function classify(text){
     const blocked=guard(text);
     if(blocked)return {choice:'hold',why:blocked,match:'',score:0};
+    return nearest(text);
+  }
+  function nearest(text){
     const target=grams(text);
     const matches=library.map(([choice,entries])=>{
       const scores=entries.map(e=>{let score=0;target.forEach((v,k)=>score+=v*(e.v.get(k)||0));return {choice,match:e.q,score};});
@@ -34,7 +37,7 @@ function quoteRouter(){
     return {choice,match:best.match,score:+best.score.toFixed(4),gap:+gap.toFixed(4),
       why:choice!=='hold'?'':unsure?'问题不够明确，请选一个要比较的指标。':'目前只支持算到手价、查降幅和找未纳入的报价。'};
   }
-  return {guard,classify,examples,threshold,margin};
+  return {guard,classify,nearest,examples,threshold,margin};
 }
 if(typeof module!=='undefined')module.exports=quoteRouter();
 if(typeof window!=='undefined')window.QuoteRouter=quoteRouter();
