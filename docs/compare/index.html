@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12313d">
+<meta name="description" content="比到手。把跨境商品报价放在同一条件下核对，比较含运费单价、两次标价差异和不可比原因。查看工具调用与误判记录。">
+<title>比到手 · 跨境商品比价助手</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="../labelproof/core.js"></script><script defer src="offers.js"></script><script defer src="calc.js"></script>
+<script defer src="router.js"></script><script defer src="suggest.js"></script>
+<script defer src="policy.js"></script><script defer src="results.js"></script>
+<script defer src="followup.js"></script><script defer src="desk.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap head">
+  <a class="brand" href="#desk"><img src="mark.svg" width="35" height="35" alt="">比到手<span>跨境商品比价助手</span></a>
+  <nav aria-label="工作区"><a href="#desk">报价台</a><a href="#review">工具评测</a></nav>
+  <a class="back" href="../index.html#compare">← <span>AI 产品经理</span>作品集</a>
+</div></header>
+<main class="wrap"><noscript>比较报价需要本地 JavaScript，或<a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/compare">阅读产品案例</a>。</noscript>
+<section id="desk">
+  <div class="heading">
+    <div><div class="kicker" id="dataset">模拟报价　/　12 个渠道</div><h1>哪家到手更便宜？</h1></div>
+    <div class="tools"><button id="reset" class="bare">重置示例</button><button class="btn light" id="manage">管理报价</button><button class="btn deep" id="save">导出核对单 ↓</button></div>
+  </div>
+  <div class="work">
+    <div class="main-card">
+      <div class="product"><img id="bottle" src="../assets/labelproof.webp" alt="虚构商品示例"><div><span id="model"></span><small id="sku"></small></div><button id="editTarget">编辑目标</button></div>
+      <div class="score"><div id="summaryTitle">最低含运费单价</div><div class="large" id="price" aria-live="polite">—</div><b id="winner"></b></div>
+      <p id="insight"></p>
+    </div>
+    <section class="panel prompt" aria-labelledby="ask-title">
+      <div class="line"><h2 id="ask-title">你想核对什么？</h2><a class="muted-link" href="#review">为什么要确认 →</a></div>
+      <form id="askForm"><input id="ask" aria-label="输入要核对的问题" maxlength="320" autocomplete="off" placeholder="例如，哪家比上次降得最多？" required><button class="btn deep">识别意图</button></form>
+      <div class="suggestions" id="examples"><button>哪家到手便宜？</button><button>谁的降幅最大？</button><button>哪些被排除了？</button></div>
+      <div id="plan" role="status"><div><b id="planHead">先选工具，再算金额</b><p id="planBody">浏览器使用本地规则推荐工具。你也可以直接点击下面的三种查询。不会替你购买、改价或通知他人。</p></div><button id="confirm" class="btn deep" hidden>确认查询</button></div>
+    </section>
+  </div>
+  <div class="bar">
+    <div class="choices">
+      <label><input type="checkbox" id="member"><span>使用会员券</span></label>
+      <label><input type="checkbox" id="allowPacks"><span>多件装折算单瓶</span></label>
+      <label>时效<select id="hours"><option value="12">12 小时</option><option value="24">24 小时</option><option value="48">48 小时</option><option value="72">72 小时</option></select></label>
+    </div>
+    <button id="editRates" class="bare">汇率假设</button>
+  </div>
+  <div class="panel ledger">
+    <div class="switches" role="group" aria-label="选择核对工具">
+      <button data-choice="lowest">到手单价 <b id="countLowest"></b></button>
+      <button data-choice="drop">降价记录 <b id="countDrop"></b></button>
+      <button data-choice="audit">排除原因 <b id="countAudit"></b></button>
+    </div>
+    <div class="tableHead" id="tableHead"></div>
+    <div id="records"></div>
+    <p class="ledgerNote" id="ledgerNote"></p>
+  </div>
+  <details class="scope"><summary>怎么算出这个价格？</summary><p>每瓶人民币价 =（整包标价 + 单包运费 − 适用会员券）× 人民币换算率 ÷ 包装件数。假设标价已经含税，同一目的地，一次购买一包，会员已具备资格。示例汇率只是演示参数。多件装须支付整包总额。现价按未取整金额排序，页面金额保留两位小数。</p>
+  <p>「降价记录」把同一条报价的上次标价按本次汇率、运费和券重算，以两次显示的单瓶价格相减，比较降额。未保存上次标价或当时标价小于所用优惠时不参与。它不能还原历史结账单，也不预测未来价格。</p>
+  <p>可比条件包括已核实型号、单瓶容量、颜色、包装件数、在库、时效和明确的运费。未知运费与包邮分开处理。管理报价支持导入或保存 JSON 快照。所有操作仅限本页，刷新后恢复模拟数据。</p></details>
+</section>
+<section id="review" hidden>
+  <div class="heading"><div><div class="kicker">工具选择实验　/　两组构造题</div><h1>最低价，还是降得最多？</h1></div>
+    <a class="btn light" href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/compare/eval">样本和调用记录 ↗</a></div>
+  <div class="panel overview">
+    <div class="line"><h2>先把任务选对</h2><div class="pills" role="group" aria-label="切换评测集"><button data-set="first">首轮 32 题</button><button data-set="next">新题 24 道</button></div></div>
+    <p class="subtitle" id="explain"></p>
+    <div id="scores"></div>
+    <p class="small">任务分为现价、降价、排除与澄清四类。问错了指标、该查却没查、不该查却建议了工具，分别计错一次。浏览器不加载大模型。Qwen 一栏来自本机实测。</p>
+  </div>
+  <div class="panel examples">
+    <div class="line"><h2>逐条回看</h2><select id="pick" aria-label="选择测试题"></select></div>
+    <h3 id="question"></h3><p id="gold"></p>
+    <div id="answers"></div>
+    <p class="note" id="why"></p>
+    <div class="tools"><button id="again" class="btn deep">带到报价台重试 →</button><a class="muted-link" href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/projects/compare/eval/mcp-traces.json">查看本地模型与 MCP 调用 ↗</a></div>
+  </div>
+  <div class="panel lesson"><h2>为什么把计算和选工具分开？</h2><p>首轮 Qwen 把八道查降幅的问题全部交给了最低价工具。按默认样例，澄河百货现价最低，海岬商店却降得最多。选错工具后，每步计算都可能是对的，结论仍会误导运营。</p>
+  <p>复盘后增加了明确词语的优先级，并用第二组题检查。新题 V19 要求外发，仍被建议查最低价。网页另加外发拦截，保存原始错误。模型和规则都没有操作店铺的权限。</p></div>
+</section>
+</main>
+<footer><div class="wrap"><span>hicojuxy　/　个人产品实验</span><div><a href="demo.mp4">看 42 秒录屏</a><a href="../labelproof/index.html">先核对包装 →</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/compare">产品文档与本地 Agent ↗</a></div></div></footer>
+<dialog id="manager"><div class="dhead"><h2>管理报价</h2><button class="bare close">关闭</button></div>
+  <div class="toolbar"><button class="btn deep" id="add">添加报价</button><button class="btn light" id="snapshot">保存 JSON 快照</button>
+    <label class="btn light file">导入快照<input type="file" id="load" accept=".json,application/json"></label>
+    <label class="btn light file">导入对版核对单<input type="file" id="evidence" accept=".json,application/json"></label></div>
+  <p class="small">快照会替换本页数据，请先保存。限 1–200 条，UTF-8 JSON，最大 500 KB。也可从<a class="muted-link" href="../labelproof/index.html" target="_blank" rel="noopener">「对版」</a>导入已确认的包装规格，另填型号、渠道和金额。</p>
+  <p id="importStatus" role="status"></p><div id="listing"></div>
+</dialog>
+<dialog id="editor"><form id="editForm">
+  <div class="dhead"><h2 id="editName"></h2><button type="button" class="bare close">取消</button></div>
+  <div id="inputs"></div><p id="editHint" class="small"></p><p id="validation" role="alert"></p>
+  <div class="line"><button type="button" class="danger" id="remove" hidden>移除这条报价</button><button class="btn deep" id="commit">保存并重算</button></div>
+</form></dialog>
+<div id="toast" role="status"></div></body></html>
