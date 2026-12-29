@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103d35">
+<title>知识库试点测算 · hicojuxy</title>
+<meta name="description" content="支持团队引入版本问答工具后，节省的可利用工时能否覆盖抽查、返工、运行费和固定成本？一个可调整假设的本地试算器。">
+<link rel="icon" href="assets/punpun.svg"><link rel="stylesheet" href="style.css">
+<style>
+.intro{background:var(--green);padding:36px 0 41px;color:var(--paper)}
+.intro h1{font-size:clamp(29px,3.5vw,46px);line-height:1.36;margin:10px 0 12px;letter-spacing:-.04em;text-wrap:balance}
+.intro p{color:#d9eee4;font-size:16px}.calculator{display:grid;grid-template-columns:1.35fr 1fr;gap:52px;padding:46px 0;align-items:start}
+h2{font-size:21px;letter-spacing:-.02em}.heading,.presets,.row,.metric{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.presets{justify-content:flex-start;flex-wrap:wrap;margin:20px 0 13px}.presets button{font-size:14px;font-weight:550;padding:8px 13px;background:#e7eee2;color:#165841;border:1px solid #afc5b2;border-radius:7px}
+.presets button[aria-pressed="true"]{color:#fff;background:#134738}
+.row{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row label{flex:1}.row span{width:52px;font-size:13px;color:var(--muted)}
+input{width:113px;max-width:32%;text-align:right;padding:7px 10px;border:1px solid #a5b9ae;background:#fffef9;border-radius:6px;font:500 16px/1.5 var(--mono)}
+input:invalid{box-shadow:0 0 0 2px #ba511d}
+.balance{position:sticky;top:24px}.total{font:700 43px/1.2 var(--mono);letter-spacing:-2.5px;margin:20px 0 9px;color:var(--accent);overflow-wrap:anywhere}.total.negative{color:#a1441f}.unit,.fine{font-size:14px;color:var(--muted)}
+.ledger{margin:18px 0;border-top:1px dashed var(--line);padding:10px 0;border-bottom:1px dashed var(--line)}
+.metric{padding:6px 0;font-size:14px}.metric b{font:600 16px/1.6 var(--mono);overflow-wrap:anywhere;text-align:right}
+.metric span{flex:0 0 auto}.fine{margin-top:18px}.fine a{text-decoration:underline;text-underline-offset:4px}
+.note{border-top:1px solid var(--line);padding:29px 0 62px}.note p{font-size:15px;color:var(--muted);margin:14px 0}
+.problem{background:#f9ecd9;color:#7c3211;padding:17px;margin:16px 0}
+.mobile-total{display:none}
+@media(max-width:920px){.calculator{gap:25px;grid-template-columns:1fr 1fr}.metric b{font-size:15px}}
+@media(max-width:740px){.calculator{grid-template-columns:1fr;padding:29px 0}.balance{position:static}.brand span{display:none}.row{font-size:14px}.row span{width:43px}.intro{padding:28px 0}.intro p{font-size:15px}.nav .pdf{font-size:13px}.total{font-size:37px}.presets{gap:7px}.presets button{font-size:13px;padding:7px 10px}.mobile-total{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin-top:17px;background:#daeadb;color:var(--green);padding:11px 14px;border-radius:6px;font-weight:600;font-size:14px}.mobile-total strong{font-family:var(--mono)}}
+</style>
+<script src="pilot.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/punpun.svg" width="38" height="36" alt=""><strong>hicojuxy</strong><span>AI 产品经理作品集</span></a><nav aria-label="导航"><a class="wide" href="review.html">发布评审台</a><a href="index.html#materials" class="pdf">← 返回作品集</a></nav></div></header>
+<main>
+<section class="intro"><div class="wrap"><div class="kicker">PILOT / 客服知识库</div><h1>省下的时间，能抵掉返工成本吗？</h1><p>用一条产品线的版本咨询做试算。所有初始值都是示例假设。输入在本页计算，不上传、不保存。</p></div></section>
+<div class="calculator wrap">
+  <section>
+    <div class="heading"><h2>试点假设</h2><button class="text-control" id="defaults" type="button">恢复示例 ↻</button></div>
+    <div class="presets" role="group" aria-label="情景预设"><button type="button" data-case="default" aria-pressed="true">基准示例</button><button type="button" data-case="busy" aria-pressed="false">工时难利用</button><button type="button" data-case="error" aria-pressed="false">返工增加</button></div>
+    <a href="#summary" class="mobile-total"><span>月度等值收益 ↓</span><strong id="mobileValue"></strong></a>
+    <div id="inputs"></div>
+    <p class="fine">平均节省按所有使用工具的适用工单计算，要包含无结果和转人工的耗时。常规确认成本算在平均节省里，额外抽查单独算。允许负节省，表示流程变慢。</p>
+  </section>
+  <section class="balance widget" id="summary">
+    <h2>月度等值收益</h2>
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <div id="values" aria-live="polite" aria-atomic="true">
+      <div class="total" id="net"></div>
+      <p class="unit" id="volume"></p>
+      <div class="ledger">
+        <div class="metric"><span>可利用的工时价值</span><b id="gross"></b></div>
+        <div class="metric"><span>额外抽查</span><b id="audit"></b></div>
+        <div class="metric"><span>错误返工</span><b id="mistakes"></b></div>
+        <div class="metric"><span>随用量变化的运行费</span><b id="variable"></b></div>
+        <div class="metric"><span>每月固定费</span><b id="fixed"></b></div>
+      </div>
+      <div class="metric"><span>每件辅助工单边际价值</span><b id="contribution"></b></div>
+      <div class="metric"><span>保本所需适用工单量</span><b id="minimum"></b></div>
+      <p class="takeaway" id="insight"></p>
+    </div>
+    <p class="fine">工时价值不等于现金收入。未计入严重事故、客户流失和合规风险，不能用正收益换取未经确认的发布。</p>
+    <div class="links"><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/research/pilot.md">读试点计划 ↗</a><a href="review.html">看质量门槛 →</a></div>
+  </section>
+</div>
+<section class="note wrap"><h2>计算方法</h2>
+<p>每件辅助工单的边际价值 =（可利用的节省分钟 − 抽查率 × 抽查分钟 − 增量返工率 × 返工分钟）× 每小时人工价值 ÷ 60 − 单件运行费。时间节省为正时乘以工时利用率。</p>
+<p>月度等值收益 = 月适用工单量 × 使用率 × 单件边际价值 − 月固定费。保本量按连续期望向上取整，只在边际价值、使用率均为正时计算非零保本量。若流程变慢，额外工时全额计入成本。</p>
+</section></main></body></html>

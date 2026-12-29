@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d35">
+<meta name="description" content="导入两版检索结果，检查每条引文和新出现的误返回，导出发布评审记录。内置 PatchLens 的 32 道真实对照题。">
+<title>检索发布评审台 · hicojuxy</title>
+<link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/review.html">
+<link rel="icon" href="assets/punpun.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="review.css">
+<script src="evidence.js" defer></script><script src="review.js" defer></script>
+</head>
+<body>
+<a href="#reviewList" class="skip">跳到逐题复核</a>
+<header class="mast" id="top">
+  <div class="wrap nav"><a href="index.html" class="brand"><img src="assets/punpun.svg" alt="" width="38" height="36"><strong>hicojuxy</strong><span>AI 产品经理作品集</span></a>
+   <nav aria-label="作品集导航"><a class="wide" href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/experiments/protocol.md">评测方案 ↗</a><a class="pdf" href="index.html#patchlens">← 返回作品集</a></nav>
+  </div>
+</header>
+<main>
+  <section class="worktop"><div class="wrap">
+    <div><div class="kicker" id="sourceName">PATCHLENS / 32 道自建题</div>
+    <h1>检索发布评审台</h1>
+    <p id="context">同一个故障，改成「哪版修好了」会漏答。把尾问删掉，找回的记录够可靠吗？</p></div>
+    <div class="actions"><button class="button honey" type="button" id="export">导出评审记录 ↓</button><button type="button" class="under" id="openImport" aria-expanded="false" aria-controls="importBox">导入我的样本</button></div>
+  </div></section>
+  <div class="wrap">
+    <section class="import-shell" id="importBox" hidden>
+      <h2>用自己的检索结果复核</h2>
+      <p>先下载样例 JSON，替换其中的问题、标注和两个版本的结果。文件只在当前页面内读取，不上传、不保存。请使用脱敏数据。</p>
+      <p>每题包含唯一编号、问题、组别、标准段落及关键短语。原版和候选版都填入首段编号与摘录，拒答填 null。至少保留两道有依据题、一道缺证题和一道普通题。最多 500 题，1.5 MB。</p>
+      <div class="import-actions"><a href="sample.json" class="more" download>下载样例 JSON</a><label for="upload">选择文件</label><input type="file" id="upload" accept=".json,application/json"><button type="button" class="text-control" id="restore">恢复内置数据</button></div>
+      <div id="uploadStatus" class="message" role="status"></div>
+    </section>
+    <noscript><p>此工具需要 JavaScript。请查看<a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/experiments">原始数据与文字结论</a>。</p></noscript>
+    <section class="workspace" aria-label="策略和评测结果">
+      <div class="assessment">
+        <div class="panel-title"><h2>原版与候选方案</h2><div class="switch" role="group" id="compareSwitch" aria-label="候选方案"><button type="button" aria-pressed="true" data-mode="B">B 删尾问</button><button type="button" aria-pressed="false" data-mode="C">C 再核对修复句</button></div></div>
+        <p class="explanation" id="description"></p>
+        <table aria-label="完整题集的原版和候选版结果"><thead><tr><th scope="col">指标</th><th scope="col">原版 A</th><th id="compTitle" scope="col">候选 B</th><th scope="col">变化</th></tr></thead><tbody id="performance"></tbody></table>
+        <div class="story" id="story" aria-live="polite"></div>
+      </div>
+      <aside class="checks">
+        <div class="panel-title"><h2>试用门槛</h2><span id="decision"></span></div>
+        <ul id="gate"></ul>
+        <p id="conclusion"></p>
+      </aside>
+    </section>
+    <details class="assumptions" id="sim">
+      <summary>换个业务场景，结论会变吗？<span>调整缺证比例和错误代价</span></summary>
+      <div class="model">
+        <div class="sliders">
+          <label for="share">缺少依据的提问占比 <output for="share" id="shareText">25%</output></label><input id="share" type="range" value="25" min="0" max="100" step="5">
+          <label for="cost">一次误返回相当于几次漏答 <output for="cost" id="costText">3 次</output></label><input id="cost" type="range" min="1" max="10" step="1" value="3">
+          <button id="resetWeights" type="button" class="text-control">恢复示例参数 ↻</button>
+        </div>
+        <div class="projection"><h3>每百次提问的加权损失</h3><div id="lossBars"></div><p id="lossText" role="status"></p></div>
+      </div>
+      <p class="fine">这里只代入假设。损失分 = 100 × [有依据占比 × 引文未命中率 + 缺证占比 × 误返回率 × 相对代价]。不计普通题。分数越低越好，不代表实际流量、收入或线上效果，也不改变预先设定的试用门槛。</p>
+    </details>
+    <section id="reviewList">
+      <div class="panel-title"><h2>逐题复核</h2><span id="itemCount" aria-live="polite"></span></div>
+      <div class="filters" id="filters" role="group" aria-label="筛选评测题">
+        <button type="button" data-filter="changed" aria-pressed="true">结果有变</button>
+        <button type="button" data-filter="risk" aria-pressed="false">新增误返回</button>
+        <button type="button" data-filter="gain" aria-pressed="false">找回的题</button>
+        <button type="button" data-filter="errors" aria-pressed="false">候选版未通过</button>
+        <button type="button" data-filter="all" aria-pressed="false">全部</button>
+        <input type="search" id="search" placeholder="查题号、问题或引文" aria-label="搜索题号、问题或引文">
+      </div>
+      <div id="rows"></div>
+    </section>
+    <section id="coverage">
+      <div class="panel-title"><h2>先查资料，再查检索</h2><span class="mono" id="covState">实验快照</span></div>
+      <p>用户问「最新版能用旧存档吗」时，要先确认问答库里的最新版，和作者发布的最新版是否一致。</p>
+      <div class="coverage-board">
+        <div><span>已覆盖的正式版本</span><strong id="covCount">14 / 15</strong></div>
+        <div><span>按发布时间最新</span><strong id="covPublished">v1.2.0</strong></div>
+        <div><span>其中最新已收录</span><strong id="covIndexed">v1.1.9</strong></div>
+      </div>
+      <p id="covMessage" class="takeaway" aria-live="polite"></p>
+      <div class="import-actions"><button type="button" class="button" id="recheck">重新核对公开版本</button><button type="button" class="text-control" id="oldCoverage">看实验快照</button><a class="more" href="https://github.com/hicojuxy/eu5-1261-releases/releases">查发布原文 ↗</a></div>
+      <div class="fine">点击核对时，浏览器只读取 GitHub 的公开发布列表和 PatchLens 的公开索引，不会发送导入的样本。排除草稿和预发布，只检查版本标签。实时结果不改变上方实验快照。</div>
+    </section>
+    <section class="fine sources">
+      <h2>如何判读</h2>
+      <p>有依据题要求首段编号一致，且展示的摘录包含标注短语。缺证题要求不返回结果。普通题比较两版首段编号和摘录是否一致。关键词命中不保证语义充分，发布前还要人工复核。</p>
+      <p id="sourceFoot">内置样本是针对性构造的版本追问题，与原来的 54 道开发题分开计算。A、B 均在启用 BGE 的公开页面采集。C 只对 B 的候选段做本地筛选。这里回放已保存的结果，不调用模型。</p>
+      <p><a class="more" href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/experiments">评测代码与记录 ↗</a>　<a class="more" href="examples/retrieval.html">历史 54 题</a>　<a class="more" href="index.html">返回作品集</a></p>
+    </section>
+  </div>
+</main>
+</body></html>
