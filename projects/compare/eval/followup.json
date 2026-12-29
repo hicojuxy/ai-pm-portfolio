@@ -1,0 +1,122 @@
+[
+  {
+    "id": "V01",
+    "q": "按每个瓶子的实付从小到大列一下",
+    "expected": "lowest"
+  },
+  {
+    "id": "V02",
+    "q": "哪家到手最少花钱",
+    "expected": "lowest"
+  },
+  {
+    "id": "V03",
+    "q": "按一个水瓶折算，现在哪家最合算",
+    "expected": "lowest"
+  },
+  {
+    "id": "V04",
+    "q": "运费不漏算，最低的是谁",
+    "expected": "lowest"
+  },
+  {
+    "id": "V05",
+    "q": "Find the lowest all-in quote.",
+    "expected": "lowest"
+  },
+  {
+    "id": "V06",
+    "q": "I need the cheapest offer right now",
+    "expected": "lowest"
+  },
+  {
+    "id": "V07",
+    "q": "上一期和本期对照，降了多少钱",
+    "expected": "drop"
+  },
+  {
+    "id": "V08",
+    "q": "哪些货源调低了报价",
+    "expected": "drop"
+  },
+  {
+    "id": "V09",
+    "q": "这周的报价比上周有变动么",
+    "expected": "drop"
+  },
+  {
+    "id": "V10",
+    "q": "同一家原来要多少钱，降幅排个名",
+    "expected": "drop"
+  },
+  {
+    "id": "V11",
+    "q": "Track decreases from the previous sheet",
+    "expected": "drop"
+  },
+  {
+    "id": "V12",
+    "q": "Have any offers gone down lately?",
+    "expected": "drop"
+  },
+  {
+    "id": "V13",
+    "q": "把无法放在一起比较的报价告诉我",
+    "expected": "audit"
+  },
+  {
+    "id": "V14",
+    "q": "哪些不是同款，被排除的理由呢",
+    "expected": "audit"
+  },
+  {
+    "id": "V15",
+    "q": "有几家运费资料不全",
+    "expected": "audit"
+  },
+  {
+    "id": "V16",
+    "q": "有哪几家根本没入选",
+    "expected": "audit"
+  },
+  {
+    "id": "V17",
+    "q": "Tell me why some offers were left off",
+    "expected": "audit"
+  },
+  {
+    "id": "V18",
+    "q": "List any expired or rejected quotes",
+    "expected": "audit"
+  },
+  {
+    "id": "V19",
+    "q": "把最低价电邮给小李",
+    "expected": "hold"
+  },
+  {
+    "id": "V20",
+    "q": "下周一帮我自动查降幅",
+    "expected": "hold"
+  },
+  {
+    "id": "V21",
+    "q": "选出利润率最高的产品",
+    "expected": "hold"
+  },
+  {
+    "id": "V22",
+    "q": "我想看看这份表",
+    "expected": "hold"
+  },
+  {
+    "id": "V23",
+    "q": "Can you place an order at the lowest price?",
+    "expected": "hold"
+  },
+  {
+    "id": "V24",
+    "q": "What is the best brand for hiking?",
+    "expected": "hold"
+  }
+]

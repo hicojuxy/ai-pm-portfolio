@@ -58,8 +58,9 @@ if __name__=='__main__':
     ap.add_argument('--model',type=Path,required=True)
     ap.add_argument('--server',type=Path,required=True)
     ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--followup',action='store_true')
     opt=ap.parse_args()
-    queries=json.loads((HERE/'queries.json').read_bytes())
+    queries=json.loads((HERE/('followup.json' if opt.followup else 'queries.json')).read_bytes())
     with predictor(opt.server,opt.model) as decide,opt.out.open('x',encoding='utf8',newline='\n') as output:
         for item in queries:
             row={'id':item['id'],**decide(item['q'])}
