@@ -34,7 +34,7 @@ A server can finish a request after spending the output budget on reasoning alon
 
 ## How I would validate the next release
 
-- [Research plan](research/discovery.md) — ask players to make a save-game decision and point to the evidence.
+- [Four-task prototype](https://hicojuxy.github.io/ai-pm-portfolio/study.html) and [research plan](research/discovery.md) — ask players to make a save-game decision and point to the evidence.
 - [SQLite exercise](analytics/) — verify a task-success metric against 42 synthetic events, including retries and incomplete sessions.
 - [Pilot calculator](https://hicojuxy.github.io/ai-pm-portfolio/pilot.html) — vary rework, adoption and recoverable time before deciding whether to expand a trial.
 

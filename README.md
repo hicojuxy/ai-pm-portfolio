@@ -36,7 +36,7 @@
 
 | 我想确认的问题 | 可以核对的材料 |
 |---|---|
-| 先补数据、改善展示，还是做摘要？ | [三种替代方案与待执行的用户研究](research/discovery.md) |
+| 玩家能否依据公告判断旧存档怎么用？ | [亲手做四个任务](https://hicojuxy.github.io/ai-pm-portfolio/study.html) · [三种替代方案与访谈计划](research/discovery.md) |
 | 原文打开率上升，判断也更准确了吗？ | [指标定义、42 行合成事件与 SQLite 验算](analytics/) |
 | 两个渠道、16 行报名记录，能确认多少人报名？ | [逐项处理冲突和重复记录的模拟演示](https://hicojuxy.github.io/ai-pm-portfolio/examples/registration.html) |
 | 节省的时间能覆盖复核和返工吗？ | [修改假设，重算保本点](https://hicojuxy.github.io/ai-pm-portfolio/pilot.html) · [试点与退出条件](research/pilot.md) |

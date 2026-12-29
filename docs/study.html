@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d35">
+<meta name="description" content="用四个玩家问题，体验一次知识库可用性测试。根据公告作出判断并指出依据，完成后再看错在哪里。">
+<title>能沿用旧存档吗？ · PatchLens 任务测试</title>
+<link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/study.html">
+<link rel="icon" href="assets/punpun.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="study.css">
+<script src="evidence.js" defer></script><script src="study.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap nav"><a href="index.html" class="brand"><img src="assets/punpun.svg" width="38" height="36" alt=""><strong>hicojuxy</strong><span>任务测试</span></a>
+<nav><a href="index.html#materials" class="pdf">← 作品集</a></nav></div></header>
+<main>
+<section id="welcome">
+  <div class="hero"><div class="wrap launch">
+    <div><div class="kicker"><i></i> PATCHLENS　/　可用性测试原型</div>
+      <h1 id="welcomeTitle" tabindex="-1">这份旧存档，<br>还能接着玩吗<em>？</em></h1>
+      <p>朋友装了一个游戏模组，更新后不知道要不要重新开始。请依据提供的资料作答，选出你会拿给朋友看的依据。</p>
+      <button class="button honey" id="begin">开始 4 个任务 <span>→</span></button>
+    </div>
+    <div class="brief"><span class="mono">体验说明</span>
+      <ol><li>无需玩过这款游戏。把「战役」理解为一局游戏，「存档」是已保存的进度。</li>
+      <li>每题以 5 分钟内首次判断和依据都正确为通过。可以跳过，超时仍可提交。最后统一看答案。</li>
+      <li>每题记录首次提交、依据、把握程度和耗时。可随时清空退出。</li></ol>
+      <p>仅在此页内存中处理。无需登录，不采集姓名、存档或联系方式。只有主动下载才会生成记录文件。</p>
+    </div>
+  </div></div>
+  <div class="wrap backstage">
+    <details id="moderator"><summary>主持人设置　·　切换版式或单题</summary>
+      <p>自己体验可以直接开始。若要比较两种版式，事先把不同参与者分配到相同单题的 A 或 B。两版使用同一份原文，B 将条件分行标示。整组练习会重复接触同一公告，适合寻找理解障碍。</p>
+      <div class="config"><label>呈现方式<select id="layout"><option value="A">A　连续原文</option><option value="B">B　按改动分行</option></select></label>
+      <label>测试任务<select id="single"><option value="all">完整练习 · 4 题</option><option value="freeze">01　地区总册</option><option value="culture">02　南宋文化</option><option value="audio">03　音频问题</option><option value="cover">04　版本范围</option></select></label></div>
+      <a id="sessionLink" class="sub" href="study.html">用此设置打开独立页面 ↗</a>
+      <p class="note">开始前说明用途并取得参与者同意。保存与分享结果由参与者决定。正式研究还需独立分组和样本计划。</p>
+    </details>
+  </div>
+</section>
+<section id="trial" hidden>
+  <div class="questionbar"><div class="wrap">
+    <div class="progress"><span id="number" class="mono"></span><button id="quit">退出并清空</button></div>
+    <h2 id="prompt" tabindex="-1"></h2>
+  </div></div>
+  <div class="wrap two">
+    <article>
+      <div class="label">公告资料 <i></i> 实验快照</div>
+      <div id="evidence"></div>
+      <details id="context"><summary>查看实验快照的版本清单</summary><p id="tags" class="note"></p></details>
+    </article>
+    <form id="form">
+      <p class="brief-question" id="reminder"></p>
+      <fieldset><legend>你的判断</legend><div id="answers" class="stack"></div></fieldset>
+      <fieldset><legend>最能解释你判断的依据</legend><p class="note">如果资料不足，选最能说明缺口的一项。</p><div id="citations" class="stack"></div></fieldset>
+      <fieldset><legend>有多大把握？<small>可选</small></legend><div id="confidence" class="scale"></div><div class="captions note"><span>拿不准</span><span>很确定</span></div></fieldset>
+      <div id="warning" role="status"></div>
+      <div class="actions"><button class="button" id="confirm" type="submit">提交并继续</button><button type="button" id="skip">跳过此题</button></div>
+    </form>
+  </div>
+</section>
+<section id="finish" hidden>
+  <div class="questionbar"><div class="wrap">
+    <div class="kicker">本次练习　/　仅保留在当前页面</div><h2 id="result" tabindex="-1"></h2>
+    <p id="summary"></p>
+    <div class="actions"><button class="button honey" id="save">下载本次记录 JSON ↓</button><button id="again">清空并重新开始</button></div>
+  </div></div>
+  <div class="wrap recap">
+    <h2>逐题看依据</h2><div id="outcomes"></div>
+    <article class="learn"><h3>如果下一步要做产品决策</h3>
+      <p>结论对、依据错，仍有误用同版其他条件的风险。优先复盘「很确定却选错」的题，看用户把哪句话套到了哪个对象上。如果资料范围题反复出错，再单独验证版本提示的位置。</p>
+      <p>这页给出个人练习结果。没有上传答案，也没有开展线上 A/B 试验。测试开始前读过案例的人可能已经知道答案。</p>
+      <div class="links"><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/research/discovery.md">研究设计</a><a href="review.html#coverage">核对公开版本</a><a href="index.html#patchlens">返回案例</a></div>
+    </article>
+  </div>
+</section>
+<noscript><div class="wrap">此页需要 JavaScript。可直接查看<a href="portfolio.pdf">作品集 PDF</a>。</div></noscript>
+</main>
+</body></html>

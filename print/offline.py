@@ -21,6 +21,7 @@ ARTICLES = {
     "research/pilot.md": "08　试点与成本",
 }
 PUBLIC = ["index.html", "review.html", "pilot.html", "portfolio.pdf", "home.js",
+          "study.html", "study.css", "study.js",
           "review.js", "pilot.js", "evidence.js", "style.css", "review.css", "sample.json",
           "examples/registration.html", "examples/handover.html", "examples/retrieval.html",
           "examples/LICENSE-Atuan.txt"]
@@ -108,7 +109,7 @@ def build():
     FILES.clear()
     for name in PUBLIC:
         file = DOCS / name
-        if name in ("index.html", "pilot.html", "review.html"):
+        if name in ("index.html", "pilot.html", "review.html", "study.html"):
             page = translate(file.read_text(encoding="utf-8"))
             page = re.sub(r'<a [^>]*href="offline.zip"[^>]*>[^<]+</a>',
                           '<a class="under" href="notes/index.html">阅读八份离线资料 →</a>', page)
@@ -153,7 +154,7 @@ def build():
         for url in re.findall(r'(?:src|href)="([^"]+)"', content.decode("utf8")):
             if url.startswith(("#", "https:", "mailto:", "data:", "http:")):
                 continue
-            local = path.normpath(path.join(path.dirname(name), url.split("#",1)[0]))
+            local = path.normpath(path.join(path.dirname(name), url.split("#",1)[0].split("?",1)[0]))
             assert local in FILES, (name, url)
     dest = DOCS / "offline.zip"
     with ZipFile(dest, "w") as archive:

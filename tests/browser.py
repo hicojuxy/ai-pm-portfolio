@@ -34,6 +34,7 @@ def check(browser, root, width, live=False):
         return info.value.path().read_text(encoding='utf-8-sig')
 
     visit('index.html')
+    assert loc('#patchlens a[href="study.html"]').count()==1
     if root.startswith('file:'):
         assert loc('nav a.pdf').evaluate('e=>e.href')==urljoin(root,'portfolio.pdf')
         assert not loc('nav a.pdf').evaluate("e=>e.hasAttribute('download')")
