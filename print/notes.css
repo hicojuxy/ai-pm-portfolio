@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#103d35;--line:#cddacf;--paper:#fcfaf4;--leaf:#e6efe4;--link:#075e4e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{background:var(--ink);color:var(--paper)}
+header nav,main,footer,aside{max-width:900px;width:calc(100% - 44px);margin:auto}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:20px 0;flex-wrap:wrap}
+a{color:var(--link);font-weight:600;text-underline-offset:.24em}
+nav a{color:var(--paper);text-decoration:none}
+nav a:last-child{color:#ffcf90}
+a:hover{color:#aa410e}
+nav a:hover{color:white;text-decoration:underline}
+h1,h2,h3{line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em}
+h2{font-size:clamp(21px,3vw,27px);margin:1.6em 0 .6em}
+h3{margin:1.5em 0 .3em}
+main{padding:30px 0 25px}
+main img{display:block;max-width:100%;margin:20px auto;border-radius:10px;border:1px solid var(--line)}
+div.t{overflow:auto;border-block:1px solid var(--line);margin:20px 0}
+table{border-collapse:collapse;font-size:15px;line-height:1.65;min-width:570px;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+th{background:var(--leaf);white-space:nowrap}
+td:first-child{font-weight:600;min-width:116px}
+pre,blockquote{padding:15px;background:var(--leaf);margin:1.25em 0;border-left:3px solid var(--link);overflow:auto}
+blockquote p{margin:0}
+code{font-size:.95em;font-family:Consolas,monospace}
+li{margin:.35em 0}
+aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;padding:20px 0 28px}
+aside a{background:var(--leaf);border-radius:7px;padding:12px 17px;text-decoration:none}
+aside a[aria-current]{background:var(--ink);color:var(--paper)}
+footer{border-top:1px solid var(--line);font-size:14px;color:#425b50}
+@media(max-width:530px){body{font-size:15px}ul,ol{padding-left:1.4em}nav,footer{font-size:13px}main{padding:15px 0}nav{gap:6px}aside{grid-template-columns:1fr}}
+@media print{header,aside,footer{display:none}main{width:100%;padding:0}table{min-width:0;font-size:11px}tr,h2,h3,img{break-inside:avoid}h2,h3{break-after:avoid}body{font-size:13px}}

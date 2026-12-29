@@ -1,6 +1,6 @@
 # AI product portfolio · hicojuxy
 
-[Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Four-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
+[Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Four-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [Offline ZIP](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
 
 I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These three projects show how I turn a failure I can reproduce into a product decision.
 

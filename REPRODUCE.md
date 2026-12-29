@@ -4,7 +4,7 @@
 
 ## 只想看演示
 
-下载仓库并解压，直接打开 [docs/index.html](docs/index.html)。作品集的六个网页使用相对路径、原生 JavaScript 和随仓库保存的资料，不需要模型密钥、账户或本地推理服务。若浏览器限制本地文件下载，可在仓库根目录运行以下命令后访问 [本地页面](http://127.0.0.1:8000/)。
+下载[离线作品集](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip)后完整解压，打开最外层的 `index.html`。随附的 `notes/index.html` 汇总了八份产品文档、原始数据和可读的代码文本。也可以从源码仓库打开 [docs/index.html](docs/index.html)。六个演示页面不需要模型密钥、账户或本地推理服务。若浏览器限制本地文件下载，可在仓库根目录运行以下命令后访问 [本地页面](http://127.0.0.1:8000/)。
 
 ~~~sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -32,14 +32,17 @@ python analytics/check.py
 以下示例假定已安装 Chrome，使用 Edge 时替换为 `--channel msedge`。也可以用 `python -m playwright install chromium` 安装 Chromium 后省略 `--channel chrome`。中文字体会影响分页，请检查输出。
 
 ~~~sh
-python -m pip install playwright qrcode
+python -m pip install playwright qrcode Markdown
 python tests/browser.py --channel chrome --widths 1280 390 320
 python print/build.py --channel chrome
+python print/offline.py
 ~~~
 
 [浏览器测试](tests/browser.py)覆盖问题切换、待办冲突、首段计时、筛选、导入错误、报告导出、成本试算和三项演示。加上 `--url https://hicojuxy.github.io/ai-pm-portfolio/ --live` 可以检查已发布的页面和公开版本列表。静态网页部署目录为 `docs/`。
 
 [四页 PDF](docs/portfolio.pdf) 来自 [排版源文件](print/portfolio.html)。首屏二维码链接到公开作品集。生成脚本会检查用图、计时表和页脚空间。生成后还需逐页确认中文和二维码是否清晰。
+
+[离线打包脚本](print/offline.py)按公开文件清单打包，将本仓库产品文档转成 HTML，并逐项检查本地链接。页面、数据或 PDF 更新后需重建压缩包。
 
 ## 原始项目与使用范围
 

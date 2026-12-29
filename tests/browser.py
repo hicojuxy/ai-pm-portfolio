@@ -42,6 +42,10 @@ def check(browser, root, width, live=False):
             click('nav a.pdf')
         assert pdf.value.suggested_filename=='hicojuxy-AI产品经理作品集.pdf'
         assert pdf.value.path().read_bytes()==(DOCS/'portfolio.pdf').read_bytes()
+        if width >= 900:
+            with page.expect_download() as offline:
+                click('a[href="offline.zip"]')
+            assert offline.value.path().read_bytes()==(DOCS/'offline.zip').read_bytes()
     assert '误返回' in text('#verdict')
     click('#answerMode [data-value=A]')
     assert '正确拒答' in text('#verdict')

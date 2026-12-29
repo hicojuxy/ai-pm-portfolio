@@ -1,6 +1,6 @@
 <a href="https://hicojuxy.github.io/ai-pm-portfolio/"><img src="./docs/assets/cover.png" width="100%" alt="hicojuxy 的 AI 产品经理作品集 · 知识库问答、工作 Agent、本地推理"></a>
 
-<p align="center"><a href="https://hicojuxy.github.io/ai-pm-portfolio/"><b>打开交互作品集 ↗</b></a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf">四页 PDF</a>　·　<a href="./README.en.md">English</a>　·　<a href="mailto:hicojuxy31@gmail.com">联系我</a></p>
+<p align="center"><a href="https://hicojuxy.github.io/ai-pm-portfolio/"><b>打开交互作品集 ↗</b></a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf">四页 PDF</a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/offline.zip">离线版</a>　·　<a href="./README.en.md">English</a>　·　<a href="mailto:hicojuxy31@gmail.com">联系我</a></p>
 
 我是 **hicojuxy（punpunmaau）**，电子信息背景，求职方向是 **AI 产品经理**。维护游戏模组时，我发现一句「可以用旧存档」很容易让人做错决定。同一份更新公告里，修复卡顿可以沿用旧档，调整开局文化却要重新开局。于是我做了一个能核对版本、引文和适用条件的问答工具。
 
