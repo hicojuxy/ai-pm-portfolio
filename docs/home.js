@@ -28,6 +28,24 @@
     $('specResult').textContent = matched ? '相符' : '冲突';
     $('specResult').classList.toggle('same', matched);
   });
+  wire('costMode', key => {
+    const table=window.PriceTools.tools(window.exampleMarket(),key),amount=r=>key==='lowest'?r.unit:r.delta;
+    $('costWinner').textContent=table.caption;
+    $('costFigure').textContent=table.result;
+    const rows=table.picks.slice(0,3);
+    const high=Math.max(...rows.map(amount));
+    $('costRows').replaceChildren();
+    for(const r of rows){
+      const div=document.createElement('div');
+      if(table.winnerIds.includes(r.offer.id))div.className='leader';
+      const seller=document.createElement('span'),bar=document.createElement('b'),inner=document.createElement('i'),num=document.createElement('strong');
+      seller.textContent=r.offer.seller;
+      inner.style.width=(amount(r)/high*100)+'%';bar.append(inner);
+      num.textContent=window.PriceTools.yuan(amount(r));
+      div.append(seller,bar,num);$('costRows').append(div);
+    }
+    $('costNote').textContent=key==='lowest'?'当前每瓶到手价，越低越好。列出最低的三家。':'与上次标价相比，每瓶省了多少钱？按降额从高到低排。';
+  });
   const picks = [
     ['N01', '公告修复了卡顿，没提到音乐。'],
     ['P08', '公告明确修正了突厥迁徙压力的提示文字。'],

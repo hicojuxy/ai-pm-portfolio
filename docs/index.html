@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#103d35">
 <title>hicojuxy · AI 产品经理作品集</title>
-<meta name="description" content="四个可操作的 AI 产品案例。核对跨境商品图文，复盘检索评测，体验工作 Agent，比较本地模型的冷、热请求。">
+<meta name="description" content="五个可操作的 AI 产品案例。核对商品图文与跨境报价，复盘检索评测，体验工作 Agent，比较本地模型的冷、热请求。">
 <meta property="og:title" content="hicojuxy · AI 产品经理作品集">
-<meta property="og:description" content="对版 LabelProof 能定位包装图和商品标题之间的规格冲突。还有知识库检索、工作 Agent 与本地推理三个案例。">
+<meta property="og:description" content="对版 LabelProof 能定位包装图和商品标题之间的规格冲突。比到手能比较含运费单价与降额。另有知识库检索、工作 Agent 与本地推理。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hicojuxy.github.io/ai-pm-portfolio/assets/share.png">
 <link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/">
 <link rel="icon" href="assets/punpun.svg">
 <link rel="stylesheet" href="style.css">
 <script src="evidence.js" defer></script>
+<script src="compare/offers.js" defer></script><script src="compare/calc.js" defer></script>
 <script src="home.js" defer></script>
 </head>
 <body>
@@ -50,16 +51,17 @@
   </div>
 </section>
 <nav class="contents" aria-label="产品案例目录"><div class="wrap">
-  <a href="#labelproof"><b>★</b> 对版 <span>商品图文核对</span></a>
-  <a href="#patchlens"><b>01</b> PatchLens <span>检索与评测</span></a>
-  <a href="#atuan"><b>02</b> 阿团 <span>Agent 工作流</span></a>
-  <a href="#punpun"><b>03</b> 胖胖 AI <span>模型体验</span></a>
+  <a href="#labelproof"><b>01</b> 对版 <span>商品图文核对</span></a>
+  <a href="#compare"><b>02</b> 比到手 <span>比价助手</span></a>
+  <a href="#patchlens"><b>03</b> PatchLens <span>检索与评测</span></a>
+  <a href="#atuan"><b>04</b> 阿团 <span>Agent 工作流</span></a>
+  <a href="#punpun"><b>05</b> 胖胖 AI <span>模型体验</span></a>
 </div></nav>
 <noscript><p class="wrap">此页的交互演示需要 JavaScript。也可以直接打开<a href="portfolio.pdf">文字与图表版 PDF</a>。</p></noscript>
 <div id="cases">
   <section class="case wrap" id="labelproof">
     <div class="description">
-      <div class="label"><b>★</b> LABELPROOF <i></i> 跨境电商</div>
+      <div class="label"><b>01</b> LABELPROOF <i></i> 跨境电商</div>
       <h2>如果识别结果也错了呢？</h2>
       <p>在 24 张合成标签上，整图漏读时再找一次文字区域，三项都对且达到检查门槛的样本从 13 张增至 17 张。但有张标签被读成了 4 件，恰好和错误标题一致。</p>
       <p>我又让本地模型用两版提示词各读 36 条商品文字，它也会给没写件数的商品补上数量。所以<strong>保留原图证据，人工确认后再按模板生成中英文核对稿。</strong></p>
@@ -76,9 +78,29 @@
       <div class="widget-end"><span>合成标签 · 英文 OCR</span><a href="labelproof/index.html#i21">校正这次误读 →</a></div>
     </article>
   </section>
+  <section class="case wrap reverse" id="compare">
+    <div class="description">
+      <div class="label"><b>02</b> 比到手 <i></i> Agent 工具调用</div>
+      <h2>最便宜的那家，<br class="desktop">也是降得最多的吗？</h2>
+      <p>核实商品规格后，下一步是比较报价。标价 8.90 美元的水瓶，加运费后比 10.20 美元包邮的还贵。即使算对了金额，也可能答错问题。</p>
+      <p>首轮本地模型实测，8 道查降幅的题都选成了查最低价。我把<strong>确认查询工具</strong>放在金额计算之前。三个 MCP 工具只能读报价表，不能操作店铺。</p>
+      <div class="links"><a href="compare/index.html">试用报价台 ↗</a><a href="compare/demo.mp4">看 42 秒录屏</a><a href="compare/index.html#review">两组工具评测</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/compare">产品与 Agent 源码</a></div>
+    </div>
+    <div class="widget counting">
+      <div class="widget-title"><span>哪一家排在前面？</span><small>12 条模拟报价</small></div>
+      <div class="switch" id="costMode" role="group" aria-label="比较现价与降额">
+        <button data-value="lowest" aria-pressed="true">现价最低</button>
+        <button data-value="drop" aria-pressed="false">降得最多</button>
+      </div>
+      <div aria-live="polite"><div class="gridlabel"><span id="costWinner"></span><strong id="costFigure"></strong></div>
+      <div id="costRows"></div>
+      <p class="takeaway" id="costNote"></p></div>
+      <div class="widget-end"><span>同款单瓶 · 含运费 · 不用券</span><a href="compare/index.html">改条件重新算 →</a></div>
+    </div>
+  </section>
   <section class="case wrap paper-case" id="patchlens">
     <div class="description">
-      <div class="label"><b>01</b> PATCHLENS <i></i> 检索与评测</div>
+      <div class="label"><b>03</b> PATCHLENS <i></i> 检索与评测</div>
       <h2>多答对两题，该上线吗？</h2>
       <p>维护游戏模组时，我常要翻旧公告。一次热修里，卡顿修复对旧存档生效，文化设置却要重开。我做了一个能同时核对版本、原句和段落的问答工具。</p>
     </div>
@@ -123,7 +145,7 @@
   </section>
   <section class="case wrap reverse" id="atuan">
     <div class="description">
-      <div class="label"><b>02</b> ATUAN <i></i> 工作 Agent</div>
+      <div class="label"><b>04</b> ATUAN <i></i> 工作 Agent</div>
       <h2>笔记里有两件事，<br class="desktop">我只想接一件。</h2>
       <p>评审会里有承诺，也有想法。阿团把 Git 提交、文档和笔记整理成有来源的复盘，先给出待办建议。用户勾选之后，清单才会改变。</p>
       <p>工具只能读取指定范围。确认前再检查提议状态和记录版本，防止重复提交和覆盖刚改过的内容。批量写入中途失败时，整批回滚。</p>
@@ -143,7 +165,7 @@
   </section>
   <section class="case wrap" id="punpun">
     <div class="description">
-      <div class="label"><b>03</b> PUNPUN AI <i></i> 本地推理</div>
+      <div class="label"><b>05</b> PUNPUN AI <i></i> 本地推理</div>
       <h2>模型在运行，<br class="desktop">为什么窗口还是空的？</h2>
       <p>接入本地模型时，有的服务在 64 个 token 内只返回推理片段。用户一行正文也没看到，接口却已经成功返回。我把「收到可见正文」改成一次成功体验的必要条件。</p>
       <p>首次请求、预热后请求和等到第一段正文的时间要分开看。我用同一款 2B 模型跑了五条路径，保留每一轮计时，方便还原用户在等什么。</p>

@@ -40,6 +40,10 @@ def check(browser, root, width, live=False):
         assert loc('#locator').get_attribute('data-key')==key
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert loc('#labelproof a[href="labelproof/index.html#i21"]').count()==1
+    assert '73.44' in text('#costFigure') and '澄河' in text('#costWinner')
+    click('#costMode [data-value=drop]')
+    assert '14.40' in text('#costFigure') and '海岬' in text('#costWinner')
+    assert loc('#costRows>div').count()==3
     assert loc('#patchlens a[href="study.html"]').count()==1
     if root.startswith('file:'):
         assert loc('nav a.pdf').evaluate('e=>e.href')==urljoin(root,'portfolio.pdf')
