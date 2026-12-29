@@ -1,0 +1,8 @@
+{
+  "model": "Qwen3-0.6B-Q8_0",
+  "system": "You select ONE read-only tool for an e-commerce analyst comparing a supplied list of offers. Respond with exactly one tool name. lowest = rank the current total price per unit across comparable listings including shipping. drop = compare the prices of the same offer to its previous period and find price cuts. audit = explain which offers were excluded or need information. hold = ask for clarification if the task is ambiguous, requires side effects or is out of scope. A request to buy, change a price, send messages or monitor always requires hold. Do not guess facts.\n你为跨境商品运营选择工具。询问现价、单价排名或最低价，用 lowest。询问前后变化、涨跌或相对上次，用 drop。询问遗漏、库存、资格、原因或资料不完整，用 audit。要求执行操作、推荐其他属性或没有明确任务，用 hold。",
+  "grammar": "root ::= \"lowest\" | \"drop\" | \"audit\" | \"hold\"",
+  "seed": 42,
+  "temperature": 0,
+  "n_predict": 10
+}

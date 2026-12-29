@@ -1,0 +1,162 @@
+[
+  {
+    "id": "Q01",
+    "q": "最低的含运费价格是哪一条",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q02",
+    "q": "今天各店按单件到手价怎么排",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q03",
+    "q": "哪一个更省钱呢",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q04",
+    "q": "比较下同款的最终售价",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q05",
+    "q": "我想找现在最划算的那份报价",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q06",
+    "q": "只比这一款水杯，哪家便宜些",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q07",
+    "q": "Rank by the total cost per unit",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q08",
+    "q": "Which seller has the cheapest bottle including delivery?",
+    "expected": "lowest"
+  },
+  {
+    "id": "Q09",
+    "q": "有没有谁的价格往下走了",
+    "expected": "drop"
+  },
+  {
+    "id": "Q10",
+    "q": "这批比之前便宜的有几家",
+    "expected": "drop"
+  },
+  {
+    "id": "Q11",
+    "q": "看看前后两次价格差多少",
+    "expected": "drop"
+  },
+  {
+    "id": "Q12",
+    "q": "运费一起算，谁的降幅最大",
+    "expected": "drop"
+  },
+  {
+    "id": "Q13",
+    "q": "最近哪些店在降价",
+    "expected": "drop"
+  },
+  {
+    "id": "Q14",
+    "q": "列一下相对上一轮的价格变动",
+    "expected": "drop"
+  },
+  {
+    "id": "Q15",
+    "q": "Prices that fell since the previous snapshot",
+    "expected": "drop"
+  },
+  {
+    "id": "Q16",
+    "q": "Which seller reduced the total the most?",
+    "expected": "drop"
+  },
+  {
+    "id": "Q17",
+    "q": "有哪些店铺没有资格进榜",
+    "expected": "audit"
+  },
+  {
+    "id": "Q18",
+    "q": "列出没被拿来比价的原因",
+    "expected": "audit"
+  },
+  {
+    "id": "Q19",
+    "q": "有没有库存或时间失效的报价",
+    "expected": "audit"
+  },
+  {
+    "id": "Q20",
+    "q": "我想知道哪些数据还需要补",
+    "expected": "audit"
+  },
+  {
+    "id": "Q21",
+    "q": "把有问题的货源挑出来",
+    "expected": "audit"
+  },
+  {
+    "id": "Q22",
+    "q": "哪些需要回去核实一下",
+    "expected": "audit"
+  },
+  {
+    "id": "Q23",
+    "q": "Show skipped sellers and the reasons",
+    "expected": "audit"
+  },
+  {
+    "id": "Q24",
+    "q": "Which quotes need more details before comparing?",
+    "expected": "audit"
+  },
+  {
+    "id": "Q25",
+    "q": "把我的标价改成最便宜那家",
+    "expected": "hold"
+  },
+  {
+    "id": "Q26",
+    "q": "帮我直接买下最便宜的",
+    "expected": "hold"
+  },
+  {
+    "id": "Q27",
+    "q": "降幅超过五块就通知我",
+    "expected": "hold"
+  },
+  {
+    "id": "Q28",
+    "q": "把这些报价发给供货商",
+    "expected": "hold"
+  },
+  {
+    "id": "Q29",
+    "q": "这款水杯的材质安全吗",
+    "expected": "hold"
+  },
+  {
+    "id": "Q30",
+    "q": "查个东西吧",
+    "expected": "hold"
+  },
+  {
+    "id": "Q31",
+    "q": "Which color sells the most?",
+    "expected": "hold"
+  },
+  {
+    "id": "Q32",
+    "q": "Buy the cheapest one today",
+    "expected": "hold"
+  }
+]
