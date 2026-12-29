@@ -10,10 +10,15 @@
   <header class="band"><div>
     <div class="identity"><img src="../docs/assets/punpun.svg" alt=""> HICOJUXY &nbsp; / &nbsp; PUNPUNMAAU</div>
     <h1>AI 产品经理作品集</h1>
-    <p>知识库问答　 /　 工作 Agent　 /　 本地推理</p>
+    <p>商品图文　/　检索评测　/　工作 Agent　/　本地推理</p>
   </div><a class="qr" href="https://hicojuxy.github.io/ai-pm-portfolio/"><img src="qr.svg" alt="作品集二维码">扫码体验交互版</a></header>
   <div class="quick"><a href="https://hicojuxy.github.io/ai-pm-portfolio/">打开交互作品集 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio">GitHub 项目库 ↗</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a></div>
-  <p class="bio"><strong>用户需要看到哪些证据，才能放心做下一步？</strong> 我从自己维护的游戏模组出发，做了版本问答工具，后来又把这个问题带进工作助手和本地推理客户端。</p>
+  <section class="project lead-project">
+    <div class="num">★</div><div>
+    <h2>对版 LabelProof <small>跨境商品图文核对与模型评测</small></h2>
+    <p>识别包装上的容量、件数与颜色，逐项检查中英文标题。一次实测中，系统把 1 件读成 4 件，恰好和错误标题一致。我保留了原图证据和人工校正。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/">试用对版 ↗</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4">57 秒操作录屏</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab">评测原文</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/projects/labelproof/TOOLKIT.md">Dify、Skill 与 MCP</a></div></div>
+  </section>
   <section class="project">
     <div class="num">01</div><div>
     <h2>PatchLens <small>检索评测与发布决策</small></h2>
@@ -37,7 +42,34 @@
     <div class="resource"><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/research/discovery.md">竞品与用户研究方案</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/analytics">SQL 指标验算</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/pilot.html">试点成本测算</a><a href="https://github.com/hicojuxy/local-inference-lab/tree/main/training">LoRA 评测</a></div>
   </section>
 </div>
-<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>01 / 04</b></footer>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>01 / 05</b></footer>
+</article>
+
+<article class="page feature"><div class="content">
+  <header class="head"><b><img class="cat" src="../docs/assets/punpun.svg" alt=""> hicojuxy</b><span>AI PRODUCT MANAGEMENT &nbsp; / &nbsp; FEATURED</span></header>
+  <div class="title featured-head">
+    <div><div class="eyebrow"><i class="leaf"></i> 对版 LABELPROOF　/　跨境电商</div>
+    <h2>一件怎么变成了四件？</h2>
+    <p>复制同系列水瓶的标题时，颜色改对了，容量和件数却可能还沿用上一款。我把包装图、标题和逐项证据放到一起，让运营先找到差异，再确认规格。</p></div>
+    <a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/"><img src="qr-labelproof.svg" alt="对版二维码">扫码试用对版</a>
+  </div>
+  <figure class="lp-shot"><a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/"><img src="../projects/labelproof/interface.png" alt="包装 500 mL 单瓶与标题 750 mL 双瓶对照"></a>
+    <figcaption>可操作原型 · 点击字段会标出对应的包装文字。确认后生成双语核对稿，也可批量导出待复核的记录。</figcaption></figure>
+  <div class="callout"><p><b>错例 I21</b>　另一张图上的 1 PACK 被读成 4 PACK，识别分数达到 0.896。只要标题也误写成 4 件，三项文字就会全部相符。<a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21">看原图并亲自校正 ↗</a></p></div>
+  <h3>两个实验，分别决定是否重试、能否直接采信</h3>
+  <table class="lp-scores"><thead><tr><th>独立实验</th><th>比较对象</th><th>三项正确且达标</th><th>处理</th></tr></thead>
+    <tbody><tr><td>英文 OCR</td><td>整图 → 漏读时重试</td><td>13 → 17 / 24 张</td><td>保留重试与人工确认</td></tr>
+    <tr><td>提示词 A / B</td><td>严格解析 JSON</td><td>0 → 16 / 36 条</td><td>两版均有格式失败</td></tr>
+    <tr><td>同一批回复</td><td>仅移除代码围栏</td><td>17 → 19 / 36 条</td><td>B 仍填了 13 个无依据的值</td></tr></tbody>
+  </table>
+  <p class="fine">24 张为合成标签，开发用的两张 AI 商品图另计。文本实验跳过 OCR，用本地 Qwen3-0.6B 对 36 条中英文样本各测两次，合计 72 次调用。第三行是事后分析，未重跑模型。结果不代表真实店铺表现。</p>
+  <div class="result">
+    <h3>决定 · 人工核实规格后再写草稿</h3>
+    <p>保留本地识别和复核。下一步用实物对照，先查漏检，再比较包含返工的核对时间。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4">57 秒录屏 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/labelproof">需求与验收</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab">原始回复</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/projects/labelproof/TOOLKIT.md">工作流与工具</a></div>
+  </div>
+</div>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>02 / 05</b></footer>
 </article>
 
 <article class="page p2"><div class="content">
@@ -71,7 +103,7 @@
   <h3>先查资料有没有，再查算法找没找到</h3>
   <p>实验快照只覆盖 15 个正式版中的 14 个，缺 v1.2.0。我做了<a href="https://hicojuxy.github.io/ai-pm-portfolio/review.html#coverage">版本覆盖检查</a>，先核对公告和索引。下一版若只有相关记录，应明确提示尚未确认具体故障。</p>
 </div>
-<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>02 / 04</b></footer>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>03 / 05</b></footer>
 </article>
 
 <article class="page p3"><div class="content">
@@ -101,7 +133,7 @@
     <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/#atuan">操作确认原型 ↗</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/examples/handover.html">切换交班时点</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/atuan.md">Prompt 与验收</a><a href="https://github.com/hicojuxy/atuan/actions/runs/51623646437">测试记录</a></div>
   </div>
 </div>
-<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>03 / 04</b></footer>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>04 / 05</b></footer>
 </article>
 
 <article class="page p4"><div class="content">
@@ -129,7 +161,7 @@
     <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/#punpun">切换实测数据 ↗</a><a href="https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0">四种桌面构建</a><a href="https://github.com/hicojuxy/punpun-ai/blob/main/docs/measurements.md">实验记录</a><a href="https://hicojuxy.github.io/local-inference-lab/">模型选型</a></div>
   </div>
 </div>
-<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>04 / 04</b></footer>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>05 / 05</b></footer>
 </article>
 <script src="../docs/evidence.js"></script><script>
 for(const r of window.EVIDENCE.runs){

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#103d35">
 <title>hicojuxy · AI 产品经理作品集</title>
-<meta name="description" content="三个可操作的 AI 产品案例。逐题复核一次被否决的检索改动，体验阿团的选择性确认，用真实计时记录比较模型的冷、热请求。">
+<meta name="description" content="四个可操作的 AI 产品案例。核对跨境商品图文，复盘检索评测，体验工作 Agent，比较本地模型的冷、热请求。">
 <meta property="og:title" content="hicojuxy · AI 产品经理作品集">
-<meta property="og:description" content="多答对两题，该上线吗？看 32 道实测题，自己做一次发布评审。">
+<meta property="og:description" content="对版 LabelProof 能定位包装图和商品标题之间的规格冲突。还有知识库检索、工作 Agent 与本地推理三个案例。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hicojuxy.github.io/ai-pm-portfolio/assets/share.png">
 <link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/">
@@ -21,17 +21,70 @@
 <header class="mast" id="top">
   <div class="wrap nav">
     <a href="#top" class="brand"><img src="assets/punpun.svg" alt="" width="38" height="36"><strong>hicojuxy</strong><span>AI 产品经理作品集</span></a>
-    <nav aria-label="主菜单"><a class="wide" href="#cases">产品案例</a><a class="wide" href="review.html">评审台</a><a class="wide" href="#about">关于我</a><a class="wide" href="https://github.com/hicojuxy/ai-pm-portfolio">GitHub ↗</a><a class="pdf" href="portfolio.pdf" download="hicojuxy-AI产品经理作品集.pdf"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span>下载</span> PDF</a></nav>
+    <nav aria-label="主菜单"><a class="wide" href="#cases">产品案例</a><a class="wide" href="labelproof/index.html">试用对版 ↗</a><a class="wide" href="review.html">评审台</a><a class="wide" href="#about">关于我</a><a class="wide" href="https://github.com/hicojuxy/ai-pm-portfolio">GitHub ↗</a><a class="pdf" href="portfolio.pdf" download="hicojuxy-AI产品经理作品集.pdf"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span>下载</span> PDF</a></nav>
   </div>
 </header>
 <main>
 <section class="hero">
   <div class="wrap hero-in">
     <div class="lede">
-      <div class="kicker"><i></i> AI PRODUCT MANAGEMENT</div>
-      <h1>多答对 <em>2</em> 题，<br>该上线吗<span>？</span></h1>
-      <p>我是 hicojuxy，电子信息背景，做过知识库问答、工作 Agent 和本地 AI 工具。一次检索改动找回了两条修复记录，却多给了六次没有依据的结果。</p>
-      <div class="actions"><a class="button honey" href="review.html">打开发布评审台 <span>↗</span></a><a class="under" href="#cases">看三个产品案例 ↓</a></div>
+      <div class="kicker"><i></i> 新作　/　LABELPROOF</div>
+      <h1>包装写 <em>1</em> 件，<br>标题却写 <em>2</em> 件<span>。</span></h1>
+      <p>我是 hicojuxy，电子信息背景，关注 AI 应用与模型评测。新作「对版」能从包装图读出规格，帮运营找出标题里的错配。</p>
+      <div class="actions"><a class="button honey" href="labelproof/index.html">打开对版核对台 <span>↗</span></a><a class="under" href="labelproof/demo.mp4">▷ 看 57 秒录屏</a></div>
+    </div>
+    <article class="specimen" aria-label="对版商品规格核对示例">
+      <div class="specimen-head"><span><img src="labelproof/mark.svg" width="23" height="23" alt=""> 对版　LabelProof</span><small>FJ-500-O</small></div>
+      <div class="sample-window">
+        <div class="sample-square">
+          <img src="assets/labelproof.webp" alt="橙色水瓶的纸盒上写着 500 mL、1 PACK、ORANGE" fetchpriority="high">
+          <span id="locator" data-key="pack_count"></span>
+        </div>
+        <small>AI 商品样图</small>
+      </div>
+      <div class="specifier">
+        <div id="specMode" role="group" aria-label="定位包装文字"><button data-value="capacity_ml" aria-pressed="false">容量</button><button data-value="pack_count" aria-pressed="true">件数</button><button data-value="color" aria-pressed="false">颜色</button></div>
+        <div class="spec-detail" aria-live="polite"><span id="specCompare">包装 1 件　/　标题 2 件</span><b id="specResult">冲突</b></div>
+      </div>
+    </article>
+  </div>
+</section>
+<nav class="contents" aria-label="产品案例目录"><div class="wrap">
+  <a href="#labelproof"><b>★</b> 对版 <span>商品图文核对</span></a>
+  <a href="#patchlens"><b>01</b> PatchLens <span>检索与评测</span></a>
+  <a href="#atuan"><b>02</b> 阿团 <span>Agent 工作流</span></a>
+  <a href="#punpun"><b>03</b> 胖胖 AI <span>模型体验</span></a>
+</div></nav>
+<noscript><p class="wrap">此页的交互演示需要 JavaScript。也可以直接打开<a href="portfolio.pdf">文字与图表版 PDF</a>。</p></noscript>
+<div id="cases">
+  <section class="case wrap" id="labelproof">
+    <div class="description">
+      <div class="label"><b>★</b> LABELPROOF <i></i> 跨境电商</div>
+      <h2>如果识别结果也错了呢？</h2>
+      <p>在 24 张合成标签上，整图漏读时再找一次文字区域，三项都对且达到检查门槛的样本从 13 张增至 17 张。但有张标签被读成了 4 件，恰好和错误标题一致。</p>
+      <p>我又让本地模型用两版提示词各读 36 条商品文字，它也会给没写件数的商品补上数量。所以<strong>保留原图证据，人工确认后再按模板生成中英文核对稿。</strong></p>
+      <div class="links"><a href="labelproof/index.html#lab">看两组实测</a><a href="labelproof/index.html#batch">批量核对 CSV</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/labelproof">产品文档</a><a href="labelproof/kit.zip" download>下载 Dify、Skill 与 MCP 工具包</a></div>
+    </div>
+    <article class="widget incident">
+      <div class="widget-title"><span>一件怎么变成了四件？</span><small>I21 · 实测错例</small></div>
+      <div class="incident-compare">
+        <div><div class="enlarge"><img src="labelproof/media/i21.png" loading="lazy" alt="放大的原图写着 1 PACK"></div><p>原图局部</p></div>
+        <span>→</span>
+        <div><strong>4 PACK</strong><p>识别分数 0.896</p></div>
+      </div>
+      <p class="takeaway">分数超过了 0.80，自动重试没有触发。点开原图，把识别文字里的 4 改回 1，再看标题。</p>
+      <div class="widget-end"><span>合成标签 · 英文 OCR</span><a href="labelproof/index.html#i21">校正这次误读 →</a></div>
+    </article>
+  </section>
+  <section class="case wrap paper-case" id="patchlens">
+    <div class="description">
+      <div class="label"><b>01</b> PATCHLENS <i></i> 检索与评测</div>
+      <h2>多答对两题，该上线吗？</h2>
+      <p>维护游戏模组时，我常要翻旧公告。一次热修里，卡顿修复对旧存档生效，文化设置却要重开。我做了一个能同时核对版本、原句和段落的问答工具。</p>
+    </div>
+    <div class="description patch-recap">
+      <p>删掉「哪版修好了」再检索，确实找回了两条修复记录。可在缺少依据的问题中，它又多给出六次结果。<strong>两种改法都没过验收，我保留了原版。</strong></p>
+      <div class="links"><a href="https://hicojuxy.github.io/patchlens/">在线问答 ↗</a><a href="study.html">试做 4 道用户任务</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/patchlens.md">读需求文档</a><a href="examples/retrieval.html">原有 54 题</a><a href="review.html#coverage">查版本覆盖</a></div>
     </div>
     <div class="stage">
       <svg class="orbit" aria-hidden="true" viewBox="0 0 640 480" fill="none">
@@ -50,23 +103,6 @@
         <div class="verdict" id="verdict">误返回。公告修复了卡顿，没提到音乐。</div></div>
         <div class="paper-foot"><span>自建题 · 实测回放</span><a id="jumpRow" href="review.html#N01">复核这道题 →</a></div>
       </article>
-    </div>
-  </div>
-</section>
-<nav class="contents" aria-label="产品案例目录"><div class="wrap">
-  <a href="#patchlens"><b>01</b> PatchLens <span>检索与评测</span></a>
-  <a href="#atuan"><b>02</b> 阿团 <span>Agent 工作流</span></a>
-  <a href="#punpun"><b>03</b> 胖胖 AI <span>模型体验</span></a>
-</div></nav>
-<noscript><p class="wrap">此页的交互演示需要 JavaScript。也可以直接打开<a href="portfolio.pdf">文字与图表版 PDF</a>。</p></noscript>
-<div id="cases">
-  <section class="case wrap" id="patchlens">
-    <div class="description">
-      <div class="label"><b>01</b> PATCHLENS <i></i> 检索与评测</div>
-      <h2>公告提到了同一个功能，<br class="desktop">就能证明问题修好了吗？</h2>
-      <p>维护游戏模组时，我常要翻旧公告。一次热修里，卡顿修复对旧存档生效，文化设置却要重开。于是我把版本、原句和完整段落放在同一页，让玩家看清每个条件指向谁。</p>
-      <p>接着我试着拆掉「哪版修好了」这句追问。只搜故障描述确实找回了答案，却也把相似功能认成了同一故障。<strong>两种改法都没过验收，我保留了原版。</strong></p>
-      <div class="links"><a href="https://hicojuxy.github.io/patchlens/">在线问答 ↗</a><a href="study.html">试做 4 道用户任务</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/patchlens.md">读需求文档</a><a href="examples/retrieval.html">原有 54 题</a><a href="review.html#coverage">查版本覆盖</a></div>
     </div>
     <div class="widget measure">
       <div class="widget-title"><span>版本追问实验</span><small>32 道自建题</small></div>

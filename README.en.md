@@ -1,8 +1,18 @@
 # AI product portfolio · hicojuxy
 
-[Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Four-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [Offline ZIP](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
+[Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Five-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [Offline ZIP](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
 
-I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These three projects show how I turn a failure I can reproduce into a product decision.
+I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These four projects show how I turn a failure I can reproduce into a product decision.
+
+## Featured · LabelProof — When a title and the OCR result agree on the wrong count
+
+[Try the app](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/) · [57-second walkthrough](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4) · [Product decisions](projects/labelproof/) · [Raw results](projects/labelproof/evaluation/) · [Workflow and tools](projects/labelproof/TOOLKIT.md)
+
+I built a browser tool that checks capacity, pack size and color on English water-bottle packaging against a listing title in English or Chinese. Select a field to highlight its source. Verify the facts to draft bilingual copy, or export a batch of conflicts for a second reviewer.
+
+Retrying a smaller image region raised the number of synthetic cards with all three fields correct and above the review threshold from 13 to 17 out of 24. [Card I21](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21) still read “1 PACK” as “4 PACK” at a line score of 0.896. A listing that repeats this mistake looks consistent. The tool keeps the original image and asks for confirmation.
+
+I separately ran two prompts on 36 synthetic text labels each with a local Qwen3-0.6B model. Even after removing outer code fences, the better prompt filled 13 fields that should have stayed empty. The app drafts copy from checked facts using a template. The [interactive report](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab) shows all 72 responses and both scoring rules.
 
 ## 1 · PatchLens — Should we ship two extra correct answers?
 

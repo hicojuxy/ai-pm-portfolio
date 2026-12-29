@@ -1,4 +1,4 @@
-"""Create the printable four-page portfolio. Requires qrcode and playwright."""
+"""Create the printable five-page portfolio. Requires qrcode and playwright."""
 from pathlib import Path
 import argparse
 import qrcode
@@ -8,20 +8,21 @@ HERE=Path(__file__).resolve().parent
 URL="https://hicojuxy.github.io/ai-pm-portfolio/"
 
 
-def qr_svg():
+def qr_svg(url,name):
     qr=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=4)
-    qr.add_data(URL)
+    qr.add_data(url)
     qr.make(fit=True)
     cells=qr.get_matrix()
     n=len(cells)
     path=''.join(f'M{x} {y}h1v1h-1z' for y,row in enumerate(cells) for x,hit in enumerate(row) if hit)
     svg=(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges">'
          f'<rect width="{n}" height="{n}" fill="#fff"/><path fill="#103d35" d="{path}"/></svg>\n')
-    (HERE/'qr.svg').write_text(svg,encoding='utf-8',newline='\n')
+    (HERE/name).write_text(svg,encoding='utf-8',newline='\n')
 
 
 def build(channel):
-    qr_svg()
+    qr_svg(URL,'qr.svg')
+    qr_svg(URL+'labelproof/','qr-labelproof.svg')
     with sync_playwright() as p:
         with p.chromium.launch(channel=channel) as browser:
             page=browser.new_page()
@@ -29,6 +30,7 @@ def build(channel):
             page.goto((HERE/'portfolio.html').as_uri())
             page.evaluate("document.fonts.ready")
             assert page.locator('#timings tr').count()==5
+            assert page.locator('.page').count()==5
             assert page.evaluate('Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)')
             gaps=page.evaluate("""Array.from(document.querySelectorAll('.page'), p=>{
               const rect=s=>p.querySelector(s).getBoundingClientRect();

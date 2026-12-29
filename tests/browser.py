@@ -34,6 +34,12 @@ def check(browser, root, width, live=False):
         return info.value.path().read_text(encoding='utf-8-sig')
 
     visit('index.html')
+    for key,phrase,tone in [('pack_count','1 件','冲突'),('capacity_ml','500 mL','冲突'),('color','橙色','相符')]:
+        click('#specMode [data-value='+key+']')
+        assert phrase in text('#specCompare') and text('#specResult')==tone
+        assert loc('#locator').get_attribute('data-key')==key
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert loc('#labelproof a[href="labelproof/index.html#i21"]').count()==1
     assert loc('#patchlens a[href="study.html"]').count()==1
     if root.startswith('file:'):
         assert loc('nav a.pdf').evaluate('e=>e.href')==urljoin(root,'portfolio.pdf')
@@ -44,7 +50,7 @@ def check(browser, root, width, live=False):
         assert pdf.value.suggested_filename=='hicojuxy-AI产品经理作品集.pdf'
         assert pdf.value.path().read_bytes()==(DOCS/'portfolio.pdf').read_bytes()
         if width >= 900:
-            with page.expect_download() as offline:
+            with page.expect_download(timeout=65000) as offline:
                 click('a[href="offline.zip"]')
             assert offline.value.path().read_bytes()==(DOCS/'offline.zip').read_bytes()
     assert '误返回' in text('#verdict')

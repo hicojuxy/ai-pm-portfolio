@@ -16,6 +16,18 @@
     options.forEach(button => button.addEventListener('click', () => choose(button.dataset.value)));
     choose(options.find(button => button.getAttribute('aria-pressed') === 'true').dataset.value);
   }
+  const specs = {
+    pack_count:['包装 1 件　/　标题 2 件',false],
+    capacity_ml:['包装 500 mL　/　标题 750 mL',false],
+    color:['包装 橙色　/　标题 橙色',true]
+  };
+  wire('specMode', key => {
+    const [text, matched] = specs[key];
+    $('locator').dataset.key = key;
+    $('specCompare').textContent = text;
+    $('specResult').textContent = matched ? '相符' : '冲突';
+    $('specResult').classList.toggle('same', matched);
+  });
   const picks = [
     ['N01', '公告修复了卡顿，没提到音乐。'],
     ['P08', '公告明确修正了突厥迁徙压力的提示文字。'],

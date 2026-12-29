@@ -1,10 +1,20 @@
-<a href="https://hicojuxy.github.io/ai-pm-portfolio/"><img src="./docs/assets/cover.png" width="100%" alt="hicojuxy 的 AI 产品经理作品集 · 知识库问答、工作 Agent、本地推理"></a>
+<a href="https://hicojuxy.github.io/ai-pm-portfolio/"><img src="./docs/assets/cover.png" width="100%" alt="hicojuxy 的 AI 产品经理作品集 · 商品图文核对、检索评测、工作 Agent、本地推理"></a>
 
-<p align="center"><a href="https://hicojuxy.github.io/ai-pm-portfolio/"><b>打开交互作品集 ↗</b></a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf">四页 PDF</a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/offline.zip">离线版</a>　·　<a href="./README.en.md">English</a>　·　<a href="mailto:hicojuxy31@gmail.com">联系我</a></p>
+<p align="center"><a href="https://hicojuxy.github.io/ai-pm-portfolio/"><b>打开交互作品集 ↗</b></a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf">五页 PDF</a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/offline.zip">离线版</a>　·　<a href="./README.en.md">English</a>　·　<a href="mailto:hicojuxy31@gmail.com">联系我</a></p>
 
-我是 **hicojuxy（punpunmaau）**，电子信息背景，求职方向是 **AI 产品经理**。维护游戏模组时，我发现一句「可以用旧存档」很容易让人做错决定。同一份更新公告里，修复卡顿可以沿用旧档，调整开局文化却要重新开局。于是我做了一个能核对版本、引文和适用条件的问答工具。
+我是 **hicojuxy（punpunmaau）**，电子信息背景，求职方向是 **AI 产品经理**。我做能直接试用的 AI 工具，也保留让自己改变产品决定的失败样例。下面是四个个人项目。
 
-**如果只有一分钟，先[打开这道错题](https://hicojuxy.github.io/ai-pm-portfolio/review.html#N01)。** 玩家问音乐消失，系统找到的却是同一界面下修复卡顿的原文。出处是真的，放在这里却答非所问。
+## 新作　对版 LabelProof · 标题与识别结果一致，就能上架吗？
+
+[**试用核对台**](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/)　·　[57 秒操作录屏](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4)　·　[亲手校正一次误读](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21)　·　[需求与验收](projects/labelproof/)　·　[评测和原始输出](projects/labelproof/evaluation/)
+
+跨境运营复制同系列商品的标题时，可能把容量和件数一起带过来。对版在浏览器里识别英文包装，定位文字证据，检查中英文标题，人工确认后三项规格才进入双语草稿。已有的商品表也能[批量核对并导出](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#batch)。
+
+[![对版实际界面。包装写 500 mL 单瓶，标题误写 750 mL 两瓶。点击进入可操作版本。](projects/labelproof/interface.png)](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/)
+
+- **为什么保留原图？** 整图漏读时重找文字区，24 张合成标签中，三项正确且达标的张数从 13 增至 17。I21 仍把 1 件读成 4 件，识别分数达 0.896，碰巧和错误标题一致。
+- **为什么用模板写稿？** 本地 Qwen3-0.6B 对 36 条中英文样本做了 72 次抽取。只移除外层代码围栏后，两版提示词分别全对 17 和 19 条。B 仍有 13 个字段凭空填值。[切换评分口径看原文](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab)。
+- **怎样交给别的团队？** 同一套文字核对规则提供了 [Dify 工作流、Agent Skill 与两个 MCP 工具](projects/labelproof/TOOLKIT.md)。[下载工具包](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/kit.zip)。MCP 已完成本地客户端验证，Dify 已检查节点逻辑，未做云端导入。
 
 ## 01　PatchLens · 多答对两题，该上线吗？
 
@@ -44,6 +54,6 @@
 
 在东软教育科技集团参与环境巡检桌面端开发，在医脉通实习期间用 Power Query 和数据透视表复盘公众号 2024 年的 281.8 万次阅读，分析 63 篇阅读过万的文章。
 
-**材料说明**　检索与推理部分有实测记录。网页中的待办、交班和报名为交互模拟，用户研究和企业试点为方案，未声称有线上转化或客户收益。作品集整理、代码实现和测试使用了 AI 辅助。
+**材料说明**　商品图文部分使用 AI 商品样图和构造样本，文字识别、模型调用、检索与推理均有实测记录。网页中的待办、交班和报名为交互模拟，用户研究和企业试点为方案，未声称有线上转化或客户收益。作品集整理、代码实现和测试使用了 AI 辅助。
 
 [运行说明与来源](REPRODUCE.md)　·　[个人网站](https://punpunmaau.com/)　·　[GitHub 综合主页](https://github.com/hicojuxy)　·　[邮件联系](mailto:hicojuxy31@gmail.com)
