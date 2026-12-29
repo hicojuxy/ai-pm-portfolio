@@ -1,0 +1,240 @@
+[
+  {
+    "id": "1.1.9/1",
+    "version": "1.1.9",
+    "title": "安装与存档",
+    "text": "本版调整了开局领土、人口、人物和政府制度，请从 1261 年 8 月 15 日新开一局。手动安装时，将压缩包内的 start_1261 文件夹解压至 EU5 的 mod 目录。请只启用一个版本，保留旧存档及对应的旧版模组。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/2",
+    "version": "1.1.9",
+    "title": "1261 年开局",
+    "text": "恢复罗马帝国、罗姆苏丹国、大蒙古国、普罗旺斯、镰仓幕府和德里苏丹国在 1.1.0 版中的开局历史介绍。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/3",
+    "version": "1.1.9",
+    "title": "1261 年开局",
+    "text": "新增可选势力卡耶部落。埃尔图鲁尔统治瑟于特与多马尼奇，奥斯曼为继承人。开局为罗姆苏丹国的附庸，沿用现有局势。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/4",
+    "version": "1.1.9",
+    "title": "1261 年开局",
+    "text": "调整辽东、蒙古高原和东北诸部的领地。重新分配宋元人口，修正江防与江南圩田的人口增长率。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/5",
+    "version": "1.1.9",
+    "title": "1261 年开局",
+    "text": "伊儿汗国开局拥有 44 处核心和 272 处已整合领地。调整接受文化及周边国家的扩张目标。马穆鲁克深入伊拉克、波斯和呼罗珊时，补给和地方控制更为困难。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/6",
+    "version": "1.1.9",
+    "title": "宋元与天命",
+    "text": "南宋开局持有天命。天命归属会随战局改变，南宋可整顿朝政，失去天命后仍有机会重承天命。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/7",
+    "version": "1.1.9",
+    "title": "宋元与天命",
+    "text": "大蒙古国的附庸忠诚度增加 50 点。忽必烈在位时加强骑兵、士气、攻城与行军能力，征召兵作战效率的开局目标为 +33%。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/8",
+    "version": "1.1.9",
+    "title": "宋元与天命",
+    "text": "贾似道出任南宋内阁首脑，不能直接罢免、处决、流放或调任将帅。修复了他因事件拒绝入阁后无法复职的问题。南宋开局要塞防御 +50%，陆军主动性 −10%，征召兵作战效率按 −33% 设置。入阁和阶层权力变化会影响面板显示。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/9",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "开局国库为 1,500 金币。军区从帝国领取军饷。财政紧张时，电脑会推迟非紧急开支。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/10",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "保留开局军区制与共治皇帝制度。共治制度增加 1 个改革槽位和 2.5% 最大控制力。调整巴列奥略帝制、元老院、罗马官僚体系及普罗尼亚制。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/11",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "「新罗马的凯旋」和「东西合流的新帝国」两种结局允许免费整顿军区、重订普罗尼亚世袭章程。新世袭普罗尼亚制取代旧特权，增加征召兵规模、补员与重骑兵作战能力。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/12",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "「土库曼人突破边防」事件中，花钱招募援军会授予「豪强兼并」，退守城池会授予「地方司法权」。东方或西方战败也会授予「豪强兼并」。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/13",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "修缮君士坦丁堡城区、重建皇家海军、招募援兵堵住小亚细亚山口、接管保加利亚黑海港口的花费均为原价的两倍，具体金额随国力变化。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/14",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "调整舰队维护、意大利商人特权及约翰四世事件。局势行动的效果栏列明各项数值变化。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/15",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "罗马化达到上限时，常备兵月维护费 +15%，招募费不变。拉丁化达到上限时，异端容忍度 +2。自治市特权的加工生产效率提高至 +7%。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/16",
+    "version": "1.1.9",
+    "title": "东罗马",
+    "text": "罗马化超过 50 且当地有粮仓时可授予「公仓特许」。食物产出 +15%，储粮上限 +250，食物腐坏降低 0.2 个百分点，加工生产效率 −5%。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/17",
+    "version": "1.1.9",
+    "title": "伊儿汗国与罗马军区",
+    "text": "伊儿汗国全国最大控制力 +15%，每月控制力 +0.5%。各阶层结余 −5%，满意度均衡点和征税上限各提高 5 个百分点，税收效率 +10%。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/18",
+    "version": "1.1.9",
+    "title": "伊儿汗国与罗马军区",
+    "text": "伊儿汗国开局保留 12 座木寨和三支常备骑兵。阿塞拜疆和亚美尼亚高地的征召兵不再提前动员。大不里士、巴格达等 13 座城市设置行省税署，维持 40 年。城市易主时撤销税署。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/19",
+    "version": "1.1.9",
+    "title": "伊儿汗国与罗马军区",
+    "text": "东罗马和伊儿汗国由电脑控制时，开局数月和财政困难期间会削减宫廷与军队开支，暂时提高征税上限及税收效率。东罗马负债或储备不足时暂停部分外交开支。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.9/20",
+    "version": "1.1.9",
+    "title": "伊儿汗国与罗马军区",
+    "text": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.9"
+  },
+  {
+    "id": "1.1.8-hotfix.1/1",
+    "version": "1.1.8-hotfix.1",
+    "title": "地区总册与南宋文化",
+    "text": "包含 1.1.8 的东罗马平衡调整。修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。南宋开局有 6 种接纳文化、43 种容忍文化，需新开战役。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.8-hotfix.1"
+  },
+  {
+    "id": "1.1.8/1",
+    "version": "1.1.8",
+    "title": "东罗马平衡调整 · 历史复原包",
+    "text": "东罗马开局人口从约 527 万降至 417 万。清查普罗尼亚和巡视边防军户只影响所选地区。编订税册取得核心需要 60 个月。各国亲缘文化入组改为十年。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.8"
+  },
+  {
+    "id": "1.1.8/2",
+    "version": "1.1.8",
+    "title": "东罗马平衡调整 · 历史复原包",
+    "text": "历史复原包 未找到当时的原始压缩包。依据工坊更新记录，在 1.1.8 热修 1 的基础上还原了热修前的八项地区总册决议、南宋文化和版本号。未经原始包逐字节核对。旧版悬停决议可能卡住游戏，日常游玩请用 1.1.8 热修 1。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.8"
+  },
+  {
+    "id": "1.1.7-hotfix.1/1",
+    "version": "1.1.7-hotfix.1",
+    "title": "康拉丁与西西里王位",
+    "text": "合并康拉丁在耶路撒冷与西西里的两份人物记录，修正亲属关系及曼弗雷德的任期。独立的卢切拉康拉丁仍然保留。新开战役才能使用修订后的亲属关系。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.7-hotfix.1"
+  },
+  {
+    "id": "1.1.7/1",
+    "version": "1.1.7",
+    "title": "开局总览",
+    "text": "新增五章开局总览和八个国家的介绍，涵盖帝国选举、地中海、亚洲战事及开局设置。可跳过总览，也可从国家列表上方重新打开。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.7"
+  },
+  {
+    "id": "1.1.6/1",
+    "version": "1.1.6",
+    "title": "幼主与摄政",
+    "text": "清理未成年人物提前获得的统治者、将领和艺术家特质。幼主在位时，摄政去世后可以另选继任者。新增三档模拟性能选项，可在开局游戏规则中选择。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.6"
+  },
+  {
+    "id": "1.1.5/1",
+    "version": "1.1.5",
+    "title": "皇室、门阀与君士坦丁堡",
+    "text": "重整罗马宫廷，加入亲族举荐、储位誓言、军镇选边和内战后的处置。君士坦丁堡的城区可以分期修缮。选定推荐国家后，可在地图上调整难度、铁人模式和游戏规则。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.5"
+  },
+  {
+    "id": "1.1.4/1",
+    "version": "1.1.4",
+    "title": "阿拉吉翁",
+    "text": "将上一版的「复兴军区」改称「阿拉吉翁」，重写这一官僚部门的说明。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.4"
+  },
+  {
+    "id": "1.1.3/1",
+    "version": "1.1.3",
+    "title": "色雷斯军区",
+    "text": "罗马开局设有色雷斯军区，国库按月拨付军饷。设立新军区需要相应的官僚部门和相当于两年收入的经费。新军区默认获得派遣军官和军事支持。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.3"
+  },
+  {
+    "id": "1.1.2/1",
+    "version": "1.1.2",
+    "title": "紫袍与元老院",
+    "text": "加入「紫袍与元老院」「十五世纪的危机」「东方的失败」和「西方的失败」。罗马的历史事件延续到 1453 年。哈布斯堡新增「世袭领地与皇冠」。各地事件换用新插图。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.2"
+  },
+  {
+    "id": "1.1.1/1",
+    "version": "1.1.1",
+    "title": "约翰四世复位",
+    "text": "约翰四世复位后，巴列奥略文艺复兴事件不再触发。修正突厥迁徙压力的提示文字。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.1"
+  },
+  {
+    "id": "1.1.0/1",
+    "version": "1.1.0",
+    "title": "哈布斯堡家族的崛起",
+    "text": "加入哈布斯堡家族的崛起局势，调整大空位时期的选举及奥地利的归属。修订罗马与东亚各国称谓，调整罗马和罗姆的开局实力。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.1.0"
+  },
+  {
+    "id": "1.0.1b/1",
+    "version": "1.0.1b",
+    "title": "罗姆苏丹国的存续",
+    "text": "重绘「罗姆苏丹国的存续」局势图标，使其与另外七幅局势图标的画风一致。启动器仍显示 1.0.1。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.0.1b"
+  },
+  {
+    "id": "1.0.1/1",
+    "version": "1.0.1",
+    "title": "裂土黎明首次发布",
+    "text": "战役从 1261 年 8 月 15 日开始。米海尔八世重返君士坦丁堡，德意志诸侯争夺空悬的王位。玩家也可以率领南宋应对蒙古大军。",
+    "url": "https://github.com/hicojuxy/eu5-1261-releases/releases/tag/v1.0.1"
+  }
+]
