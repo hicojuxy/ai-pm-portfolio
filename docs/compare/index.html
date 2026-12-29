@@ -30,7 +30,7 @@
     <section class="panel prompt" aria-labelledby="ask-title">
       <div class="line"><h2 id="ask-title">你想核对什么？</h2><a class="muted-link" href="#review">为什么要确认 →</a></div>
       <form id="askForm"><input id="ask" aria-label="输入要核对的问题" maxlength="320" autocomplete="off" placeholder="例如，哪家比上次降得最多？" required><button class="btn deep">识别意图</button></form>
-      <div class="suggestions" id="examples"><button>哪家到手便宜？</button><button>谁的降幅最大？</button><button>哪些被排除了？</button></div>
+      <div class="suggestions" id="examples"><button>哪家到手便宜？</button><button>谁的降额最大？</button><button>哪些被排除了？</button></div>
       <div id="plan" role="status"><div><b id="planHead">先选工具，再算金额</b><p id="planBody">浏览器使用本地规则推荐工具。你也可以直接点击下面的三种查询。不会替你购买、改价或通知他人。</p></div><button id="confirm" class="btn deep" hidden>确认查询</button></div>
     </section>
   </div>
@@ -48,12 +48,13 @@
       <button data-choice="drop">降价记录 <b id="countDrop"></b></button>
       <button data-choice="audit">排除原因 <b id="countAudit"></b></button>
     </div>
+    <div class="metricRow" id="metricRow" hidden><span>降价排名依据</span><div class="pills" role="group" aria-label="降价口径"><button data-metric="amount">每瓶降额 ¥</button><button data-metric="percent">降幅 %</button></div></div>
     <div class="tableHead" id="tableHead"></div>
     <div id="records"></div>
     <p class="ledgerNote" id="ledgerNote"></p>
   </div>
   <details class="scope"><summary>怎么算出这个价格？</summary><p>每瓶人民币价 =（整包标价 + 单包运费 − 适用会员券）× 人民币换算率 ÷ 包装件数。假设标价已经含税，同一目的地，一次购买一包，会员已具备资格。示例汇率只是演示参数。多件装须支付整包总额。现价按未取整金额排序，页面金额保留两位小数。</p>
-  <p>「降价记录」把同一条报价的上次标价按本次汇率、运费和券重算，以两次显示的单瓶价格相减，比较降额。未保存上次标价或当时标价小于所用优惠时不参与。它不能还原历史结账单，也不预测未来价格。</p>
+  <p>「降价记录」把同一条报价的上次标价按本次汇率、运费和券重算。上次单价减本次单价是降额，再除以上次单价是降幅。未保存上次标价或当时标价小于所用优惠时不参与。它不能还原历史结账单，也不预测未来价格。</p>
   <p>可比条件包括已核实型号、单瓶容量、颜色、包装件数、在库、时效和明确的运费。未知运费与包邮分开处理。管理报价支持导入或保存 JSON 快照。所有操作仅限本页，刷新后恢复模拟数据。</p></details>
 </section>
 <section id="review" hidden>
@@ -70,7 +71,7 @@
     <h3 id="question"></h3><p id="gold"></p>
     <div id="answers"></div>
     <p class="note" id="why"></p>
-    <div class="tools"><button id="again" class="btn deep">带到报价台重试 →</button><a class="muted-link" href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/projects/compare/eval/mcp-traces.json">查看本地模型与 MCP 调用 ↗</a></div>
+    <div class="tools"><button id="again" class="btn deep">带到报价台重试 →</button><a class="muted-link" href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/projects/compare/eval/mcp-metric-traces.json">查看本地模型与 MCP 调用 ↗</a></div>
   </div>
   <div class="panel lesson"><h2>为什么把计算和选工具分开？</h2><p>首轮 Qwen 把八道查降幅的问题全部交给了最低价工具。按默认样例，澄河百货现价最低，海岬商店却降得最多。选错工具后，每步计算都可能是对的，结论仍会误导运营。</p>
   <p>复盘后增加了明确词语的优先级，并用第二组题检查。新题 V19 要求外发，仍被建议查最低价。网页另加外发拦截，保存原始错误。模型和规则都没有操作店铺的权限。</p></div>

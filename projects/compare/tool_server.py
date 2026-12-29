@@ -1,6 +1,6 @@
 """Read-only MCP tool surface used by the local operator and the integration tests."""
 from pathlib import Path
-from typing import Any
+from typing import Any,Literal
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 import json,subprocess
@@ -25,9 +25,9 @@ def lowest(snapshot:dict[str,Any]|None=None)->dict[str,Any]:
 
 
 @app.tool(annotations=SAFE,structured_output=True)
-def drop(snapshot:dict[str,Any]|None=None)->dict[str,Any]:
-    """Find offers cheaper than their prior list prices under the same conditions, largest drop first."""
-    return local(choice='drop',snapshot=snapshot)
+def drop(snapshot:dict[str,Any]|None=None,metric:Literal['amount','percent']|None=None)->dict[str,Any]:
+    """Rank price cuts by amount or percentage. Defaults to the snapshot choice, then amount."""
+    return local(choice='drop',snapshot=snapshot,metric=metric)
 
 
 @app.tool(annotations=SAFE,structured_output=True)

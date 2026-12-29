@@ -12,7 +12,7 @@ def check():
     assert decide('谁的降幅最大',fake)['state']=='clarify'
     assert decide('哪家到手便宜',fake)['execution'] is None
     assert decide('查什么都行',lambda q:dict(raw='not-a-tool'))['state']=='clarify'
-    for name,q,amount in [('lowest','哪家到手便宜','¥73.44 / 瓶'),('drop','谁的降幅最大','每瓶降 ¥14.40'),('audit','排除的原因','8 条未纳入')]:
+    for name,q,amount in [('lowest','哪家到手便宜','¥73.44 / 瓶'),('drop','谁的降额最大','每瓶降 ¥14.40'),('drop','谁的降幅最大','降幅 14.39%'),('audit','排除的原因','8 条未纳入')]:
         r=decide(q,fake,name)
         assert r['state']=='read' and r['execution']['called']==name
         assert r['manual_override']==(name!='lowest')

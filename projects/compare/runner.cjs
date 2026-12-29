@@ -6,8 +6,10 @@ const market=require(app+'offers.js'),calc=require(app+'calc.js'),policy=require
 try{
   const data=fs.readFileSync(0,'utf8');
   if(data.length>500000)throw Error('Payload too big');
-  const {choice,snapshot,q}=JSON.parse(data);
-  const out=choice==='plan'?policy.propose(q):calc.compact(snapshot||market(),choice);
+  const {choice,snapshot,q,metric}=JSON.parse(data);
+  const source=snapshot??market();
+  if(choice==='drop'&&metric)source.settings.dropMetric=metric;
+  const out=choice==='plan'?policy.propose(q):calc.compact(source,choice);
   process.stdout.write(JSON.stringify(out));
 }catch(e){
   console.error(String(e.message).slice(0,120));

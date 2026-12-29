@@ -66,4 +66,14 @@ group('Tools and archived executions',()=>{
   for(const r of traces.filter(x=>x.execution))check(r.execution.response,compact(example(),r.confirmed));
   check(traces.find(r=>r.id==='V19').state,'blocked');
 });
+group('Amount and percentage are distinct questions',()=>{
+  const m=example();
+  const a=m.offers[3];
+  m.offers=[{...a,id:'A',price:85,previous:100,freight:0},{...a,id:'B',price:40,previous:50,freight:0}];
+  check(tools(m,'drop').winnerIds,['A']);
+  m.settings.dropMetric='percent';check(tools(m,'drop').winnerIds,['B']);
+  check(compact(m,'drop').items.map(r=>r.decrease_percent),[20,15]);
+  m.offers[0].price=80;check(tools(m,'drop').winnerIds,['A','B']);
+  m.settings.dropMetric='other';assert.throws(()=>validate(m));checks++;
+});
 console.log(checks,'checks passed');

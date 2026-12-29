@@ -1,10 +1,10 @@
 # AI product portfolio · hicojuxy
 
-[Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Five-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [Offline ZIP](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
+[Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Six-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [Offline ZIP](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
 
-I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These four projects show how I turn a failure I can reproduce into a product decision.
+I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These five projects show how I turn a failure I can reproduce into a product decision.
 
-## Featured · LabelProof — When a title and the OCR result agree on the wrong count
+## 1 · LabelProof — When a title and the OCR result agree on the wrong count
 
 [Try the app](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/) · [57-second walkthrough](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4) · [Product decisions](projects/labelproof/) · [Raw results](projects/labelproof/evaluation/) · [Workflow and tools](projects/labelproof/TOOLKIT.md)
 
@@ -14,7 +14,15 @@ Retrying a smaller image region raised the number of synthetic cards with all th
 
 I separately ran two prompts on 36 synthetic text labels each with a local Qwen3-0.6B model. Even after removing outer code fences, the better prompt filled 13 fields that should have stayed empty. The app drafts copy from checked facts using a template. The [interactive report](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab) shows all 72 responses and both scoring rules.
 
-## 1 · PatchLens — Should we ship two extra correct answers?
+## 2 · PriceDesk — Lowest today or down the most?
+
+A lower sticker price can hide a shipping fee. A big price cut can still leave a seller more expensive than its peers. I built a [read-only comparison tool](https://hicojuxy.github.io/ai-pm-portfolio/compare/) with 12 synthetic offers, editable assumptions and a reviewable calculation for each result.
+
+In the first test, a local model routed all eight price-drop questions to the lowest-price tool. A revised rule-based suggestion system got 19 of 24 additional questions right, including correct requests for clarification. The user confirms the tool. A local Qwen and MCP version records suggestions and manual corrections without shop access.
+
+[42-second demo](https://hicojuxy.github.io/ai-pm-portfolio/compare/demo.mp4) · [Product and tests](projects/compare/) · [Local MCP traces](projects/compare/eval/mcp-metric-traces.json)
+
+## 3 · PatchLens — Should we ship two extra correct answers?
 
 I maintain game mods. Players reading a single patch note can face two opposite instructions. The stutter fix works on existing saves, while the culture adjustment requires a new game. I built a [search tool](https://hicojuxy.github.io/patchlens/) that keeps release IDs, verbatim excerpts and context together.
 
@@ -30,13 +38,13 @@ A follow-up like “Which version fixed it?” sometimes pushed a correct match 
 
 The [32 targeted probes](experiments/) include 12 positive queries drawn from six passages. They measure retrieval and excerpt selection. They cannot estimate real user accuracy or generated answer quality. A [separate 54-case comparison](https://hicojuxy.github.io/ai-pm-portfolio/examples/retrieval.html) covers development regressions.
 
-## 2 · Atuan — Which decisions belong to the user?
+## 4 · Atuan — Which decisions belong to the user?
 
 A note may contain two proposed tasks while I can only commit to one. In [Atuan](https://github.com/hicojuxy/atuan), an optional model proposes a plan using read-only tools. I can inspect sources and approve a subset of changes. The app rejects stale edits, guards against duplicate confirmation and rolls back a failed batch.
 
 [Try the approval simulation](https://hicojuxy.github.io/ai-pm-portfolio/#atuan) · [Review a simulated shift handover](https://hicojuxy.github.io/ai-pm-portfolio/examples/handover.html) · [Inspect the tests](https://github.com/hicojuxy/atuan/actions/runs/51623646437)
 
-## 3 · Punpun AI — Has the user seen an answer?
+## 5 · Punpun AI — Has the user seen an answer?
 
 A server can finish a request after spending the output budget on reasoning alone. In this [desktop client](https://github.com/hicojuxy/punpun-ai) I require visible answer text and measure the wait for that text separately from overall completion. On one Windows machine the first full Vulkan request took **5.79 s**, versus a median of **0.25 s** for three warm requests. That gap matters when designing the first-run experience.
 

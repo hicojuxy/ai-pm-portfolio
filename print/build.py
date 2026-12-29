@@ -1,4 +1,4 @@
-"""Create the printable five-page portfolio. Requires qrcode and playwright."""
+"""Create the printable six-page portfolio. Requires qrcode and playwright."""
 from pathlib import Path
 import argparse
 import qrcode
@@ -23,6 +23,7 @@ def qr_svg(url,name):
 def build(channel):
     qr_svg(URL,'qr.svg')
     qr_svg(URL+'labelproof/','qr-labelproof.svg')
+    qr_svg(URL+'compare/','qr-compare.svg')
     with sync_playwright() as p:
         with p.chromium.launch(channel=channel) as browser:
             page=browser.new_page()
@@ -30,7 +31,7 @@ def build(channel):
             page.goto((HERE/'portfolio.html').as_uri())
             page.evaluate("document.fonts.ready")
             assert page.locator('#timings tr').count()==5
-            assert page.locator('.page').count()==5
+            assert page.locator('.page').count()==6
             assert page.evaluate('Array.from(document.images).every(i=>i.complete && i.naturalWidth>0)')
             gaps=page.evaluate("""Array.from(document.querySelectorAll('.page'), p=>{
               const rect=s=>p.querySelector(s).getBoundingClientRect();

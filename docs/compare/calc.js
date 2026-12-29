@@ -13,6 +13,7 @@ function priceTools(){
     check(t&&word(t.model,48)&&word(t.color,14)&&integer(t.ml,1,20000)&&t.pack===1,'目标是单瓶，需填写型号、颜色及整数毫升数。');
     check(s&&num(s.usd,.01,100)&&num(s.eur,.01,100)&&[12,24,48,72].includes(s.hours)
       &&typeof s.member==='boolean'&&typeof s.allowPacks==='boolean','请检查演示汇率、小数位、时效和优惠条件。');
+    check(s.dropMetric===undefined||['amount','percent'].includes(s.dropMetric),'请指定降额或降幅口径。');
     check(Array.isArray(o)&&o.length>=1&&o.length<=200,'每次支持 1–200 条报价。');
     const ids=new Set();
     o.forEach((v,i)=>{
@@ -61,18 +62,20 @@ function priceTools(){
     const tie=(a,b)=>a.offer.id.localeCompare(b.offer.id,'en');
     const priceSort=(a,b)=>(a.total*b.denom-b.total*a.denom)||tie(a,b);
     const withoutHistory=accepted.filter(r=>r.previous===null);
-    const down=accepted.filter(r=>r.delta!==null&&r.delta>0).sort((a,b)=>b.delta-a.delta||tie(a,b));
+    const percent=m.settings.dropMetric==='percent';
+    const deltaSort=(a,b)=>percent?b.delta*a.previous-a.delta*b.previous:b.delta-a.delta;
+    const down=accepted.filter(r=>r.delta!==null&&r.delta>0).sort((a,b)=>deltaSort(a,b)||tie(a,b));
     const rank=accepted.slice().sort(priceSort);
     const picks={lowest:rank,drop:down,audit:excluded}[choice];
     const first=picks[0];
     let winners=[];
     if(choice==='lowest'&&first)winners=rank.filter(r=>r.total*first.denom===first.total*r.denom);
-    if(choice==='drop'&&first)winners=down.filter(r=>r.delta===first.delta);
+    if(choice==='drop'&&first)winners=down.filter(r=>deltaSort(r,first)===0);
     const winnerIds=winners.map(r=>r.offer.id);
     const names=winners.map(r=>r.offer.seller).join('、');
     const result=choice==='audit'?excluded.length+' 条未纳入':
       !first?choice==='lowest'?'暂无可比报价':accepted.length===withoutHistory.length?'暂无可比历史':'未发现降价':
-      (choice==='drop'?'每瓶降 '+yuan(first.delta):yuan(first.unit)+' / 瓶');
+      (choice==='drop'?(percent?'降幅 '+(100*first.delta/first.previous).toFixed(2)+'%':'每瓶降 '+yuan(first.delta)):yuan(first.unit)+' / 瓶');
     const caption=choice==='audit'?excluded.length?'查看未纳入的原因':'当前全部可比':
       !first?choice==='lowest'?'先核实资料或调整筛选条件':'只比较有上次标价的记录':
       names+(winners.length>1?' · 并列':'');
@@ -81,9 +84,12 @@ function priceTools(){
   }
   function compact(m,choice){
     const v=tools(m,choice);
+    const ratio=choice==='drop'&&m.settings.dropMetric==='percent';
     return {choice:v.choice,summary:v.result,channels:v.caption,snapshot_size:v.count,eligible:v.eligible,
+      ...(ratio?{drop_metric:'percent'}:{}),
       no_prior:v.withoutHistory,drops:v.drops,excluded:v.rejected,
       items:v.picks.map(r=>({id:r.offer.id,seller:r.offer.seller,reasons:r.reasons,
+         ...(ratio?{decrease_percent:+(100*r.delta/r.previous).toFixed(2)}:{}),
          landed:r.accepted?yuan(r.money):null,unit:r.accepted?yuan(r.unit):null,
          prior:r.previous===null?null:yuan(r.previous),saving:r.delta===null?null:yuan(r.delta)})),
       scope:'模拟报价或本次录入。已给金额假定含税，上一轮标价按相同运费、券和汇率重算。未访问店铺。'};

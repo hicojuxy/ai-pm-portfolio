@@ -22,6 +22,8 @@ ARTICLES = {
     "projects/labelproof/README.md": "09　对版产品需求",
     "projects/labelproof/evaluation/README.md": "10　识别和模型评测",
     "projects/labelproof/TOOLKIT.md": "11　对版工作流与工具",
+    "projects/compare/README.md": "12　比到手产品方案",
+    "projects/compare/eval/README.md": "13　比价工具评测",
 }
 PUBLIC = ["index.html", "review.html", "pilot.html", "portfolio.pdf", "home.js",
           "study.html", "study.css", "study.js",
@@ -47,6 +49,12 @@ DATA += ["projects/labelproof/" + n for n in (
     "mcp/check.py", "mcp/server.py", "tools/build_ocr.py", "skills/labelproof-review/scripts/review.cjs",
     "skills/labelproof-review/SKILL.md"
 )] + ["tests/labelproof.py"]
+COMPARE_PUBLIC = ["app.js","calc.js","demo.mp4","desk.js","followup.js","mark.svg","offers.js",
+    "policy.js","results.js","router.js","style.css","suggest.js"]
+DATA += ["projects/compare/" + n for n in ("agent.py","tool_server.py","check.py","test.cjs","runner.cjs")]
+DATA += ["projects/compare/eval/" + n for n in ("protocol.md","next.md","queries.json","plan.json",
+    "model.jsonl","followup.json","followup-model.jsonl","score.cjs","run_local.py","mcp-traces.json","mcp-metric-traces.json")]
+DATA += ["tests/compare.py"]
 FILES = {}
 
 
@@ -91,6 +99,8 @@ def target(url, source=""):
         return "index.html" + suffix
     if src.startswith("docs/"):
         return src[5:] + suffix
+    if src == "projects/compare/desk.png":
+        return "assets/compare-ui.png"
     if src == "projects/labelproof/interface.png":
         return "assets/labelproof-ui.png"
     if src == "projects/labelproof/skills/labelproof-review":
@@ -134,7 +144,7 @@ def build():
         if name in ("index.html", "pilot.html", "review.html", "study.html"):
             page = translate(file.read_text(encoding="utf-8"))
             page = re.sub(r'<a [^>]*href="offline.zip"[^>]*>[^<]+</a>',
-                          '<a class="under" href="notes/index.html">阅读十一份离线资料 →</a>', page)
+                          '<a class="under" href="notes/index.html">阅读十三份离线资料 →</a>', page)
             page = page.replace(f'<a class="wide" href="{GIT}">GitHub ↗</a>',
                                 '<a class="wide" href="notes/index.html">离线资料</a>')
             put(name, page)
@@ -161,6 +171,15 @@ def build():
         review = review.replace('href="'+GIT+'/tree/main/'+src+'"','href="../'+note_path(src+'/README.md')+'"')
     review = review.replace('产品文档与源码 ↗','产品文档与源码').replace('数据与复现 ↗','数据与复现')
     put("labelproof/index.html", review)
+    put("assets/compare-ui.png", (ROOT/"projects/compare/desk.png").read_bytes())
+    for file in COMPARE_PUBLIC:
+        put("compare/" + file, (DOCS/"compare"/file).read_bytes())
+    desk = (DOCS/"compare/index.html").read_text(encoding="utf8")
+    for src in ("projects/compare/eval", "projects/compare"):
+        desk = desk.replace('href="'+GIT+'/tree/main/'+src+'"','href="../'+note_path(src+'/README.md')+'"')
+    src = "projects/compare/eval/mcp-metric-traces.json"
+    desk = desk.replace('href="'+GIT+'/blob/main/'+src+'"','href="../'+data_path(src)+'"')
+    put("compare/index.html", desk)
     for src in DATA + RUNS:
         put(data_path(src), (ROOT / src).read_bytes())
     put("notes/notes.css", (ROOT / "print/notes.css").read_bytes())
@@ -174,14 +193,14 @@ def build():
         return "<ul>" + "".join(f'<li><a href="../{data_path(s)}">{s}</a></li>' for s in items) + "</ul>"
     intro = """<h1>离线资料目录</h1><p>先来<a href="../labelproof/index.html">检查包装图和商品标题</a>，或<a href="../review.html#N01">复核一次误返回</a>，
 也可以<a href="../index.html#atuan">试试待办冲突</a>或<a href="../pilot.html">改变试点假设</a>。
-这里的文档与数据随包保存。向招聘方转发时可以使用<a href="../portfolio.pdf">五页 PDF</a>。</p>"""
+这里的文档与数据随包保存。向招聘方转发时可以使用<a href="../portfolio.pdf">六页 PDF</a>。</p>"""
     intro += "<h2>案例与研究</h2><ol>" + "".join(
         f'<li><a href="{path.basename(note_path(s))}">{t[3:]}</a></li>' for s,t in ARTICLES.items()) + "</ol>"
     intro += '<h2 id="runs">五条推理路径</h2>' + linked(RUNS)
     intro += "<h2>评测与分析文件</h2><p>代码以纯文本保存，完整运行说明请查阅"
     intro += f'<a href="{GIT}/blob/main/REPRODUCE.md">仓库说明</a>。</p>' + linked(DATA)
     put("notes/index.html", page_html("离线资料目录", intro))
-    put("打开说明.txt", "\ufeff解压后双击 index.html。十一份文档在 notes/index.html，五页作品集为 portfolio.pdf。\r\n"
+    put("打开说明.txt", "\ufeff解压后双击 index.html。十三份文档在 notes/index.html，六页作品集为 portfolio.pdf。\r\n"
         "对版的图片识别、录屏、评审与测算可离线使用。实时版本检查、原项目及外部网页需联网。数据示例与实测边界见各页说明。\r\n"
         + SITE + "\r\n")
     for name, content in FILES.items():

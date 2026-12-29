@@ -10,6 +10,7 @@
   const currency={USD:'$',EUR:'€',CNY:'¥'};
   const money=(v,c)=>v===null?'未知':currency[c]+v.toFixed(2);
   let m=exampleMarket(),choice='lowest',source='模拟报价',pending=null,snap,firstVersion=0;
+  const metricFor=q=>/降幅|百分比|比例|跌幅|%|percent|relative/i.test(q)?'percent':'amount';
   const sample=()=>source==='模拟报价'&&m.settings.usd===7.2&&m.settings.eur===7.8;
   function clearPlan(){
     pending=null;
@@ -24,12 +25,13 @@
     const support=v.choice!=='hold';
     pending=support?v.choice:null;
     $('plan').dataset.tone=v.blocked?'blocked':'ready';
-    text('planHead',v.blocked?'未执行请求':support?'建议工具 · '+labels[pending]:'需要澄清');
+    text('planHead',v.blocked?'未执行请求':support?'建议工具 · '+labels[pending]+(pending==='drop'?(metricFor(q)==='percent'?' · 按降幅':' · 按降额'):''):'需要澄清');
     text('planBody',v.why+' 当前结果未变。');
     $('confirm').hidden=!support;
   }
   function perform(k,fromAsk=false){
     const awaiting=pending;
+    if(k==='drop'&&fromAsk)m.settings.dropMetric=metricFor($('ask').value);
     choice=k;
     clearPlan();render();
     if(fromAsk){
@@ -46,6 +48,7 @@
   };
   $('confirm').onclick=()=>{if(pending)perform(pending,true);};
   document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>perform(b.dataset.choice,Boolean(pending)));
+  document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{m.settings.dropMetric=b.dataset.metric;clearPlan();render();});
   function fields(v){
     const names={lowest:['渠道','整包标价','运费','件数','每瓶到手'],drop:['渠道','上次每瓶','当前每瓶','降幅','每瓶降额'],audit:['渠道','整包标价','规格','采集时距','排除原因']}[choice];
     const table=$('tableHead');table.replaceChildren();
@@ -62,10 +65,11 @@
       el(title,'b',o.seller);el(title,'small',o.id+' · '+o.currency);
       const label=money(o.price,o.currency);
       const str=choice==='lowest'?[label,money(o.freight,o.currency),o.pack+' 件',yuan(r.unit)]:
-        choice==='drop'?[yuan(r.previous),yuan(r.unit),r.previous>0?(100*r.delta/r.previous).toFixed(1)+'%':'—',yuan(r.delta)]:
+        choice==='drop'?[yuan(r.previous),yuan(r.unit),r.previous>0?(100*r.delta/r.previous).toFixed(2)+'%':'—',yuan(r.delta)]:
         [label,o.ml+' mL × '+o.pack,o.age+' 小时',r.reasons.join('、')];
       str.forEach((s,i)=>{
-        const cell=el(head,'span',s,i===3?(choice==='audit'?'issue':'key'):'cell');
+        const key=choice==='drop'&&m.settings.dropMetric==='percent'?2:3;
+        const cell=el(head,'span',s,i===key?(choice==='audit'?'issue':'key'):'cell');
         cell.dataset.title=names[i+1];
       });
       const calc=el(row,'div',null,'calc'),body=el(calc,'div');
@@ -90,7 +94,10 @@
     text('dataset',source+'　/　'+v.count+' 条记录');
     text('model',t.model);text('sku',t.ml+' mL · '+t.color+' · '+(s.allowPacks?'折合单瓶':'单件装'));
     $('bottle').hidden=source!=='模拟报价';
-    text('summaryTitle',{lowest:'最低含运费单价',drop:'最大单瓶降额',audit:'当前比较范围'}[choice]);
+    const percent=s.dropMetric==='percent';
+    $('metricRow').hidden=choice!=='drop';
+    document.querySelectorAll('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metric===(s.dropMetric||'amount'))));
+    text('summaryTitle',{lowest:'最低含运费单价',drop:percent?'最大相对降幅':'最大单瓶降额',audit:'当前比较范围'}[choice]);
     text('price',v.result);text('winner',v.caption);
     let insight=v.eligible+' 条可比，'+v.rejected+' 条排除。点击下方报价可展开原始金额和计算依据。';
     if(choice==='lowest'&&v.picks.length){
@@ -109,7 +116,7 @@
     document.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(choice===b.dataset.choice)));
     fields(v);
     text('ledgerNote',choice==='audit'?'同一条报价可能有多种原因，每条只统计一次。点击展开可核对来源条件。':choice==='drop'?
-      '按单瓶降额降序排列。上次标价按本次运费、汇率和优惠重算。点击展开查看明细。':
+      (percent?'按降幅降序，降幅等于单瓶降额除以上次单价。':'按单瓶降额降序排列。')+'上次标价按本次条件重算。点击展开查看明细。':
       '按含运费的每瓶价格排序。点击一行查看公式和整包实付。金额假定已含税，示例汇率为演示参数。');
   }
   for(const id of ['member','allowPacks','hours'])$(id).onchange=()=>{

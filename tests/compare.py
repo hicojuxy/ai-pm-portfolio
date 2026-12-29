@@ -53,6 +53,8 @@ def check(browser,site,w,offline=False,screenshot=None):
     see('#planHead','降价记录')
     price('73.44')
     click('#confirm')
+    price('14.39%')
+    click('[data-metric="amount"]')
     price('14.40');see('#winner','海岬')
     assert loc('#records details').count()==3
     fit()

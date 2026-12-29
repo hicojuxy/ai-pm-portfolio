@@ -13,6 +13,8 @@
 3. **检查误判。** [打开 I21](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21)，看原图局部和 0.896 的识别分数。展开「查看或校正识别文字」，将 4 PACK 改为 1 PACK。此时才看得到标题的错误。
 4. **交给同事。** [批量检查](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#batch) 中有 12 条模拟记录。筛出 3 条冲突，展开证据，单独导出。也能下载[CSV 模板与示例表](../../docs/labelproof/example.csv)，换自己的数据核对。
 
+确认过的单条核对单也能在[比到手报价台](https://hicojuxy.github.io/ai-pm-portfolio/compare/)导入，只取三项包装规格。型号、渠道和报价要另行核实。
+
 ## 为什么先做这一步
 
 我的场景假设是，运营为了快速建立同系列商品，可能把蓝色双瓶的标题复制给橙色单瓶，只改颜色。新标题依旧流畅，错误藏在规格里。运营需要知道**哪里值得再看一眼**，复核人需要看见原始证据。这个假设还没有经过店铺访谈。

@@ -69,7 +69,7 @@ figure img{width:100%;display:block;border:1px solid #cedbd3;border-radius:7px;b
 .cover .band{padding-block:12.5mm 11.5mm}
 .cover .project{padding:16px 0}
 .cover .project:first-of-type{border-top:0}
-.cover .lead-project .num{font:600 18pt/1.25 Georgia,serif}
+
 .cover .band p{font-size:11.4pt}
 .featured-head{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:27px;padding-block:17px 15px}
 .featured-head img{width:96px;height:96px;display:block}
@@ -85,3 +85,13 @@ figure img{width:100%;display:block;border:1px solid #cedbd3;border-radius:7px;b
 .feature .result .resource{margin-top:8px}
 .feature .lp-scores td,.feature .lp-scores th{padding:6px 8px}
 .feature .lp-scores td:nth-child(3){font-weight:650;color:var(--a)}
+
+.cover .project{padding:10px 0}
+.cover .project p{font-size:10.5pt;line-height:1.58;margin:5px 0 6px}
+.cover .band{padding-block:10.5mm 10mm}
+.cover .quick{padding-block:12px}
+.cost-page .lp-scores td:nth-child(3){color:var(--ink);font-weight:400}
+.cost-page .lp-scores td.highlight{font-weight:700;color:#085941;background:var(--mint)}
+.cost-page .callout{margin-top:13px}
+.cost-page h3{margin-top:16px}
+.cost-page .result h3{margin-top:0}

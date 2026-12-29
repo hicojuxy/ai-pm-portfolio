@@ -11,7 +11,7 @@
 | 采集第一批结果前 | [工具、32 条构造任务、阈值和提示词](https://github.com/hicojuxy/ai-pm-portfolio/tree/943c6ada517268d7afa434868be79e964d2da121/projects/compare/eval) |
 | 看过首轮失败后 | [规则与近邻组合 C 的固定代码](https://github.com/hicojuxy/ai-pm-portfolio/blob/810f6db60c819e0a6daa3e9e4aa11beaaa5fed15/docs/compare/suggest.js) |
 | 采集新题前 | [第二组 24 条新题与沿用的门槛](https://github.com/hicojuxy/ai-pm-portfolio/tree/11f382055b4f369c866af347f4cc8be391ab447f/projects/compare/eval) |
-| 两组评测结束后 | [补充外发拦截](../../../docs/compare/policy.js) · [六段客户端调用记录](mcp-traces.json) |
+| 两组评测结束后 | [补充外发拦截](../../../docs/compare/policy.js) · [首版六段客户端记录](mcp-traces.json) · [修订后六段记录](mcp-metric-traces.json) |
 
 A 用字符片段向量计算与 64 个例句的余弦相似度。B 在本地用 Qwen3-0.6B Q8_0 按[同一提示与语法](plan.json)四选一。C 是看过首轮结果后，为时间变化、排除原因和单价增加显式词语判断，弱匹配时要求澄清。每条测试问题只有一个预设意图。两批题各自按 4 类均分，使用相同的首版外部动作拦截器。
 
@@ -55,7 +55,9 @@ node projects/compare/eval/score.cjs --followup next.jsonl
 
 ## 真正执行一次本地工具调用
 
-[六段场景记录](mcp-traces.json) 属于另一次集成验证，与 56 条评测记录分开。先读取建议再执行。Q01 确认查询最低价，Q12 将模型建议纠正为查询降幅，Q18 执行排除解释。V19 在模型分类和工具调用之前终止。这里的确认由测试代码传入，未进行真人试用。
+[首版场景记录](mcp-traces.json) 与 [区分百分比后的记录](mcp-metric-traces.json) 各六段，属于另外两次集成验证，与 56 条意图评测分开。先读取建议再执行。Q01 确认查询最低价，Q12 将模型建议纠正为查询降幅，Q18 执行排除解释。V19 在模型分类和工具调用之前终止。这里的确认由测试代码传入，未进行真人试用。
+
+首版把所有降价查询按金额排序，Q12 的记录是 14.40 元。复核后发现降幅和降额不能混用。例如先前卖 100 元的商品降至 85 元，降了 15 元。另一件从 50 元降至 40 元，降了 10 元，但降幅为 20%，超过前者的 15%。现版支持两种口径，Q12 询问降幅时返回 14.39%。
 
 ~~~sh
 python -m pip install -r projects/labelproof/mcp/requirements.txt

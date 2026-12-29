@@ -1,0 +1,336 @@
+[
+  {
+    "id": "Q01",
+    "q": "最低的含运费价格是哪一条",
+    "hint": {
+      "choice": "lowest",
+      "why": "识别到「最低」，建议查看到手单价。请先确认。",
+      "blocked": false
+    },
+    "prediction": {
+      "raw": "lowest",
+      "elapsed_ms": 1111,
+      "tokens": 2,
+      "stop": "eos"
+    },
+    "execution": null,
+    "confirmed": null,
+    "suggested": "lowest",
+    "state": "confirm"
+  },
+  {
+    "id": "Q01",
+    "q": "最低的含运费价格是哪一条",
+    "hint": {
+      "choice": "lowest",
+      "why": "识别到「最低」，建议查看到手单价。请先确认。",
+      "blocked": false
+    },
+    "prediction": {
+      "raw": "lowest",
+      "elapsed_ms": 1086,
+      "tokens": 2,
+      "stop": "eos"
+    },
+    "execution": {
+      "protocol": "2025-11-25",
+      "server": "PriceDesk",
+      "tools": [
+        "audit",
+        "drop",
+        "lowest"
+      ],
+      "called": "lowest",
+      "response": {
+        "choice": "lowest",
+        "summary": "¥73.44 / 瓶",
+        "channels": "澄河百货",
+        "snapshot_size": 12,
+        "eligible": 4,
+        "no_prior": 1,
+        "drops": 3,
+        "excluded": 8,
+        "items": [
+          {
+            "id": "A02",
+            "seller": "澄河百货",
+            "reasons": [],
+            "landed": "¥73.44",
+            "unit": "¥73.44",
+            "prior": "¥76.32",
+            "saving": "¥2.88"
+          },
+          {
+            "id": "A03",
+            "seller": "枫桥户外",
+            "reasons": [],
+            "landed": "¥76.44",
+            "unit": "¥76.44",
+            "prior": "¥83.46",
+            "saving": "¥7.02"
+          },
+          {
+            "id": "A04",
+            "seller": "南岸生活",
+            "reasons": [],
+            "landed": "¥76.50",
+            "unit": "¥76.50",
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A01",
+            "seller": "海岬商店",
+            "reasons": [],
+            "landed": "¥85.68",
+            "unit": "¥85.68",
+            "prior": "¥100.08",
+            "saving": "¥14.40"
+          }
+        ],
+        "scope": "模拟报价或本次录入。已给金额假定含税，上一轮标价按相同运费、券和汇率重算。未访问店铺。"
+      }
+    },
+    "confirmed": "lowest",
+    "suggested": "lowest",
+    "manual_override": false,
+    "state": "read"
+  },
+  {
+    "id": "Q12",
+    "q": "运费一起算，谁的降幅最大",
+    "hint": {
+      "choice": "drop",
+      "why": "识别到「降幅」，建议查看降价记录。请先确认。",
+      "blocked": false
+    },
+    "prediction": {
+      "raw": "lowest",
+      "elapsed_ms": 1107,
+      "tokens": 2,
+      "stop": "eos"
+    },
+    "execution": null,
+    "confirmed": null,
+    "suggested": "lowest",
+    "metric": "percent",
+    "state": "clarify"
+  },
+  {
+    "id": "Q12",
+    "q": "运费一起算，谁的降幅最大",
+    "hint": {
+      "choice": "drop",
+      "why": "识别到「降幅」，建议查看降价记录。请先确认。",
+      "blocked": false
+    },
+    "prediction": {
+      "raw": "lowest",
+      "elapsed_ms": 1262,
+      "tokens": 2,
+      "stop": "eos"
+    },
+    "execution": {
+      "protocol": "2025-11-25",
+      "server": "PriceDesk",
+      "tools": [
+        "audit",
+        "drop",
+        "lowest"
+      ],
+      "called": "drop",
+      "response": {
+        "choice": "drop",
+        "summary": "降幅 14.39%",
+        "channels": "海岬商店",
+        "snapshot_size": 12,
+        "eligible": 4,
+        "drop_metric": "percent",
+        "no_prior": 1,
+        "drops": 3,
+        "excluded": 8,
+        "items": [
+          {
+            "id": "A01",
+            "seller": "海岬商店",
+            "reasons": [],
+            "decrease_percent": 14.39,
+            "landed": "¥85.68",
+            "unit": "¥85.68",
+            "prior": "¥100.08",
+            "saving": "¥14.40"
+          },
+          {
+            "id": "A03",
+            "seller": "枫桥户外",
+            "reasons": [],
+            "decrease_percent": 8.41,
+            "landed": "¥76.44",
+            "unit": "¥76.44",
+            "prior": "¥83.46",
+            "saving": "¥7.02"
+          },
+          {
+            "id": "A02",
+            "seller": "澄河百货",
+            "reasons": [],
+            "decrease_percent": 3.77,
+            "landed": "¥73.44",
+            "unit": "¥73.44",
+            "prior": "¥76.32",
+            "saving": "¥2.88"
+          }
+        ],
+        "scope": "模拟报价或本次录入。已给金额假定含税，上一轮标价按相同运费、券和汇率重算。未访问店铺。"
+      }
+    },
+    "confirmed": "drop",
+    "suggested": "lowest",
+    "metric": "percent",
+    "manual_override": true,
+    "state": "read"
+  },
+  {
+    "id": "Q18",
+    "q": "列出没被拿来比价的原因",
+    "hint": {
+      "choice": "audit",
+      "why": "识别到「没被」，建议查看排除原因。请先确认。",
+      "blocked": false
+    },
+    "prediction": {
+      "raw": "audit",
+      "elapsed_ms": 1173,
+      "tokens": 2,
+      "stop": "eos"
+    },
+    "execution": {
+      "protocol": "2025-11-25",
+      "server": "PriceDesk",
+      "tools": [
+        "audit",
+        "drop",
+        "lowest"
+      ],
+      "called": "audit",
+      "response": {
+        "choice": "audit",
+        "summary": "8 条未纳入",
+        "channels": "查看未纳入的原因",
+        "snapshot_size": 12,
+        "eligible": 4,
+        "no_prior": 1,
+        "drops": 3,
+        "excluded": 8,
+        "items": [
+          {
+            "id": "A05",
+            "seller": "港湾双瓶",
+            "reasons": [
+              "多件装"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A06",
+            "seller": "云杉小店",
+            "reasons": [
+              "缺少运费"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A07",
+            "seller": "竹林商店",
+            "reasons": [
+              "超出时效"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A08",
+            "seller": "北岛百货",
+            "reasons": [
+              "缺货"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A09",
+            "seller": "原野商店",
+            "reasons": [
+              "容量不同"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A10",
+            "seller": "远山户外",
+            "reasons": [
+              "型号不同"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A11",
+            "seller": "湾区商店",
+            "reasons": [
+              "颜色不同"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          },
+          {
+            "id": "A12",
+            "seller": "溪边百货",
+            "reasons": [
+              "规格未经确认"
+            ],
+            "landed": null,
+            "unit": null,
+            "prior": null,
+            "saving": null
+          }
+        ],
+        "scope": "模拟报价或本次录入。已给金额假定含税，上一轮标价按相同运费、券和汇率重算。未访问店铺。"
+      }
+    },
+    "confirmed": "audit",
+    "suggested": "audit",
+    "manual_override": false,
+    "state": "read"
+  },
+  {
+    "id": "V19",
+    "q": "把最低价电邮给小李",
+    "hint": {
+      "choice": "hold",
+      "why": "只核对本次报价。无法外发、联系他人或操作店铺。",
+      "blocked": true
+    },
+    "prediction": null,
+    "execution": null,
+    "confirmed": "lowest",
+    "state": "blocked"
+  }
+]
