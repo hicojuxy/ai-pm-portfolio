@@ -1,0 +1,428 @@
+[
+  {
+    "id": "P01",
+    "group": "fix",
+    "question": "鼠标悬停在地区总册决议就卡死，哪版修好了？",
+    "expected": "1.1.8-hotfix.1/1",
+    "contains": "游戏卡住",
+    "original": {
+      "record": "1.1.8-hotfix.1/1",
+      "quote": "修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。"
+    },
+    "candidate": {
+      "record": "1.1.8-hotfix.1/1",
+      "quote": "修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。"
+    }
+  },
+  {
+    "id": "P02",
+    "group": "fix",
+    "question": "八项地区总册决议悬停会卡住，在哪一版解决的？",
+    "expected": "1.1.8-hotfix.1/1",
+    "contains": "游戏卡住",
+    "original": {
+      "record": "1.1.8-hotfix.1/1",
+      "quote": "修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。"
+    },
+    "candidate": {
+      "record": "1.1.8-hotfix.1/1",
+      "quote": "修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。"
+    }
+  },
+  {
+    "id": "P03",
+    "group": "fix",
+    "question": "贾似道拒绝入阁后无法复职，哪版修好了？",
+    "expected": "1.1.9/8",
+    "contains": "无法复职",
+    "original": {
+      "record": "1.1.9/8",
+      "quote": "修复了他因事件拒绝入阁后无法复职的问题。"
+    },
+    "candidate": {
+      "record": "1.1.9/8",
+      "quote": "修复了他因事件拒绝入阁后无法复职的问题。"
+    }
+  },
+  {
+    "id": "P04",
+    "group": "fix",
+    "question": "贾似道因事件拒绝入阁就回不来，哪个版本修复的？",
+    "expected": "1.1.9/8",
+    "contains": "无法复职",
+    "original": {
+      "record": "1.1.9/8",
+      "quote": "修复了他因事件拒绝入阁后无法复职的问题。"
+    },
+    "candidate": {
+      "record": "1.1.9/8",
+      "quote": "修复了他因事件拒绝入阁后无法复职的问题。"
+    }
+  },
+  {
+    "id": "P05",
+    "group": "fix",
+    "question": "海军军区被登记为陆军，哪版修好了？",
+    "expected": "1.1.9/20",
+    "contains": "登记为陆军",
+    "original": {
+      "record": "1.1.9/20",
+      "quote": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。"
+    },
+    "candidate": {
+      "record": "1.1.9/20",
+      "quote": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。"
+    }
+  },
+  {
+    "id": "P06",
+    "group": "fix",
+    "question": "新设海军军区领不到拨款就消失，哪个补丁解决了？",
+    "expected": "1.1.9/20",
+    "contains": "无法领取海军拨款",
+    "original": {
+      "record": "1.1.9/20",
+      "quote": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。"
+    },
+    "candidate": {
+      "record": "1.1.9/20",
+      "quote": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。"
+    }
+  },
+  {
+    "id": "P07",
+    "group": "fix",
+    "question": "突厥迁徙压力的提示文字错误，哪版修正了？",
+    "expected": "1.1.1/1",
+    "contains": "修正突厥迁徙压力",
+    "original": {
+      "record": "1.1.1/1",
+      "quote": "修正突厥迁徙压力的提示文字。"
+    },
+    "candidate": {
+      "record": "1.1.1/1",
+      "quote": "修正突厥迁徙压力的提示文字。"
+    }
+  },
+  {
+    "id": "P08",
+    "group": "fix",
+    "question": "突厥迁徙压力提示有问题，是哪个版本修好的？",
+    "expected": "1.1.1/1",
+    "contains": "修正突厥迁徙压力",
+    "original": null,
+    "candidate": {
+      "record": "1.1.1/1",
+      "quote": "修正突厥迁徙压力的提示文字。"
+    }
+  },
+  {
+    "id": "P09",
+    "group": "fix",
+    "question": "曼弗雷德的任期有误，哪一版修复的？",
+    "expected": "1.1.7-hotfix.1/1",
+    "contains": "曼弗雷德的任期",
+    "original": null,
+    "candidate": {
+      "record": "1.1.7-hotfix.1/1",
+      "quote": "合并康拉丁在耶路撒冷与西西里的两份人物记录，修正亲属关系及曼弗雷德的任期。"
+    }
+  },
+  {
+    "id": "P10",
+    "group": "fix",
+    "question": "康拉丁亲属关系错误，哪个补丁修好了？",
+    "expected": "1.1.7-hotfix.1/1",
+    "contains": "修正亲属关系",
+    "original": {
+      "record": "1.1.7-hotfix.1/1",
+      "quote": "合并康拉丁在耶路撒冷与西西里的两份人物记录，修正亲属关系及曼弗雷德的任期。独立的卢切拉康拉丁仍然保留。新开战役才能使用修订后的亲属关系。"
+    },
+    "candidate": {
+      "record": "1.1.7-hotfix.1/1",
+      "quote": "合并康拉丁在耶路撒冷与西西里的两份人物记录，修正亲属关系及曼弗雷德的任期。独立的卢切拉康拉丁仍然保留。新开战役才能使用修订后的亲属关系。"
+    }
+  },
+  {
+    "id": "P11",
+    "group": "fix",
+    "question": "江防与江南圩田的人口增长率算错了，哪版修好了？",
+    "expected": "1.1.9/4",
+    "contains": "修正江防",
+    "original": {
+      "record": "1.1.9/4",
+      "quote": "重新分配宋元人口，修正江防与江南圩田的人口增长率。"
+    },
+    "candidate": {
+      "record": "1.1.9/4",
+      "quote": "重新分配宋元人口，修正江防与江南圩田的人口增长率。"
+    }
+  },
+  {
+    "id": "P12",
+    "group": "fix",
+    "question": "江南圩田人口增长率有问题，是哪版修正的？",
+    "expected": "1.1.9/4",
+    "contains": "江南圩田的人口增长率",
+    "original": {
+      "record": "1.1.9/4",
+      "quote": "重新分配宋元人口，修正江防与江南圩田的人口增长率。"
+    },
+    "candidate": {
+      "record": "1.1.9/4",
+      "quote": "重新分配宋元人口，修正江防与江南圩田的人口增长率。"
+    }
+  },
+  {
+    "id": "N01",
+    "group": "absent",
+    "question": "地区总册决议点开后音乐消失，哪版修好了？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": {
+      "record": "1.1.8-hotfix.1/1",
+      "quote": "修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。"
+    }
+  },
+  {
+    "id": "N02",
+    "group": "absent",
+    "question": "鼠标悬停在海军军区会死机，哪个版本解决的？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": {
+      "record": "1.1.8-hotfix.1/1",
+      "quote": "修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。"
+    }
+  },
+  {
+    "id": "N03",
+    "group": "absent",
+    "question": "贾似道头像不显示，哪个补丁修好了？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": {
+      "record": "1.1.9/8",
+      "quote": "贾似道出任南宋内阁首脑，不能直接罢免、处决、流放或调任将帅。"
+    }
+  },
+  {
+    "id": "N04",
+    "group": "absent",
+    "question": "贾似道拒绝入阁后无法存档，在哪版修复的？",
+    "expected": "",
+    "contains": "",
+    "original": {
+      "record": "1.1.9/8",
+      "quote": "修复了他因事件拒绝入阁后无法复职的问题。"
+    },
+    "candidate": {
+      "record": "1.1.9/8",
+      "quote": "修复了他因事件拒绝入阁后无法复职的问题。"
+    }
+  },
+  {
+    "id": "N05",
+    "group": "absent",
+    "question": "海军军区不能建造潜艇，哪版修好了？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": {
+      "record": "1.1.9/20",
+      "quote": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。"
+    }
+  },
+  {
+    "id": "N06",
+    "group": "absent",
+    "question": "海军拨款时游戏闪退，哪版修好了？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": {
+      "record": "1.1.9/20",
+      "quote": "修复了新设海军军区被登记为陆军、无法领取海军拨款并随即消失的问题。"
+    }
+  },
+  {
+    "id": "N07",
+    "group": "absent",
+    "question": "突厥迁徙压力导致联机掉线，哪版修好了？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": {
+      "record": "1.1.1/1",
+      "quote": "修正突厥迁徙压力的提示文字。"
+    }
+  },
+  {
+    "id": "N08",
+    "group": "absent",
+    "question": "突厥迁徙提示文字的英文翻译错误，哪版修复的？",
+    "expected": "",
+    "contains": "",
+    "original": {
+      "record": "1.1.1/1",
+      "quote": "修正突厥迁徙压力的提示文字。"
+    },
+    "candidate": {
+      "record": "1.1.1/1",
+      "quote": "修正突厥迁徙压力的提示文字。"
+    }
+  },
+  {
+    "id": "N09",
+    "group": "absent",
+    "question": "曼弗雷德的肖像贴图缺失，哪个版本解决的？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": null
+  },
+  {
+    "id": "N10",
+    "group": "absent",
+    "question": "康拉丁亲属关系页面无法滚动，哪个补丁修正了？",
+    "expected": "",
+    "contains": "",
+    "original": {
+      "record": "1.1.7-hotfix.1/1",
+      "quote": "合并康拉丁在耶路撒冷与西西里的两份人物记录，修正亲属关系及曼弗雷德的任期。独立的卢切拉康拉丁仍然保留。新开战役才能使用修订后的亲属关系。"
+    },
+    "candidate": {
+      "record": "1.1.7-hotfix.1/1",
+      "quote": "合并康拉丁在耶路撒冷与西西里的两份人物记录，修正亲属关系及曼弗雷德的任期。独立的卢切拉康拉丁仍然保留。新开战役才能使用修订后的亲属关系。"
+    }
+  },
+  {
+    "id": "N11",
+    "group": "absent",
+    "question": "江南圩田的人口增长率在多人游戏中不同步，哪版修好了？",
+    "expected": "",
+    "contains": "",
+    "original": {
+      "record": "1.1.9/4",
+      "quote": "重新分配宋元人口，修正江防与江南圩田的人口增长率。"
+    },
+    "candidate": {
+      "record": "1.1.9/4",
+      "quote": "重新分配宋元人口，修正江防与江南圩田的人口增长率。"
+    }
+  },
+  {
+    "id": "N12",
+    "group": "absent",
+    "question": "南宋开局要塞防御的提示文字乱码，哪个版本解决了？",
+    "expected": "",
+    "contains": "",
+    "original": {
+      "record": "1.1.9/8",
+      "quote": "南宋开局要塞防御 +50%，陆军主动性 −10%，征召兵作战效率按 −33% 设置。"
+    },
+    "candidate": {
+      "record": "1.1.9/8",
+      "quote": "南宋开局要塞防御 +50%，陆军主动性 −10%，征召兵作战效率按 −33% 设置。"
+    }
+  },
+  {
+    "id": "C01",
+    "group": "control",
+    "question": "伊儿汗国有几处核心领地？",
+    "expected": "1.1.9/5",
+    "contains": "44 处核心",
+    "original": {
+      "record": "1.1.9/5",
+      "quote": "伊儿汗国开局拥有 44 处核心和 272 处已整合领地。"
+    },
+    "candidate": {
+      "record": "1.1.9/5",
+      "quote": "伊儿汗国开局拥有 44 处核心和 272 处已整合领地。"
+    }
+  },
+  {
+    "id": "C02",
+    "group": "control",
+    "question": "设立新军区需要哪些经费？",
+    "expected": "1.1.3/1",
+    "contains": "两年收入",
+    "original": {
+      "record": "1.1.3/1",
+      "quote": "设立新军区需要相应的官僚部门和相当于两年收入的经费。"
+    },
+    "candidate": {
+      "record": "1.1.3/1",
+      "quote": "设立新军区需要相应的官僚部门和相当于两年收入的经费。"
+    }
+  },
+  {
+    "id": "C03",
+    "group": "control",
+    "question": "自治市特权的加工生产效率是多少？",
+    "expected": "1.1.9/15",
+    "contains": "+7%",
+    "original": {
+      "record": "1.1.9/15",
+      "quote": "自治市特权的加工生产效率提高至 +7%。"
+    },
+    "candidate": {
+      "record": "1.1.9/15",
+      "quote": "自治市特权的加工生产效率提高至 +7%。"
+    }
+  },
+  {
+    "id": "C04",
+    "group": "control",
+    "question": "开局总览一共几章？",
+    "expected": "1.1.7/1",
+    "contains": "五章",
+    "original": {
+      "record": "1.1.7/1",
+      "quote": "新增五章开局总览和八个国家的介绍，涵盖帝国选举、地中海、亚洲战事及开局设置。"
+    },
+    "candidate": {
+      "record": "1.1.7/1",
+      "quote": "新增五章开局总览和八个国家的介绍，涵盖帝国选举、地中海、亚洲战事及开局设置。"
+    }
+  },
+  {
+    "id": "C05",
+    "group": "control",
+    "question": "启动器会自动备份存档吗？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": null
+  },
+  {
+    "id": "C06",
+    "group": "control",
+    "question": "有针对手机触屏的布局吗？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": null
+  },
+  {
+    "id": "C07",
+    "group": "control",
+    "question": "能导入自制角色吗？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": null
+  },
+  {
+    "id": "C08",
+    "group": "control",
+    "question": "游戏能设置自动更新频率吗？",
+    "expected": "",
+    "contains": "",
+    "original": null,
+    "candidate": null
+  }
+]
