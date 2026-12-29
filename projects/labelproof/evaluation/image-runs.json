@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "I01",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9687,
+        "text": "MORI",
+        "box": [
+          0.39913,
+          0.21304,
+          0.20609,
+          0.07717
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.94,
+        "text": "300 mL",
+        "box": [
+          0.36174,
+          0.37174,
+          0.28087,
+          0.07609
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9621,
+        "text": "1 PACK",
+        "box": [
+          0.35826,
+          0.52826,
+          0.29217,
+          0.07609
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9678,
+        "text": "GREEN",
+        "box": [
+          0.35739,
+          0.68587,
+          0.28609,
+          0.07609
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 300,
+        "pack_count": 1,
+        "color": "green"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 300,
+        "pack_count": 1,
+        "color": "green"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I02",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9673,
+        "text": "MORI",
+        "box": [
+          0.39913,
+          0.21304,
+          0.20609,
+          0.07717
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9569,
+        "text": "350 mL",
+        "box": [
+          0.36174,
+          0.37174,
+          0.28087,
+          0.07609
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9519,
+        "text": "2 PACK",
+        "box": [
+          0.35391,
+          0.52826,
+          0.29652,
+          0.07609
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9676,
+        "text": "BLUE",
+        "box": [
+          0.39478,
+          0.68696,
+          0.21652,
+          0.075
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 350,
+        "pack_count": 2,
+        "color": "blue"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 350,
+        "pack_count": 2,
+        "color": "blue"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I03",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9638,
+        "text": "MORI",
+        "box": [
+          0.38696,
+          0.2087,
+          0.20957,
+          0.08804
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9619,
+        "text": "500 mL",
+        "box": [
+          0.35913,
+          0.36522,
+          0.28087,
+          0.0913
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9638,
+        "text": "3 PACK",
+        "box": [
+          0.35826,
+          0.51957,
+          0.29652,
+          0.09348
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9688,
+        "text": "PINK",
+        "box": [
+          0.41652,
+          0.68043,
+          0.19478,
+          0.08696
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 3,
+        "color": "pink"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 3,
+        "color": "pink"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I04",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9665,
+        "text": "MORI",
+        "box": [
+          0.40783,
+          0.2087,
+          0.2087,
+          0.08804
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9629,
+        "text": "650 mL",
+        "box": [
+          0.36522,
+          0.36413,
+          0.28,
+          0.09239
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.953,
+        "text": "1 PACK",
+        "box": [
+          0.35652,
+          0.52065,
+          0.2913,
+          0.09348
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9668,
+        "text": "RED",
+        "box": [
+          0.4087,
+          0.68152,
+          0.16696,
+          0.0837
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 650,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 650,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I05",
+    "first": [],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.317605,
+      0.173322,
+      0.406895,
+      0.636908
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I06",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9632,
+        "text": "MORI",
+        "box": [
+          0.41652,
+          0.20326,
+          0.2113,
+          0.10109
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9624,
+        "text": "1000 mL",
+        "box": [
+          0.35043,
+          0.35435,
+          0.32,
+          0.11413
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9507,
+        "text": "1 PACK",
+        "box": [
+          0.35391,
+          0.51304,
+          0.29217,
+          0.10978
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.8368,
+        "text": "YELLOw",
+        "box": [
+          0.3087,
+          0.66304,
+          0.35391,
+          0.11848
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 1000,
+        "pack_count": 1,
+        "color": "yellow"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 1000,
+        "pack_count": 1,
+        "color": "yellow"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I07",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9638,
+        "text": "MORI",
+        "box": [
+          0.62522,
+          0.21304,
+          0.11913,
+          0.04565
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9577,
+        "text": "500 mL",
+        "box": [
+          0.60435,
+          0.30652,
+          0.16261,
+          0.04457
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9617,
+        "text": "2 PACK",
+        "box": [
+          0.6,
+          0.39783,
+          0.1713,
+          0.04457
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9597,
+        "text": "BLUE",
+        "box": [
+          0.62261,
+          0.4913,
+          0.12609,
+          0.04457
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 2,
+        "color": "blue"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 2,
+        "color": "blue"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I08",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9638,
+        "text": "MORI",
+        "box": [
+          0.62522,
+          0.21304,
+          0.11913,
+          0.04565
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9396,
+        "text": "650 mL",
+        "box": [
+          0.60348,
+          0.30652,
+          0.16348,
+          0.04457
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9646,
+        "text": "3 PACK",
+        "box": [
+          0.6,
+          0.39783,
+          0.1713,
+          0.04565
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9661,
+        "text": "PINK",
+        "box": [
+          0.6313,
+          0.4913,
+          0.11043,
+          0.04348
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 650,
+        "pack_count": 3,
+        "color": "pink"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 650,
+        "pack_count": 3,
+        "color": "pink"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I09",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.964,
+        "text": "MORI",
+        "box": [
+          0.61913,
+          0.20978,
+          0.12,
+          0.05109
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9596,
+        "text": "750 mL",
+        "box": [
+          0.60087,
+          0.30326,
+          0.16435,
+          0.05109
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9395,
+        "text": "1 PACK",
+        "box": [
+          0.60348,
+          0.39348,
+          0.16957,
+          0.05326
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.966,
+        "text": "RED",
+        "box": [
+          0.64261,
+          0.48913,
+          0.09652,
+          0.04783
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 750,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 750,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I10",
+    "first": [],
+    "extra": [
+      {
+        "flags": 0,
+        "confidence": 0.9637,
+        "text": "MORI",
+        "box": [
+          0.63079,
+          0.21033,
+          0.12093,
+          0.05055
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9567,
+        "text": "1000 mL",
+        "box": [
+          0.59451,
+          0.301,
+          0.18723,
+          0.05472
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9655,
+        "text": "2 PACK",
+        "box": [
+          0.59701,
+          0.39376,
+          0.17222,
+          0.0542
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.967,
+        "text": "ORANGE",
+        "box": [
+          0.57533,
+          0.48548,
+          0.20808,
+          0.05628
+        ]
+      }
+    ],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.562816,
+      0.193651,
+      0.232263,
+      0.362697
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": 1000,
+        "pack_count": 2,
+        "color": "orange"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I11",
+    "first": [],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.578105,
+      0.189737,
+      0.230632,
+      0.372171
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I12",
+    "first": [],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.578105,
+      0.189737,
+      0.201684,
+      0.370526
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I13",
+    "first": [],
+    "extra": [
+      {
+        "flags": 0,
+        "confidence": 0.968,
+        "text": "MORI",
+        "box": [
+          0.48226,
+          0.34396,
+          0.12198,
+          0.03436
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9497,
+        "text": "750 mL",
+        "box": [
+          0.46893,
+          0.42205,
+          0.15029,
+          0.04373
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.942,
+        "text": "3 PACK",
+        "box": [
+          0.46685,
+          0.50014,
+          0.15528,
+          0.04373
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9638,
+        "text": "PINK",
+        "box": [
+          0.48892,
+          0.57823,
+          0.11157,
+          0.03436
+        ]
+      }
+    ],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.453947,
+      0.327303,
+      0.180263,
+      0.299342
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": 750,
+        "pack_count": 3,
+        "color": "pink"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I14",
+    "first": [],
+    "extra": [
+      {
+        "flags": 0,
+        "confidence": 0.968,
+        "text": "MORI",
+        "box": [
+          0.48256,
+          0.34396,
+          0.12137,
+          0.03436
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.945,
+        "text": "1000 mL",
+        "box": [
+          0.45462,
+          0.42205,
+          0.17976,
+          0.03436
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9568,
+        "text": "1 PACK",
+        "box": [
+          0.47088,
+          0.50014,
+          0.14848,
+          0.03436
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9672,
+        "text": "RED",
+        "box": [
+          0.49758,
+          0.57823,
+          0.09134,
+          0.03436
+        ]
+      }
+    ],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.442105,
+      0.327303,
+      0.203947,
+      0.299342
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": 1000,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I15",
+    "first": [],
+    "extra": [
+      {
+        "flags": 0,
+        "confidence": 0.9678,
+        "text": "MORI",
+        "box": [
+          0.47674,
+          0.33963,
+          0.12253,
+          0.04269
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9493,
+        "text": "300 mL",
+        "box": [
+          0.46382,
+          0.4172,
+          0.15712,
+          0.05258
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9547,
+        "text": "2 PACK",
+        "box": [
+          0.46965,
+          0.49476,
+          0.15462,
+          0.04425
+        ]
+      }
+    ],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.451316,
+      0.324013,
+      0.184211,
+      0.226974
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": 300,
+        "pack_count": 2,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I16",
+    "first": [],
+    "extra": [
+      {
+        "flags": 0,
+        "confidence": 0.9576,
+        "text": "MORI",
+        "box": [
+          0.48694,
+          0.33963,
+          0.12251,
+          0.04267
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9479,
+        "text": "350 mL",
+        "box": [
+          0.46777,
+          0.42497,
+          0.1546,
+          0.03747
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9017,
+        "text": "1 PACK",
+        "box": [
+          0.46902,
+          0.49679,
+          0.14793,
+          0.04267
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9681,
+        "text": "YELLOW",
+        "box": [
+          0.44276,
+          0.57173,
+          0.19252,
+          0.04632
+        ]
+      }
+    ],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.430263,
+      0.324013,
+      0.217105,
+      0.307566
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": 350,
+        "pack_count": 1,
+        "color": "yellow"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I17",
+    "first": [],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.459211,
+      0.320724,
+      0.181579,
+      0.310855
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I18",
+    "first": [],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.444737,
+      0.320724,
+      0.182895,
+      0.315789
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I19",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9666,
+        "text": "MORI",
+        "box": [
+          0.66348,
+          0.32283,
+          0.05478,
+          0.02065
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9463,
+        "text": "300 mL",
+        "box": [
+          0.65391,
+          0.3663,
+          0.07478,
+          0.01957
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9614,
+        "text": "1 PACK",
+        "box": [
+          0.65304,
+          0.4087,
+          0.07739,
+          0.02065
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9693,
+        "text": "RED",
+        "box": [
+          0.66957,
+          0.45109,
+          0.04348,
+          0.02065
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 300,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 300,
+        "pack_count": 1,
+        "color": "red"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I20",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9666,
+        "text": "MORI",
+        "box": [
+          0.66348,
+          0.32283,
+          0.05478,
+          0.02065
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9604,
+        "text": "350 mL",
+        "box": [
+          0.65391,
+          0.3663,
+          0.07478,
+          0.01957
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9653,
+        "text": "2 PACK",
+        "box": [
+          0.6513,
+          0.4087,
+          0.07913,
+          0.02065
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9657,
+        "text": "ORANGE",
+        "box": [
+          0.64261,
+          0.45109,
+          0.09652,
+          0.02065
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 350,
+        "pack_count": 2,
+        "color": "orange"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 350,
+        "pack_count": 2,
+        "color": "orange"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I21",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9617,
+        "text": "MORI",
+        "box": [
+          0.66,
+          0.32174,
+          0.05565,
+          0.02283
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9627,
+        "text": "500 mL",
+        "box": [
+          0.65304,
+          0.36522,
+          0.07478,
+          0.02283
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.896,
+        "text": "4 PACK",
+        "box": [
+          0.65304,
+          0.40761,
+          0.07826,
+          0.02391
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9627,
+        "text": "YELLOW",
+        "box": [
+          0.64609,
+          0.44891,
+          0.09478,
+          0.025
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 4,
+        "color": "yellow"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 4,
+        "color": "yellow"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I22",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.965,
+        "text": "MORI",
+        "box": [
+          0.66609,
+          0.32174,
+          0.05565,
+          0.02391
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9646,
+        "text": "650 mL",
+        "box": [
+          0.65478,
+          0.36522,
+          0.07478,
+          0.02283
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9615,
+        "text": "1 PACK",
+        "box": [
+          0.65217,
+          0.40761,
+          0.07739,
+          0.02391
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.963,
+        "text": "BLACK",
+        "box": [
+          0.65043,
+          0.45,
+          0.07565,
+          0.02391
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 650,
+        "pack_count": 1,
+        "color": "black"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 650,
+        "pack_count": 1,
+        "color": "black"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I23",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.8804,
+        "text": "MORI",
+        "box": [
+          0.65739,
+          0.32065,
+          0.05565,
+          0.02609
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.8967,
+        "text": "750 mL",
+        "box": [
+          0.6513,
+          0.36304,
+          0.07565,
+          0.02717
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9624,
+        "text": "2 PACK",
+        "box": [
+          0.65304,
+          0.40435,
+          0.08,
+          0.02935
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9576,
+        "text": "WHITE",
+        "box": [
+          0.66,
+          0.44783,
+          0.0713,
+          0.02717
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 750,
+        "pack_count": 2,
+        "color": "white"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 750,
+        "pack_count": 2,
+        "color": "white"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  },
+  {
+    "id": "I24",
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9678,
+        "text": "MORI",
+        "box": [
+          0.6687,
+          0.32065,
+          0.05565,
+          0.02609
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9288,
+        "text": "1000 mL",
+        "box": [
+          0.65043,
+          0.36196,
+          0.08522,
+          0.02935
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9447,
+        "text": "3 PACK",
+        "box": [
+          0.65043,
+          0.40435,
+          0.07826,
+          0.02935
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9654,
+        "text": "GREEN",
+        "box": [
+          0.64696,
+          0.44674,
+          0.07739,
+          0.02935
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 1000,
+        "pack_count": 3,
+        "color": "green"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 1000,
+        "pack_count": 3,
+        "color": "green"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    }
+  }
+]

@@ -1,0 +1,265 @@
+{
+  "orange": {
+    "first": [
+      {
+        "flags": 0,
+        "confidence": 0.9226,
+        "text": "FJORA",
+        "box": [
+          0.51043,
+          0.16087,
+          0.28696,
+          0.08522
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9439,
+        "text": "500 mL",
+        "box": [
+          0.50696,
+          0.2887,
+          0.29652,
+          0.08261
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9608,
+        "text": "1 PACK",
+        "box": [
+          0.51043,
+          0.41478,
+          0.29304,
+          0.08261
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9611,
+        "text": "ORANGE",
+        "box": [
+          0.50348,
+          0.54348,
+          0.30609,
+          0.07826
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.2206,
+        "text": "i es",
+        "box": [
+          0.2,
+          0.77304,
+          0.8,
+          0.1513
+        ]
+      }
+    ],
+    "extra": [],
+    "whole": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 1,
+        "color": "orange"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": null,
+    "assisted": {
+      "facts": {
+        "capacity_ml": 500,
+        "pack_count": 1,
+        "color": "orange"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "lines": [
+      {
+        "flags": 0,
+        "confidence": 0.9226,
+        "text": "FJORA",
+        "box": [
+          0.51043,
+          0.16087,
+          0.28696,
+          0.08522
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9439,
+        "text": "500 mL",
+        "box": [
+          0.50696,
+          0.2887,
+          0.29652,
+          0.08261
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9608,
+        "text": "1 PACK",
+        "box": [
+          0.51043,
+          0.41478,
+          0.29304,
+          0.08261
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9611,
+        "text": "ORANGE",
+        "box": [
+          0.50348,
+          0.54348,
+          0.30609,
+          0.07826
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.2206,
+        "text": "i es",
+        "box": [
+          0.2,
+          0.77304,
+          0.8,
+          0.1513
+        ]
+      }
+    ]
+  },
+  "blue": {
+    "first": [],
+    "extra": [
+      {
+        "flags": 0,
+        "confidence": 0.9061,
+        "text": "FJORA",
+        "box": [
+          0.53921,
+          0.15469,
+          0.32762,
+          0.08966
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9316,
+        "text": "750 mL",
+        "box": [
+          0.53781,
+          0.28357,
+          0.33042,
+          0.08896
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9627,
+        "text": "2 PACK",
+        "box": [
+          0.53361,
+          0.41176,
+          0.33742,
+          0.08686
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9675,
+        "text": "BLUE",
+        "box": [
+          0.56021,
+          0.54065,
+          0.28352,
+          0.08756
+        ]
+      }
+    ],
+    "whole": {
+      "facts": {
+        "capacity_ml": null,
+        "pack_count": null,
+        "color": null
+      },
+      "ready": false,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "area": [
+      0.500711,
+      0.121763,
+      0.402526,
+      0.539368
+    ],
+    "assisted": {
+      "facts": {
+        "capacity_ml": 750,
+        "pack_count": 2,
+        "color": "blue"
+      },
+      "ready": true,
+      "low": [],
+      "ambiguous": [],
+      "caution": false
+    },
+    "lines": [
+      {
+        "flags": 0,
+        "confidence": 0.9061,
+        "text": "FJORA",
+        "box": [
+          0.53921,
+          0.15469,
+          0.32762,
+          0.08966
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9316,
+        "text": "750 mL",
+        "box": [
+          0.53781,
+          0.28357,
+          0.33042,
+          0.08896
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9627,
+        "text": "2 PACK",
+        "box": [
+          0.53361,
+          0.41176,
+          0.33742,
+          0.08686
+        ]
+      },
+      {
+        "flags": 0,
+        "confidence": 0.9675,
+        "text": "BLUE",
+        "box": [
+          0.56021,
+          0.54065,
+          0.28352,
+          0.08756
+        ]
+      }
+    ]
+  }
+}
