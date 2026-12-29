@@ -1,4 +1,4 @@
-"""Create the printable six-page portfolio. Requires qrcode and playwright."""
+"""Create the six-page portfolio and a two-page e-commerce selection."""
 from pathlib import Path
 import argparse
 import qrcode
@@ -42,6 +42,20 @@ def build(channel):
                      prefer_css_page_size=True,tagged=True,outline=True)
             if min(gaps)<10:
                 raise ValueError('Check typefaces and page breaks before publishing')
+            page.evaluate("""()=>{
+              document.title='hicojuxy · AI 产品经理 · 跨境电商作品选集';
+              document.querySelectorAll('.page:not(.feature)').forEach(node=>node.remove());
+              document.querySelectorAll('.page').forEach((pg,i)=>{
+                pg.querySelector('header span').textContent='AI 产品经理　/　跨境电商作品选集　·　AI 辅助个人项目';
+                pg.querySelector('footer b').textContent='0'+(i+1)+' / 02';
+              });
+            }""")
+            assert page.locator('.page').count()==2
+            assert page.evaluate("""Array.from(document.querySelectorAll('.page')).every(p=>
+              p.querySelector('.content').getBoundingClientRect().bottom<
+              p.querySelector('footer').getBoundingClientRect().top-10)""")
+            page.pdf(path=HERE.parent/'docs'/'ecommerce.pdf',print_background=True,display_header_footer=False,
+                     prefer_css_page_size=True,tagged=True,outline=True)
 
 
 if __name__=='__main__':

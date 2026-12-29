@@ -4,6 +4,8 @@
 
 I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These five projects show how I turn a failure I can reproduce into a product decision.
 
+[Two-page e-commerce selection in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/ecommerce.pdf) with links to both working prototypes and walkthroughs.
+
 ## 1 · LabelProof — When a title and the OCR result agree on the wrong count
 
 [Try the app](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/) · [57-second walkthrough](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4) · [Product decisions](projects/labelproof/) · [Raw results](projects/labelproof/evaluation/) · [Workflow and tools](projects/labelproof/TOOLKIT.md)

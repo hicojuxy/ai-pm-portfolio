@@ -4,6 +4,8 @@
 
 我是 **hicojuxy（punpunmaau）**，电子信息背景，求职方向是 **AI 产品经理**。我做能直接试用的 AI 工具，也保留让自己改变产品决定的失败样例。下面是五个个人项目。
 
+[**两页跨境电商选集 PDF**](https://hicojuxy.github.io/ai-pm-portfolio/ecommerce.pdf)　·　收录「对版」与「比到手」，两页均附原型二维码和操作录屏。
+
 ## 01　新作 · 对版 LabelProof · 标题与识别结果一致，就能上架吗？
 
 [**试用核对台**](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/)　·　[57 秒操作录屏](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4)　·　[亲手校正一次误读](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21)　·　[需求与验收](projects/labelproof/)　·　[评测和原始输出](projects/labelproof/evaluation/)

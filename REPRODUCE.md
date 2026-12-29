@@ -47,7 +47,7 @@ python print/offline.py
 
 [浏览器测试](tests/browser.py)覆盖问题切换、待办冲突、首段计时、筛选、导入错误、报告导出、成本试算和三项演示。加上 `--url https://hicojuxy.github.io/ai-pm-portfolio/ --live` 可以检查已发布的页面和公开版本列表。[任务测试](tests/study.py)另查两种版式、跳过、超时、依据选错与本地导出。[商品核对测试](tests/labelproof.py)启动本地服务，实际执行图片识别、批量导入、导出与逐例复核。静态网页部署目录为 `docs/`。
 
-[六页 PDF](docs/portfolio.pdf) 来自 [排版源文件](print/portfolio.html)。首页二维码链接到公开作品集，第 2、3 页各有项目二维码。生成脚本会检查用图、计时表和页脚空间。生成后还需逐页确认中文和二维码是否清晰。
+[六页 PDF](docs/portfolio.pdf) 和 [两页电商选集](docs/ecommerce.pdf) 来自 [排版源文件](print/portfolio.html)。首页二维码链接到公开作品集，第 2、3 页各有项目二维码。生成脚本会检查用图、计时表和页脚空间。生成后还需逐页确认中文和二维码是否清晰。
 
 [离线打包脚本](print/offline.py)按公开文件清单打包，将本仓库产品文档转成 HTML，并逐项检查本地链接。页面、数据或 PDF 更新后需重建压缩包。
 

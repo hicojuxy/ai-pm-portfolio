@@ -25,7 +25,7 @@ ARTICLES = {
     "projects/compare/README.md": "12　比到手产品方案",
     "projects/compare/eval/README.md": "13　比价工具评测",
 }
-PUBLIC = ["index.html", "review.html", "pilot.html", "portfolio.pdf", "home.js",
+PUBLIC = ["index.html", "review.html", "pilot.html", "portfolio.pdf", "ecommerce.pdf", "home.js",
           "study.html", "study.css", "study.js",
           "review.js", "pilot.js", "evidence.js", "style.css", "review.css", "sample.json",
           "examples/registration.html", "examples/handover.html", "examples/retrieval.html",
@@ -193,7 +193,7 @@ def build():
         return "<ul>" + "".join(f'<li><a href="../{data_path(s)}">{s}</a></li>' for s in items) + "</ul>"
     intro = """<h1>离线资料目录</h1><p>先来<a href="../labelproof/index.html">检查包装图和商品标题</a>，或<a href="../review.html#N01">复核一次误返回</a>，
 也可以<a href="../index.html#atuan">试试待办冲突</a>或<a href="../pilot.html">改变试点假设</a>。
-这里的文档与数据随包保存。向招聘方转发时可以使用<a href="../portfolio.pdf">六页 PDF</a>。</p>"""
+这里的文档与数据随包保存。向招聘方转发时可以使用<a href="../portfolio.pdf">六页 PDF</a>或<a href="../ecommerce.pdf">两页电商选集</a>。</p>"""
     intro += "<h2>案例与研究</h2><ol>" + "".join(
         f'<li><a href="{path.basename(note_path(s))}">{t[3:]}</a></li>' for s,t in ARTICLES.items()) + "</ol>"
     intro += '<h2 id="runs">五条推理路径</h2>' + linked(RUNS)
