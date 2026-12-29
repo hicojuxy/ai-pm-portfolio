@@ -18,8 +18,9 @@ function labelProofCore() {
     for(const line of lines){
       const text=norm(line.text).slice(0,4000);
       if(/(?:\b(?:not|without|except|excluding|total|approx|assorted|mixed|varies|refill|bonus|instead|excluding|sample|free|oz|navy|teal|grey|gray|purple|clear|brown)\b|[~≈]|赠|不含|非[红蓝白粉橙黑绿黄]|不适用|备选|无货|总量|合计|共计|随机|混色|偏色|约\d|毫克|盎司|紫色|透明|灰色|棕色|[\d.]\s*(?:-|~|至|\/|or|或)\s*\d)/i.test(text)) caution=true;
+      if(/\b(?:cap|lid|straw|flavou?r|copper|navy|lavender|mint|cream|burgundy|silver|gold|assortment)\b|杯盖|瓶盖|吸管|非卖品|不含|(?:^|\s)非|[一二两三四五六七八九十]色可选/i.test(text))caution=true;
       function push(key,value,m) {
-        if(value==null||value===0)return;
+        if(value==null||value===0){caution=true;return;}
         const row={value,quote:m[0],source:text};
         if(line.box)row.box=line.box;
         if(typeof line.confidence==='number')row.confidence=line.confidence;
@@ -28,7 +29,7 @@ function labelProofCore() {
       function capture(key,regex,extract){
         for(const m of text.matchAll(regex))push(key,extract(m),m);
       }
-      capture('capacity_ml',/(?<![\d.,A-Za-z])(\d{1,5}(?:\.\d{1,3})?)\s*-?\s*(m[lL]|millilit(?:er|re)s?|毫升|[lL]|lit(?:er|re)s?|升)(?![a-z])/gi,m=>{
+      capture('capacity_ml',/(?:(?<![\d.,A-Za-z])|(?<=\dx))(\d{1,5}(?:\.\d{1,3})?)\s*-?\s*(m[lL]|millilit(?:er|re)s?|毫升|[lL]|lit(?:er|re)s?|升)(?:(?![a-z])|(?=x\d))/gi,m=>{
         const n=Number(m[1])*(/^(?:m|毫)/i.test(m[2])?1:1000);
         if(n<1||n>20000||Math.abs(n-Math.round(n))>1e-6){caution=true;return null;}
         return Math.round(n);

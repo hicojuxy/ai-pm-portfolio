@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#004f47">
+<meta name="description" content="在浏览器中识别英文包装文字，检查水瓶标题中的容量、件数和颜色。支持手动选区、CSV 批量核对和查看模型错例。">
+<meta property="og:title" content="对版 LabelProof · 跨境商品图文核对">
+<meta property="og:image" content="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/media/orange.png">
+<meta property="og:description" content="包装上的一件被读成四件，为什么分数仍有 0.896？动手核对三张商品图，查看 72 次模型请求。">
+<link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/labelproof/">
+<title>对版 LabelProof · 商品图文核对</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css">
+<script src="core.js" defer></script><script src="vision.js" defer></script><script src="zone.js" defer></script>
+<script src="scan.js" defer></script><script src="readings.js" defer></script>
+<script src="app.js" defer></script><script src="batch.js" defer></script>
+<script src="results.js" defer></script><script src="lab.js" defer></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5-3.5z" fill="currentColor"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4-12 12H4zm9-9 4 4M12 20h8"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+</svg>
+<header><div class="wrap head">
+  <a class="logo" href="#inspect"><img src="mark.svg" alt="" width="37" height="37"><b>对版</b><span>LabelProof</span></a>
+  <nav aria-label="工作区"><a href="#inspect" aria-current="page">图文核对</a><a href="#batch">批量检查</a><a href="#lab">评测记录</a></nav>
+  <a class="portfolio" href="../index.html#labelproof">← <span>AI 产品经理</span>作品集</a>
+</div></header>
+<main class="wrap">
+<noscript>本地识别需要 JavaScript。也可阅读 <a href="../portfolio.pdf">PDF 案例</a>。</noscript>
+<section class="screen" id="inspect">
+  <div class="pagehead">
+    <div><h1>商品图和标题，规格对得上吗？</h1>
+    <p>核对水瓶包装的单瓶容量、件数与颜色。支持英文标签和中英文标题。</p></div>
+    <a class="watch" href="demo.mp4"><svg><use href="#play"/></svg>看操作录屏</a>
+  </div>
+  <div class="bar">
+    <div class="choices" id="samples" role="group" aria-label="选择样品">
+      <button data-id="orange" aria-pressed="true"><i class="dot orange"></i>橙色单瓶</button>
+      <button data-id="blue" aria-pressed="false"><i class="dot blue"></i>蓝色双瓶</button>
+      <button data-id="i21" aria-pressed="false"><i class="dot yellow"></i>错例 I21</button>
+    </div>
+    <div class="tools">
+      <button id="restore" class="text-btn">重置样例</button>
+      <button id="jump" class="text-btn">查看核对结果 ↓</button>
+      <label class="button white" id="choosePhoto"><svg><use href="#upload"/></svg>上传包装图<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div class="editor">
+    <article class="panel source">
+      <div class="line">
+        <h2><small>01</small>包装依据</h2>
+        <button id="run" class="text-btn" type="button"><svg><use href="#scan"/></svg><span>重新识别</span></button>
+      </div>
+      <div id="picture">
+        <div id="board">
+          <img id="photo" alt="示例包装" draggable="false">
+          <div id="focus" hidden></div><div id="region" hidden></div>
+        </div>
+        <span id="mediaNote">AI 样图</span>
+        <div id="busy" role="status" hidden><div class="scan-bar"></div><strong id="progress"></strong></div>
+      </div>
+      <div class="under">
+        <span id="origin"></span>
+        <button id="crop" class="text-btn" aria-pressed="false">框选文字区</button>
+      </div>
+      <p class="fine" id="cropHelp" hidden>在图上拖动框选文字，松开后识别所选区域。也可直接校正文字。</p>
+      <details id="raw">
+        <summary><svg><use href="#edit"/></svg>查看或校正识别文字</summary>
+        <p class="fine">只保留同一商品的规格。请逐项对照图片修改。手动校正会清除原先的框选依据与确认状态。</p>
+        <label class="sr" for="label">包装识别文字</label>
+        <textarea id="label" rows="4" maxlength="1500" spellcheck="false"></textarea>
+        <button id="revert" class="text-btn">恢复本次识别</button>
+      </details>
+    </article>
+    <article class="panel decision">
+      <div class="line"><h2><small>02</small>待刊登标题</h2><span class="sku" id="sku"></span></div>
+      <label for="title" class="sr">中英文商品标题</label>
+      <textarea rows="2" id="title" maxlength="350" placeholder="输入待核对的中英文标题" spellcheck="false"></textarea>
+      <div class="line result-head"><h2><small>03</small>核对结果</h2><strong id="verdict" aria-live="polite"></strong></div>
+      <div class="fields"><div class="columns"><span>规格</span><span>包装</span><span>标题</span><span>状态</span></div><div id="rows"></div></div>
+      <div class="proof" id="proof"><div id="snippet" hidden><img alt=""></div><div id="cite"></div><p id="reason"></p></div>
+      <div id="caution" class="alert" hidden></div>
+      <label class="check"><input type="checkbox" id="attest"><span>我已对照原图，确认包装上的三项规格无误。</span></label>
+      <div class="bottom-actions">
+        <button class="button dark" id="make" disabled>生成中英文核对稿 <svg><use href="#right"/></svg></button>
+        <button class="button white" id="export"><svg><use href="#down"/></svg>导出核对单</button>
+      </div>
+      <p class="fine" id="gate">核对稿只采用已确认的规格。不会发布到店铺。</p>
+    </article>
+  </div>
+  <article id="drafts" class="panel" hidden>
+    <div class="line"><h2><small>04</small>待复核的中英文标题</h2><button id="apply" class="text-btn">用英文稿重新核对 →</button></div>
+    <div class="doc"><b lang="en">EN</b><p id="draftEn"></p><button data-copy="draftEn">复制</button></div>
+    <div class="doc"><b>中</b><p id="draftZh"></p><button data-copy="draftZh">复制</button></div>
+    <p class="fine">以上为固定格式草稿。自选图片不推断品牌，不补充材质、功效、适用人群或承诺。</p>
+  </article>
+  <div class="howto">
+    <p><svg><use href="#lock"/></svg>图片和文本在浏览器中处理。首次识别读取本站约 8 MB 的引擎和英文模型，图片不会上传。支持单个 JPG、PNG、WebP，限 10 MB。</p>
+    <p>示例使用虚构品牌。默认展示一次实测的识别结果，点击「重新识别」会在本机读取图片。点击规格行可定位原文。识别分数不等于正确概率。</p>
+  </div>
+</section>
+<section class="screen" id="batch" hidden>
+  <div class="pagehead"><div><h1>批量检查商品标题</h1><p>适合已有标签文字的商品表。先看冲突和缺证的行，再导出供同事复核。</p></div>
+    <div class="tools"><a class="text-btn" href="example.csv" download>下载 CSV 模板</a>
+      <label class="button dark"><svg><use href="#upload"/></svg>导入 CSV<input id="batchFile" type="file" accept=".csv,text/csv"></label></div>
+  </div>
+  <div id="batchNote" class="fine">UTF-8 编码，最多 500 行。表头依次为 sku、label、title。标签和标题内的逗号请用双引号包住。</div>
+  <p id="batchAlert" role="alert" hidden></p>
+  <div id="chips" class="chips" role="group" aria-label="筛选商品状态"></div>
+  <div class="panel ledger">
+    <div class="line"><h2 id="batchName">练习数据</h2>
+      <div class="tools"><button class="text-btn" id="batchReset">恢复样例</button><button class="button white" id="batchSave"><svg><use href="#down"/></svg>导出当前筛选</button></div></div>
+    <div id="batchRows"></div>
+  </div>
+  <p class="fine">展开任意一条查看判断依据。对原始标签、标题和 SKU 做文本转义后导出。此功能只比较三项文字规格，不替代上架审核。</p>
+</section>
+<section class="screen" id="lab" hidden>
+  <div class="pagehead"><div><h1>为什么保留人工确认？</h1><p>一个包装被读成四件，模型也会自作主张补数量。分开查看两项实验。</p></div><a class="button white" href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/labelproof/evaluation">数据与复现 ↗</a></div>
+  <div class="labgrid">
+    <article class="panel statement">
+      <div class="tagline">01　/　英文 OCR</div><h2>先找文字，再读一次</h2>
+      <div class="score" id="imageScore"></div>
+      <p>24 张合成标签中，三项读对且达到检查门槛的张数。10 张触发分区重试，4 张由此通过。两张调试用商品图另计。</p>
+      <div class="lesson">I21 把「1 PACK」读成「4 PACK」，分数仍有 0.896。两种策略都漏掉了这个问题。</div>
+      <button id="badPhoto" class="text-btn">亲自检查 I21 →</button>
+    </article>
+    <article class="panel statement">
+      <div class="tagline">02　/　QWEN3 · 0.6B</div><h2>改提示词，还是改接入方式？</h2>
+      <div id="metric" class="choices" role="group" aria-label="切换指标">
+        <button data-mode="strict" aria-pressed="true">严格 JSON</button>
+        <button data-mode="unwrapped" aria-pressed="false">仅去代码围栏</button>
+      </div>
+      <div class="score" id="modelScore"></div>
+      <p id="interpretation"></p><p class="fine">同一组 36 条中英文文本，每条两次请求。这里只测文本抽取，不含图片识别。两版均未达到直接采信的门槛。</p>
+    </article>
+  </div>
+  <div class="panel rawlab">
+    <div class="line"><h2>逐条对照原始结果</h2><select id="pickCase" aria-label="选择文本样本"></select></div>
+    <p id="testInput"></p><p id="gold"></p>
+    <div class="twocol" id="modelResults"></div>
+    <details><summary>两版实际使用的提示词</summary><pre id="prompts"></pre></details>
+    <details><summary>查看全部 24 张标签的识别结果</summary><div id="imageRows"></div></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>hicojuxy　/　个人产品实验</span>
+  <div><a href="workflow.yml" download>下载 Dify 工作流</a><a href="kit.zip" download>Skill 与 MCP 工具包</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/labelproof">产品文档与源码 ↗</a><a href="licenses.txt">组件许可</a></div></div></footer>
+<div id="toast" role="status"></div>
+</body></html>

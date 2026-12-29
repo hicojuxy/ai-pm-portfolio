@@ -1,0 +1,4 @@
+interface:
+  display_name: "对版 LabelProof"
+  short_description: "依据包装原文核对中英文水瓶标题中的容量、件数和颜色，标出待核实项"
+  default_prompt: "用 $labelproof-review 核对这批水瓶的包装文字和标题，列出冲突与缺失的依据。"

@@ -1,0 +1,32 @@
+LabelProof · Third-party notices / 组件与样图说明
+
+ocr/engine.js bundles the following components for in-browser use. The
+packaging script is projects/labelproof/tools/build_ocr.py in the repository.
+The JavaScript wrapper is adapted for a classic local worker. The WebAssembly
+binary and English trained data are embedded as received, using base64.
+
+tesseract-wasm 0.11.0
+Copyright (c) 2022, Robert Knight and tesseract-wasm contributors.
+BSD 2-Clause. Full terms in ocr/BSD-2-Clause.txt.
+https://github.com/robertknight/tesseract-wasm/tree/v0.11.0
+
+Tesseract 5.3.0, Apache License 2.0
+https://github.com/tesseract-ocr/tesseract/tree/080da83cc51c4ef8b324a7e03146fe0bd7e0944b
+English model, tessdata_fast, Apache License 2.0
+https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd
+Comlink, Copyright 2019 Google LLC. Apache License 2.0
+https://github.com/GoogleChromeLabs/comlink
+Apache License 2.0 text in ocr/Apache-2.0.txt.
+
+Leptonica 1.83.1, Copyright (C) 2001-2020 Leptonica.
+Full terms in ocr/Leptonica.txt.
+https://github.com/DanBloomberg/leptonica/tree/b667978e86c4bf74f7fdd75f833127d2de327550
+
+The product images are AI-generated examples. I21 was rendered from a
+synthetic label specification. They do not represent an endorsement, an
+actual listing or a customer. The text experiment used Qwen3-0.6B-GGUF
+locally. Its weights and the inference server are not distributed here.
+https://huggingface.co/Qwen/Qwen3-0.6B-GGUF
+
+两张商品图为 AI 生成的虚构样品。I21 为程序排版的合成标签。
+本页面附带英文 OCR 模型。Qwen 仅用于已完成的本地文本抽取实验。

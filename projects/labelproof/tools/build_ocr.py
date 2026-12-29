@@ -50,7 +50,7 @@ def compile_engine(vendor):
     HERE.mkdir(parents=True,exist_ok=True)
     (HERE/'BSD-2-Clause.txt').write_text(license_text.rstrip()+'\n',encoding='utf8',newline='\n')
     blob = {'code':lib,'wasm':encode(wasm),'model':encode(data.read_bytes())}
-    result = '/* tesseract-wasm '+VER+' | See BSD-2-Clause.txt and NOTICE.md */\nwindow.LABEL_OCR=' + json.dumps(blob,separators=(',',':'),ensure_ascii=True) + ';\n'
+    result = '/* tesseract-wasm '+VER+' | See BSD-2-Clause.txt and ../licenses.txt */\nwindow.LABEL_OCR=' + json.dumps(blob,separators=(',',':'),ensure_ascii=True) + ';\n'
     (HERE/'engine.js').write_text(result,encoding='utf8',newline='\n')
     print(len(result),'characters')
 
