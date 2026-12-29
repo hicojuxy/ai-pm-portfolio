@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103d35">
+<meta name="theme-color" content="#faf9f5">
 <meta name="description" content="导入两版检索结果，检查每条引文和新出现的误返回，导出发布评审记录。内置 PatchLens 的 32 道真实对照题。">
-<title>检索发布评审台 · hicojuxy</title>
+<title>检索方案对照 · hicojuxy</title>
 <link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/review.html">
-<link rel="icon" href="assets/punpun.svg">
+<link rel="icon" href="assets/folio.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="review.css">
 <script src="evidence.js" defer></script><script src="review.js" defer></script>
 </head>
 <body>
 <a href="#reviewList" class="skip">跳到逐题复核</a>
 <header class="mast" id="top">
-  <div class="wrap nav"><a href="index.html" class="brand"><img src="assets/punpun.svg" alt="" width="38" height="36"><strong>hicojuxy</strong><span>AI 产品经理作品集</span></a>
+  <div class="wrap nav"><a href="index.html" class="brand"><strong>hicojuxy</strong><span>AI 产品经理作品集</span></a>
    <nav aria-label="作品集导航"><a class="wide" href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/experiments/protocol.md">评测方案 ↗</a><a class="pdf" href="index.html#patchlens">← 返回作品集</a></nav>
   </div>
 </header>
 <main>
   <section class="worktop"><div class="wrap">
-    <div><div class="kicker" id="sourceName">PATCHLENS / 32 道自建题</div>
-    <h1>检索发布评审台</h1>
-    <p id="context">同一个故障，改成「哪版修好了」会漏答。把尾问删掉，找回的记录够可靠吗？</p></div>
+    <div><div class="kicker" id="sourceName">PatchLens　32 道自建题</div>
+    <h1>检索方案对照</h1>
+    <p id="context">同一个故障，问题末尾加上“哪版修好了”就可能查不到。这里比较三种检索方式，逐题看哪些回答有原文支持。</p></div>
     <div class="actions"><button class="button honey" type="button" id="export">导出评审记录 ↓</button><button type="button" class="under" id="openImport" aria-expanded="false" aria-controls="importBox">导入我的样本</button></div>
   </div></section>
   <div class="wrap">

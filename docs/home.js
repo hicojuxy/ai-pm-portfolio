@@ -1,10 +1,27 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
+  // PDF, CV and case-study links go straight to the interactive example.
+  const revealCase = () => {
+    const block = $(location.hash.slice(1));
+    if (!block?.matches('.entry')) return;
+    block.querySelector('details').open = true;
+    requestAnimationFrame(() => block.scrollIntoView({block:'start'}));
+  };
+  window.addEventListener('hashchange',revealCase);
+  revealCase();
+  for (const note of document.querySelectorAll('details.notes')) {
+    note.addEventListener('toggle',() => {
+      const host=note.closest('.entry');
+      if (note.open && host.getBoundingClientRect().top>innerHeight*.53)
+        host.scrollIntoView({block:'start'});
+    });
+  }
   if (location.protocol === 'file:') {
     const pdf = document.querySelector('nav a.pdf');
     pdf.removeAttribute('download');
     pdf.querySelector('span').textContent = '打开';
+    pdf.querySelector('svg')?.remove();
   }
   const {rows, summary, runs} = window.EVIDENCE;
   function wire(id, callback) {

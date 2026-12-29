@@ -26,7 +26,7 @@ ARTICLES = {
     "projects/compare/eval/README.md": "13　比价工具评测",
 }
 PUBLIC = ["index.html", "review.html", "pilot.html", "portfolio.pdf", "ecommerce.pdf", "home.js",
-          "study.html", "study.css", "study.js",
+          "study.html", "study.css", "study.js", "folio.css", "assets/serif-license.txt",
           "review.js", "pilot.js", "evidence.js", "style.css", "review.css", "sample.json",
           "examples/registration.html", "examples/handover.html", "examples/retrieval.html",
           "examples/LICENSE-Atuan.txt"]
@@ -129,7 +129,7 @@ def page_html(title, body, current=""):
                     for src, label in ARTICLES.items())
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · hicojuxy</title>
-<link rel="icon" href="../assets/punpun.svg"><link rel="stylesheet" href="notes.css"></head>
+<link rel="icon" href="../assets/folio.svg"><link rel="stylesheet" href="notes.css"></head>
 <body><header><nav><a href="../index.html">← AI 产品经理作品集</a>
 <a href="index.html">离线资料目录</a></nav></header>
 <main>{body}</main><aside>{links}</aside>
@@ -143,11 +143,16 @@ def build():
         file = DOCS / name
         if name in ("index.html", "pilot.html", "review.html", "study.html"):
             page = translate(file.read_text(encoding="utf-8"))
+            page = re.sub(r'<link rel="preload" as="font" [^>]+>\s*', '', page)
             page = re.sub(r'<a [^>]*href="offline.zip"[^>]*>[^<]+</a>',
                           '<a class="under" href="notes/index.html">阅读十三份离线资料 →</a>', page)
             page = page.replace(f'<a class="wide" href="{GIT}">GitHub ↗</a>',
                                 '<a class="wide" href="notes/index.html">离线资料</a>')
             put(name, page)
+        elif name == "folio.css":
+            font = base64.b64encode((DOCS / 'assets/folio-serif.woff2').read_bytes()).decode("ascii")
+            put(name, file.read_text(encoding="utf-8").replace("assets/folio-serif.woff2",
+                                                              "data:font/woff2;base64," + font))
         elif name == "home.js":
             source = file.read_text(encoding="utf8")
             put(name, re.sub(r"https://github.com/hicojuxy/punpun-ai/blob/[^/]+/docs/runs/",

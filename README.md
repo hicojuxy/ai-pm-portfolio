@@ -1,69 +1,85 @@
-<a href="https://hicojuxy.github.io/ai-pm-portfolio/"><img src="./docs/assets/cover.png" width="100%" alt="hicojuxy 的 AI 产品经理作品集 · 商品图文核对、检索评测、工作 Agent、本地推理"></a>
+# AI 产品经理作品集
 
-<p align="center"><a href="https://hicojuxy.github.io/ai-pm-portfolio/"><b>打开交互作品集 ↗</b></a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf">六页 PDF</a>　·　<a href="https://hicojuxy.github.io/ai-pm-portfolio/offline.zip">离线版</a>　·　<a href="./README.en.md">English</a>　·　<a href="mailto:hicojuxy31@gmail.com">联系我</a></p>
+[**在线作品集**](https://hicojuxy.github.io/ai-pm-portfolio/)　 [六页 PDF](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf)　 [电商选集 PDF](https://hicojuxy.github.io/ai-pm-portfolio/ecommerce.pdf)　 [离线版](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip)　 [English](README.en.md)
 
-我是 **hicojuxy（punpunmaau）**，电子信息背景，求职方向是 **AI 产品经理**。我做能直接试用的 AI 工具，也保留让自己改变产品决定的失败样例。下面是五个个人项目。
+我是 hicojuxy，学电子信息，做过开发和数据运营。这里收录了我的五个个人项目。打开网页可以直接试用，仓库里有需求文档、代码和测试记录。
 
-[**两页跨境电商选集 PDF**](https://hicojuxy.github.io/ai-pm-portfolio/ecommerce.pdf)　·　收录「对版」与「比到手」，两页均附原型二维码和操作录屏。
+## 对版 LabelProof
 
-## 01　新作 · 对版 LabelProof · 标题与识别结果一致，就能上架吗？
+对照英文包装图，检查中英文商品标题里的容量、件数和颜色。测试时，OCR 曾把 1 件读成 4 件，碰巧和错误标题一致。我把原图和识别结果放在一起，方便运营人员复核、改正，再生成双语草稿。
 
-[**试用核对台**](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/)　·　[57 秒操作录屏](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4)　·　[亲手校正一次误读](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21)　·　[需求与验收](projects/labelproof/)　·　[评测和原始输出](projects/labelproof/evaluation/)
+[在线试用](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/)　 [57 秒演示](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/demo.mp4)　 [需求与验收](projects/labelproof/)　 [识别与模型评测](projects/labelproof/evaluation/)
 
-跨境运营复制同系列商品的标题时，可能把容量和件数一起带过来。对版在浏览器里识别英文包装，定位文字证据，检查中英文标题，人工确认后三项规格才进入双语草稿。已有的商品表也能[批量核对并导出](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#batch)。
+<details>
+<summary>测试记录与工具下载</summary>
 
-[![对版实际界面。包装写 500 mL 单瓶，标题误写 750 mL 两瓶。点击进入可操作版本。](projects/labelproof/interface.png)](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/)
+在 24 张合成标签上，整图漏读时重找文字区，三项都读对且置信度达标的标签从 13 张增至 17 张。[查看一次误读](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#i21)。
 
-- **为什么保留原图？** 整图漏读时重找文字区，24 张合成标签中，三项正确且达标的张数从 13 增至 17。I21 仍把 1 件读成 4 件，识别分数达 0.896，碰巧和错误标题一致。
-- **为什么用模板写稿？** 本地 Qwen3-0.6B 对 36 条中英文样本做了 72 次抽取。只移除外层代码围栏后，两版提示词分别全对 17 和 19 条。B 仍有 13 个字段凭空填值。[切换评分口径看原文](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab)。
-- **怎样交给别的团队？** 同一套文字核对规则提供了 [Dify 工作流、Agent Skill 与两个 MCP 工具](projects/labelproof/TOOLKIT.md)。[下载工具包](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/kit.zip)。MCP 已完成本地客户端验证，Dify 已检查节点逻辑，未做云端导入。
+我让本地 Qwen3-0.6B 用两版提示词各读 36 条中英文商品信息。只去掉外层代码围栏后，两版分别答对 17 和 19 条，第二版仍凭空补了 13 个字段。[核对原始输出](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#lab)。
 
-## 02　新作 · 比到手　谁的现价最低，谁又降得最多？
+[批量核对](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/#batch)　 [Dify、Skill 和 MCP 说明](projects/labelproof/TOOLKIT.md)　 [下载工具包](https://hicojuxy.github.io/ai-pm-portfolio/labelproof/kit.zip)
 
-标价 8.90 美元的海岬商店另收 3 美元运费，实际比 10.20 美元包邮的澄河百货贵。同一组模拟报价里，海岬每瓶比上次便宜了 14.40 元，降额却排在第一。
+MCP 工具已通过本地客户端调用测试。Dify 工作流在本地检查了节点逻辑，尚未导入云端。
 
-我做了一个只读比价助手，让人确认先查什么，再按同款、件数、库存、运费和会员条件计算。本地 Qwen 首轮把 8 道降幅题全选成最低价。增加规则后，换 24 条新题测得 19 条正确，仍有 1 次超范围建议。**所以保留了人工改选，三个 MCP 工具均只读。**
+</details>
 
-[操作报价台](https://hicojuxy.github.io/ai-pm-portfolio/compare/) · [42 秒录像](https://hicojuxy.github.io/ai-pm-portfolio/compare/demo.mp4) · [看 56 道工具选择题](https://hicojuxy.github.io/ai-pm-portfolio/compare/#review) · [产品方案与本地 Agent](projects/compare/) · [调用记录](projects/compare/eval/mcp-metric-traces.json)
+## 比到手
 
-## 03　PatchLens · 多答对两题，该上线吗？
+比较跨境商品时，先核对规格、库存和购买条件，再按汇率和运费换算单价。标价 8.90 美元的商品加上 3 美元运费，比 10.20 美元包邮的还贵。
 
-删掉「哪版修好了」再检索，能找回两道题的正确引文。我先固定了[题目和放行条件](https://github.com/hicojuxy/ai-pm-portfolio/tree/e1418b30950451bc539c23665bd44f1fa2b4624e/experiments)，再用 32 道自建题对照三种方案。
+[在线比价](https://hicojuxy.github.io/ai-pm-portfolio/compare/)　 [42 秒演示](https://hicojuxy.github.io/ai-pm-portfolio/compare/demo.mp4)　 [产品说明与本地 Agent](projects/compare/)　 [工具评测](https://hicojuxy.github.io/ai-pm-portfolio/compare/#review)
 
-| 检索策略 | 有依据，段落与引文均正确 ↑ | 缺证据，仍给出结果 ↓ | 普通题保持原输出 |
-|---|---:|---:|---:|
-| A　原问题 | 10 / 12 | **5 / 12** | 8 / 8 |
-| B　只搜故障 | **12 / 12** | 11 / 12 | 8 / 8 |
-| C　再核对修复句 | **12 / 12** | 9 / 12 | 8 / 8 |
+<details>
+<summary>模型如何选错查询工具</summary>
 
-**决定保留 A。** B 新增 6 次误返回。C 改对了 1 题，也新错了 5 题。下一轮先补查未收录的版本，再验证怎样区分「相关记录」和「确实修复了这个故障」。本次只评检索与引文，12 道有依据题共用 6 个来源段，不能推断线上准确率。
+首轮本地模型把 8 道询问降幅的题都当作查最低价。第二组 24 道新题中，模型配合拦截规则答对 12 道，按关键词和相似问法选工具答对 19 道。改进后仍有一次越界建议，所以我保留了用户改选和确认的步骤。
 
-[操作评审台](https://hicojuxy.github.io/ai-pm-portfolio/review.html) · [真实问答工具](https://hicojuxy.github.io/patchlens/) · [产品需求与验收](cases/patchlens.md) · [原始数据与复现](experiments/) · [另附 54 题开发回归](https://hicojuxy.github.io/ai-pm-portfolio/examples/retrieval.html)
+[原始题目和结果](projects/compare/eval/)　 [三个只读 MCP 工具的调用记录](projects/compare/eval/mcp-metric-traces.json)
 
-## 04　阿团 Atuan · 笔记里写了两件事，我只想接一件
+</details>
 
-我把工作 Agent 的「读取材料」「提出建议」和「写入待办」拆开。模型可以规划调用只读工具，用户能展开提交、笔记和文档逐项核对。勾选后才写入，重复确认不会生成两条任务。若原记录已经被改过，旧提议会被拦下。
+## PatchLens
 
-[体验两种确认流程](https://hicojuxy.github.io/ai-pm-portfolio/#atuan) · [工作流与验收](cases/atuan.md) · [模拟工单交班](https://hicojuxy.github.io/ai-pm-portfolio/examples/handover.html) · [运行本地版](https://github.com/hicojuxy/atuan) · [自动化测试](https://github.com/hicojuxy/atuan/actions/runs/51623646437)
+我在 Steam 维护游戏模组，玩家常问更新后能否接着用旧存档。我把公告按段落整理成知识库，让玩家并排看两个版本的改动和出处。
 
-## 05　胖胖 AI · 接口返回了，用户看到正文了吗？
+[在线问答](https://hicojuxy.github.io/patchlens/)　 [检索对照](https://hicojuxy.github.io/ai-pm-portfolio/review.html)　 [需求与验收](cases/patchlens.md)　 [数据与复现](experiments/)
 
-接入 llama.cpp、Ollama 和 LM Studio 时，模型可能把输出额度用在推理片段上，让对话窗口一片空白。我将「有可见正文」列为成功条件，分开记录首段等待和完整请求耗时。在同一台 Windows 设备上，Vulkan 路径首次完整请求 **5.79 秒**，预热后三次的中位数是 **0.25 秒**。只展示后者会低估首次使用的等待。
+<details>
+<summary>两轮检索测试</summary>
 
-[切换五条实测路径](https://hicojuxy.github.io/ai-pm-portfolio/#punpun) · [首次使用流程](cases/punpun.md) · [下载桌面预览版](https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0) · [计时原始记录](experiments/runs/)
+[首轮 54 题](https://hicojuxy.github.io/ai-pm-portfolio/examples/retrieval.html)中，混合检索配合引文校验，在 14 道资料外问题上把误答从 8 道降至 1 道。40 道有答案的问题里，首条结果少命中 2 道。
 
-## 从需求到试点
+另一轮测试专看版本追问。先固定[题目和通过条件](https://github.com/hicojuxy/ai-pm-portfolio/tree/e1418b30950451bc539c23665bd44f1fa2b4624e/experiments)，再用 32 道题比较三种方案。
 
-| 我想确认的问题 | 可以核对的材料 |
-|---|---|
-| 玩家能否依据公告判断旧存档怎么用？ | [亲手做四个任务](https://hicojuxy.github.io/ai-pm-portfolio/study.html) · [三种替代方案与访谈计划](research/discovery.md) |
-| 原文打开率上升，判断也更准确了吗？ | [指标定义、42 行合成事件与 SQLite 验算](analytics/) |
-| 两个渠道、16 行报名记录，能确认多少人报名？ | [逐项处理冲突和重复记录的模拟演示](https://hicojuxy.github.io/ai-pm-portfolio/examples/registration.html) |
-| 节省的时间能覆盖复核和返工吗？ | [修改假设，重算保本点](https://hicojuxy.github.io/ai-pm-portfolio/pilot.html) · [试点与退出条件](research/pilot.md) |
-| 微调后严格匹配从 0/30 到 30/30，模型更懂数字了吗？ | [对比首个数字与完整输出](https://github.com/hicojuxy/local-inference-lab/tree/main/training) |
+| 检索方式 | 段落与引文均正确 | 无依据仍返回结果 | 普通题输出不变 |
+| --- | ---: | ---: | ---: |
+| 保留原问题 | 10 / 12 | 5 / 12 | 8 / 8 |
+| 删除“哪版修好了”再搜 | 12 / 12 | 11 / 12 | 8 / 8 |
+| 删除尾问后再核对修复句 | 12 / 12 | 9 / 12 | 8 / 8 |
 
-在东软教育科技集团参与环境巡检桌面端开发，在医脉通实习期间用 Power Query 和数据透视表复盘公众号 2024 年的 281.8 万次阅读，分析 63 篇阅读过万的文章。
+两种改法都增加了误返回。我保留了原来的方案。这组题只用来比较检索方式，不能据此推断线上准确率。
 
-**材料说明**　商品图文与比价使用 AI 商品样图、构造样本及虚构报价，文字识别、模型调用、检索与推理均有实测记录。网页中的待办、交班和报名为交互模拟，用户研究和企业试点为方案，未声称有线上转化或客户收益。作品集整理、代码实现和测试使用了 AI 辅助。
+</details>
 
-[运行说明与来源](REPRODUCE.md)　·　[个人网站](https://punpunmaau.com/)　·　[GitHub 综合主页](https://github.com/hicojuxy)　·　[邮件联系](mailto:hicojuxy31@gmail.com)
+## 阿团 Atuan
+
+从 Git 提交、文档和笔记整理日报。会议里的讨论先列为建议，勾选后才写入待办。用户已经修改的记录不会被旧建议覆盖。
+
+[体验待办确认](https://hicojuxy.github.io/ai-pm-portfolio/#atuan)　 [模拟交班](https://hicojuxy.github.io/ai-pm-portfolio/examples/handover.html)　 [工作流与验收](cases/atuan.md)　 [代码](https://github.com/hicojuxy/atuan)　 [测试](https://github.com/hicojuxy/atuan/actions/runs/51623646437)
+
+## 胖胖 AI
+
+桌面端支持加载本地模型，也能连接 Ollama 和 LM Studio。一次测试中，接口已返回成功，但窗口里没有正文。我加了空回复检查，分别记录首段正文的等待时间和完整请求耗时。
+
+[下载桌面版](https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0)　 [对比五种运行方式](https://hicojuxy.github.io/ai-pm-portfolio/#punpun)　 [首次使用流程](cases/punpun.md)　 [原始记录](experiments/runs/)
+
+## 其他记录
+
+- [用户研究与竞品分析](research/discovery.md)和[四个试用任务](https://hicojuxy.github.io/ai-pm-portfolio/study.html)
+- [埋点与 SQL 验算](analytics/)和[双渠道报名核对](https://hicojuxy.github.io/ai-pm-portfolio/examples/registration.html)
+- [企业试点计划](research/pilot.md)和[成本测算](https://hicojuxy.github.io/ai-pm-portfolio/pilot.html)
+- [微调前后的两种评分方法](https://github.com/hicojuxy/local-inference-lab/tree/main/training)
+
+商品样图、报价和任务场景用于演示。OCR、模型调用、检索和运行时间有实测记录。用户研究和企业试点是设计方案。项目整理、开发和测试使用了 AI 辅助。
+
+[运行说明](REPRODUCE.md)　 [个人网站](https://punpunmaau.com/)　 [GitHub 主页](https://github.com/hicojuxy)　 [邮件联系](mailto:hicojuxy31@gmail.com)

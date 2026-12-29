@@ -1,14 +1,14 @@
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#103d35;--line:#cddacf;--paper:#fcfaf4;--leaf:#e6efe4;--link:#075e4e}
+:root{color-scheme:light;--ink:#24231f;--line:#d6d4cb;--paper:#faf9f5;--leaf:#efeee8;--link:#47443e}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-header{background:var(--ink);color:var(--paper)}
+header{border-bottom:1px solid var(--line)}
 header nav,main,footer,aside{max-width:900px;width:calc(100% - 44px);margin:auto}
 nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:20px 0;flex-wrap:wrap}
 a{color:var(--link);font-weight:600;text-underline-offset:.24em}
-nav a{color:var(--paper);text-decoration:none}
-nav a:last-child{color:#ffcf90}
+nav a{color:var(--ink);text-decoration:none}
+nav a:last-child{color:var(--link)}
 a:hover{color:#aa410e}
-nav a:hover{color:white;text-decoration:underline}
+nav a:hover{color:var(--ink);text-decoration:underline}
 h1,h2,h3{line-height:1.45;text-wrap:balance}
 h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em}
 h2{font-size:clamp(21px,3vw,27px);margin:1.6em 0 .6em}

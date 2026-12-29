@@ -165,7 +165,7 @@
   function refresh(openId='') {
     $('compareSwitch').hidden=custom;
     $('compareSwitch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===key)));
-    $('sourceName').textContent=custom?'本地导入 / '+rows.length+' 题':'PATCHLENS / 32 道自建题';
+    $('sourceName').textContent=custom?'本地导入　'+rows.length+' 题':'PatchLens　32 道自建题';
     $('context').textContent=custom?'当前结果仅来自你选择的本地文件。刷新页面即恢复 PatchLens 的内置样本。':originalContext;
     $('sourceFoot').textContent=custom?'你导入的两版结果在本机判分。此工具不验证原始资料或引用真实性，导出前请检查内容。':originalFoot;
     showAssessment();renderList(openId);

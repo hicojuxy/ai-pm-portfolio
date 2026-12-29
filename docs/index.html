@@ -2,205 +2,229 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103d35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
 <title>hicojuxy · AI 产品经理作品集</title>
-<meta name="description" content="五个可操作的 AI 产品案例。核对商品图文与跨境报价，复盘检索评测，体验工作 Agent，比较本地模型的冷、热请求。">
+<meta name="description" content="hicojuxy 的五个个人项目，含商品图文核对、跨境比价、游戏更新问答、开发者助手和本地模型客户端。可在线试用，附设计笔记与评测记录。">
 <meta property="og:title" content="hicojuxy · AI 产品经理作品集">
-<meta property="og:description" content="对版 LabelProof 能定位包装图和商品标题之间的规格冲突。比到手能比较含运费单价与降额。另有知识库检索、工作 Agent 与本地推理。">
+<meta property="og:description" content="五个个人项目，附在线演示、设计笔记和测试记录。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hicojuxy.github.io/ai-pm-portfolio/assets/share.png">
+<meta property="og:image:alt" content="hicojuxy 的 AI 产品经理作品集">
 <link rel="canonical" href="https://hicojuxy.github.io/ai-pm-portfolio/">
-<link rel="icon" href="assets/punpun.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/folio.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/folio-serif.woff2" crossorigin>
+<link rel="stylesheet" href="folio.css">
 <script src="evidence.js" defer></script>
-<script src="compare/offers.js" defer></script><script src="compare/calc.js" defer></script>
+<script src="compare/offers.js" defer></script>
+<script src="compare/calc.js" defer></script>
 <script src="home.js" defer></script>
 </head>
-<body>
-<a href="#cases" class="skip">跳到案例</a>
-<header class="mast" id="top">
-  <div class="wrap nav">
-    <a href="#top" class="brand"><img src="assets/punpun.svg" alt="" width="38" height="36"><strong>hicojuxy</strong><span>AI 产品经理作品集</span></a>
-    <nav aria-label="主菜单"><a class="wide" href="#cases">产品案例</a><a class="wide" href="labelproof/index.html">试用对版 ↗</a><a class="wide" href="review.html">评审台</a><a class="wide" href="#about">关于我</a><a class="wide" href="https://github.com/hicojuxy/ai-pm-portfolio">GitHub ↗</a><a class="pdf" href="portfolio.pdf" download="hicojuxy-AI产品经理作品集.pdf"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span>下载</span> PDF</a></nav>
-  </div>
+<body id="top">
+<a href="#cases" class="skip">跳到项目</a>
+<header class="bar wrap">
+  <a href="#top" class="name">hicojuxy</a>
+  <nav aria-label="主导航">
+    <a class="wide" href="#cases">项目</a>
+    <a class="wide" href="#about">关于我</a>
+    <a class="wide" href="https://github.com/hicojuxy/ai-pm-portfolio">GitHub ↗</a>
+    <a class="pdf" href="portfolio.pdf" download="hicojuxy-AI产品经理作品集.pdf"><span>下载</span> PDF<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1v11m-5-5 5 5 5-5M2 15h12"/></svg></a>
+  </nav>
 </header>
-<main>
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="lede">
-      <div class="kicker"><i></i> 新作　/　LABELPROOF</div>
-      <h1>包装写 <em>1</em> 件，<br>标题却写 <em>2</em> 件<span>。</span></h1>
-      <p>我是 hicojuxy，电子信息背景，关注 AI 应用与模型评测。新作「对版」能从包装图读出规格，帮运营找出标题里的错配。</p>
-      <div class="actions"><a class="button honey" href="labelproof/index.html">打开对版核对台 <span>↗</span></a><a class="under" href="labelproof/demo.mp4">▷ 看 57 秒录屏</a></div>
-    </div>
-    <article class="specimen" aria-label="对版商品规格核对示例">
-      <div class="specimen-head"><span><img src="labelproof/mark.svg" width="23" height="23" alt=""> 对版　LabelProof</span><small>FJ-500-O</small></div>
-      <div class="sample-window">
-        <div class="sample-square">
-          <img src="assets/labelproof.webp" alt="橙色水瓶的纸盒上写着 500 mL、1 PACK、ORANGE" fetchpriority="high">
-          <span id="locator" data-key="pack_count"></span>
-        </div>
-        <small>AI 商品样图</small>
-      </div>
-      <div class="specifier">
-        <div id="specMode" role="group" aria-label="定位包装文字"><button data-value="capacity_ml" aria-pressed="false">容量</button><button data-value="pack_count" aria-pressed="true">件数</button><button data-value="color" aria-pressed="false">颜色</button></div>
-        <div class="spec-detail" aria-live="polite"><span id="specCompare">包装 1 件　/　标题 2 件</span><b id="specResult">冲突</b></div>
-      </div>
-    </article>
+<main class="wrap">
+  <div class="intro">
+    <h1>AI 产品经理作品集</h1>
+    <p>我学电子信息，做过开发和数据运营。<br>这里是我的五个项目和测试记录。</p>
   </div>
-</section>
-<nav class="contents" aria-label="产品案例目录"><div class="wrap">
-  <a href="#labelproof"><b>01</b> 对版 <span>商品图文核对</span></a>
-  <a href="#compare"><b>02</b> 比到手 <span>比价助手</span></a>
-  <a href="#patchlens"><b>03</b> PatchLens <span>检索与评测</span></a>
-  <a href="#atuan"><b>04</b> 阿团 <span>Agent 工作流</span></a>
-  <a href="#punpun"><b>05</b> 胖胖 AI <span>模型体验</span></a>
-</div></nav>
-<noscript><p class="wrap">此页的交互演示需要 JavaScript。也可以直接打开<a href="portfolio.pdf">文字与图表版 PDF</a>。</p></noscript>
-<div id="cases">
-  <section class="case wrap" id="labelproof">
-    <div class="description">
-      <div class="label"><b>01</b> LABELPROOF <i></i> 跨境电商</div>
-      <h2>如果识别结果也错了呢？</h2>
-      <p>在 24 张合成标签上，整图漏读时再找一次文字区域，三项都对且达到检查门槛的样本从 13 张增至 17 张。但有张标签被读成了 4 件，恰好和错误标题一致。</p>
-      <p>我又让本地模型用两版提示词各读 36 条商品文字，它也会给没写件数的商品补上数量。所以<strong>保留原图证据，人工确认后再按模板生成中英文核对稿。</strong></p>
-      <div class="links"><a href="labelproof/index.html#lab">看两组实测</a><a href="labelproof/index.html#batch">批量核对 CSV</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/labelproof">产品文档</a><a href="labelproof/kit.zip" download>下载 Dify、Skill 与 MCP 工具包</a></div>
-    </div>
-    <article class="widget incident">
-      <div class="widget-title"><span>一件怎么变成了四件？</span><small>I21 · 实测错例</small></div>
-      <div class="incident-compare">
-        <div><div class="enlarge"><img src="labelproof/media/i21.png" loading="lazy" alt="放大的原图写着 1 PACK"></div><p>原图局部</p></div>
-        <span>→</span>
-        <div><strong>4 PACK</strong><p>识别分数 0.896</p></div>
+  <noscript>可直接打开项目或下载 <a href="portfolio.pdf">PDF</a>。笔记内的交互示例需要 JavaScript。</noscript>
+  <section id="cases" aria-label="个人项目">
+<article class="entry" id="labelproof" aria-labelledby="title-labelproof">
+  <div class="summary">
+    <h2 id="title-labelproof">对版 <span>LabelProof</span></h2>
+    <p>读出英文包装上的容量、件数和颜色，<span>逐项核对中英文商品标题。</span></p>
+    <div class="destinations"><a href="labelproof/index.html">在线试用</a><a href="labelproof/demo.mp4">57 秒录屏</a></div>
+  </div>
+  <details class="notes">
+    <summary aria-label="对版的设计笔记"><span>设计笔记</span><i aria-hidden="true"></i></summary>
+    <div class="detail">
+      <div class="rationale">
+        <h3>为什么要让人再看一眼包装？</h3>
+        <p>我用 24 张合成标签做了测试。整张图漏读时，程序会重新找出文字区域再读一次。三项规格都读对且置信度达标的标签从 13 张增加到 17 张。</p><p>有张包装只写了 1 件，程序却读成 4 件，碰巧和错误标题一致。我把包装原图放在识别结果旁边，让人可以直接校正。核对后，才生成中英文草稿。</p>
+        <div class="references"><a href="labelproof/index.html#lab">识别与模型评测</a><a href="labelproof/index.html#batch">批量核对</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/labelproof">产品说明</a><a href="labelproof/kit.zip">工作流和工具包</a></div>
       </div>
-      <p class="takeaway">分数超过了 0.80，自动重试没有触发。点开原图，把识别文字里的 4 改回 1，再看标题。</p>
-      <div class="widget-end"><span>合成标签 · 英文 OCR</span><a href="labelproof/index.html#i21">校正这次误读 →</a></div>
-    </article>
-  </section>
-  <section class="case wrap reverse" id="compare">
-    <div class="description">
-      <div class="label"><b>02</b> 比到手 <i></i> Agent 工具调用</div>
-      <h2>最便宜的那家，<br class="desktop">也是降得最多的吗？</h2>
-      <p>核实商品规格后，下一步是比较报价。标价 8.90 美元的水瓶，加运费后比 10.20 美元包邮的还贵。即使算对了金额，也可能答错问题。</p>
-      <p>首轮本地模型实测，8 道查降幅的题都选成了查最低价。我把<strong>确认查询工具</strong>放在金额计算之前。三个 MCP 工具只能读报价表，不能操作店铺。</p>
-      <div class="links"><a href="compare/index.html">试用报价台 ↗</a><a href="compare/demo.mp4">看 42 秒录屏</a><a href="compare/index.html#review">两组工具评测</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/compare">产品与 Agent 源码</a><a href="ecommerce.pdf">两页电商选集 PDF</a></div>
-    </div>
-    <div class="widget counting">
-      <div class="widget-title"><span>哪一家排在前面？</span><small>12 条模拟报价</small></div>
-      <div class="switch" id="costMode" role="group" aria-label="比较现价与降额">
-        <button data-value="lowest" aria-pressed="true">现价最低</button>
-        <button data-value="drop" aria-pressed="false">降得最多</button>
-      </div>
-      <div aria-live="polite"><div class="gridlabel"><span id="costWinner"></span><strong id="costFigure"></strong></div>
-      <div id="costRows"></div>
-      <p class="takeaway" id="costNote"></p></div>
-      <div class="widget-end"><span>同款单瓶 · 含运费 · 不用券</span><a href="compare/index.html">改条件重新算 →</a></div>
-    </div>
-  </section>
-  <section class="case wrap paper-case" id="patchlens">
-    <div class="description">
-      <div class="label"><b>03</b> PATCHLENS <i></i> 检索与评测</div>
-      <h2>多答对两题，该上线吗？</h2>
-      <p>维护游戏模组时，我常要翻旧公告。一次热修里，卡顿修复对旧存档生效，文化设置却要重开。我做了一个能同时核对版本、原句和段落的问答工具。</p>
-    </div>
-    <div class="description patch-recap">
-      <p>删掉「哪版修好了」再检索，确实找回了两条修复记录。可在缺少依据的问题中，它又多给出六次结果。<strong>两种改法都没过验收，我保留了原版。</strong></p>
-      <div class="links"><a href="https://hicojuxy.github.io/patchlens/">在线问答 ↗</a><a href="study.html">试做 4 道用户任务</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/patchlens.md">读需求文档</a><a href="examples/retrieval.html">原有 54 题</a><a href="review.html#coverage">查版本覆盖</a></div>
-    </div>
-    <div class="stage">
-      <svg class="orbit" aria-hidden="true" viewBox="0 0 640 480" fill="none">
-        <ellipse cx="319" cy="231" rx="319" ry="154" transform="rotate(-24 319 231)" stroke="#a6c7ab" stroke-dasharray="6 8"/>
-        <path d="M580 60q3 22 21 24-18 2-21 25-3-23-21-25 18-2 21-24M40 327q2 16 16 19-14 1-16 17-2-16-16-17 14-3 16-19" fill="#f8bf7d"/>
-      </svg>
-      <article class="paper" aria-label="PatchLens 评测题回放">
-        <svg class="clip" viewBox="0 0 50 76" aria-hidden="true"><path d="M8 24V20a17 17 0 0 1 34 0v38a13 13 0 0 1-26 0V24a9 9 0 0 1 18 0v29" fill="none" stroke="#1e4136" stroke-width="7" stroke-linecap="round"/><path d="M8 24V20a17 17 0 0 1 34 0v38a13 13 0 0 1-26 0V24a9 9 0 0 1 18 0v29" fill="none" stroke="#ffc179" stroke-width="4" stroke-linecap="round"/></svg>
-        <div class="paper-head"><span>PATCHLENS <b>/</b> <span id="qNumber">N01</span></span><button class="text-control" id="nextQ" type="button">换一题 <span>↻</span></button></div>
-        <h2 id="question">地区总册决议点开后音乐消失，哪版修好了？</h2>
-        <div class="switch" id="answerMode" role="group" aria-label="选择检索方式">
-          <button type="button" data-value="A" aria-pressed="false">保留原问题</button>
-          <button type="button" data-value="B" aria-pressed="true">删掉尾问</button>
-        </div>
-        <div class="replay" aria-live="polite" aria-atomic="true"><div class="receipt" id="answerSource">v1.1.8-hotfix.1 · 原文摘录</div><p id="answerText">修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。</p>
-        <div class="verdict" id="verdict">误返回。公告修复了卡顿，没提到音乐。</div></div>
-        <div class="paper-foot"><span>自建题 · 实测回放</span><a id="jumpRow" href="review.html#N01">复核这道题 →</a></div>
-      </article>
-    </div>
-    <div class="widget measure">
-      <div class="widget-title"><span>版本追问实验</span><small>32 道自建题</small></div>
-      <div class="switch" id="measureMode" role="group" aria-label="切换实验策略">
-        <button type="button" data-value="A" aria-pressed="false">原版</button>
-        <button type="button" data-value="B" aria-pressed="true">删尾问</button>
-        <button type="button" data-value="C" aria-pressed="false">再核对修复句</button>
-      </div>
-      <div aria-live="polite" aria-atomic="true">
-        <div class="gridlabel"><span>有修复记录 · 引文命中</span><strong id="goodCount">12 / 12</strong></div>
-        <div id="goodGrid" class="twelve" aria-hidden="true"></div>
-        <div class="gridlabel"><span>没有依据 · 误返回</span><strong id="badCount">11 / 12</strong></div>
-        <div id="badGrid" class="twelve bad" aria-hidden="true"></div>
-        <p id="measureText" class="takeaway">找回了两道题，却新增了六次误返回。</p>
-      </div>
-      <div class="widget-end"><span>另 8 道普通题输出不变</span><a href="review.html">看逐题对照 →</a></div>
-    </div>
-  </section>
-  <section class="case wrap reverse" id="atuan">
-    <div class="description">
-      <div class="label"><b>04</b> ATUAN <i></i> 工作 Agent</div>
-      <h2>笔记里有两件事，<br class="desktop">我只想接一件。</h2>
-      <p>评审会里有承诺，也有想法。阿团把 Git 提交、文档和笔记整理成有来源的复盘，先给出待办建议。用户勾选之后，清单才会改变。</p>
-      <p>工具只能读取指定范围。确认前再检查提议状态和记录版本，防止重复提交和覆盖刚改过的内容。批量写入中途失败时，整批回滚。</p>
-      <div class="links"><a href="https://github.com/hicojuxy/atuan#快速体验">运行本地版 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/atuan.md">流程与验收</a><a href="examples/handover.html">模拟工单交班</a></div>
-    </div>
-    <div class="widget approval">
-      <div class="widget-title"><span>阿团 · 操作确认</span><small>交互原型</small></div>
-      <div id="taskMode" class="switch" role="group" aria-label="选择模拟流程"><button type="button" data-value="pick" aria-pressed="true">选一条写入</button><button type="button" data-value="stale" aria-pressed="false">原记录已修改</button></div>
-      <div id="taskView">
-        <p class="source-note" id="taskSource">云图笔记 ／ 离线同步评审</p>
-        <div id="taskOptions"></div>
-        <div class="task-actions"><button class="button" id="approve" type="button">确认写入</button><button class="text-control" type="button" id="cancel">取消提议</button></div>
-        <div id="taskStatus" class="status" aria-live="polite">可以先取消勾选一项，再确认。</div>
-      </div>
-      <div class="widget-end"><span>虚构数据 · 仅在本页模拟，不调用模型</span><button class="text-control" type="button" id="resetTask">重置 ↻</button></div>
-    </div>
-  </section>
-  <section class="case wrap" id="punpun">
-    <div class="description">
-      <div class="label"><b>05</b> PUNPUN AI <i></i> 本地推理</div>
-      <h2>模型在运行，<br class="desktop">为什么窗口还是空的？</h2>
-      <p>接入本地模型时，有的服务在 64 个 token 内只返回推理片段。用户一行正文也没看到，接口却已经成功返回。我把「收到可见正文」改成一次成功体验的必要条件。</p>
-      <p>首次请求、预热后请求和等到第一段正文的时间要分开看。我用同一款 2B 模型跑了五条路径，保留每一轮计时，方便还原用户在等什么。</p>
-      <div class="links"><a href="https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0">下载桌面预览版 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/punpun.md">首次使用流程</a><a href="https://hicojuxy.github.io/local-inference-lab/">模型选型报告</a></div>
-    </div>
-    <div class="widget latency">
-      <div class="widget-title"><label for="runPlatform">推理路径</label><select id="runPlatform"></select></div>
-      <div class="switch" id="timeMode" role="group" aria-label="计时口径"><button type="button" data-value="seconds" aria-pressed="true">完整请求</button><button type="button" data-value="first_ms" aria-pressed="false">等到首段正文</button></div>
-      <div aria-live="polite" aria-atomic="true">
-        <div class="gridlabel"><span>首次请求</span><strong id="coldNum">5.79 秒</strong></div>
-        <div class="bar-track"><div class="bar cold" id="coldBar"></div></div>
-        <div class="gridlabel"><span>预热后 · 三次中位数</span><strong id="hotNum">0.25 秒</strong></div>
-        <div class="bar-track"><div class="bar" id="hotBar"></div></div>
-        <p class="takeaway" id="samples"></p>
-      </div>
-      <div class="widget-end"><span>Windows 11 · RTX 5070 Ti · 单机实测</span><a id="runLog" href="https://github.com/hicojuxy/punpun-ai/blob/main/docs/runs/vulkan.json">看原始值 ↗</a></div>
-    </div>
-  </section>
+      <div class="demo" aria-label="对版交互示例"><div class="specimen"><div class="sample-window"><div class="sample-square"><img src="assets/labelproof.webp" loading="lazy" alt="样图中的橙色水瓶，包装标明 500 mL 和 1 PACK"><span id="locator" data-key="pack_count"></span></div></div><div class="spec-caption">生成的商品样图</div><div class="specifier">
+<div aria-label="定位包装文字" id="specMode" role="group"><button aria-pressed="false" data-value="capacity_ml">容量</button><button aria-pressed="true" data-value="pack_count">件数</button><button aria-pressed="false" data-value="color">颜色</button></div>
+<div aria-live="polite" class="spec-detail"><span id="specCompare">包装 1 件　/　标题 2 件</span><b id="specResult">冲突</b></div>
+</div></div></div>
+      <div class="more-evidence"><article class="widget incident">
+<div class="widget-title"><span>原图和识别结果</span><small>合成标签 I21</small></div>
+<div class="incident-compare">
+<div><div class="enlarge"><img alt="放大的原图写着 1 PACK" loading="lazy" src="labelproof/media/i21.png"/></div><p>原图局部</p></div>
+<span>→</span>
+<div><strong>4 PACK</strong><p>识别分数 0.896</p></div>
 </div>
-<section class="library" id="materials">
-  <div class="wrap">
-    <div class="label">更多产品材料</div><h2>从需求到验证</h2>
-    <div class="shelf">
-      <a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/research/discovery.md"><b>用户研究与竞品方案</b><span>比较三种找答案的路径，设计一次不诱导用户的任务测试。</span></a>
-      <a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/analytics"><b>埋点、SQL 与试验设计</b><span>处理重复曝光、缺失事件和观察窗口，用合成数据验算指标。</span></a>
-      <a href="examples/registration.html"><b>双渠道报名核验</b><span>16 行模拟记录，两个渠道。先核对来源，再看去重后有几个人。</span></a>
-      <a href="https://github.com/hicojuxy/local-inference-lab/tree/main/training"><b>微调评测的两种口径</b><span>严格匹配从 0 题到 30 题，为什么仍不能说模型更懂数字？</span></a>
-      <a href="https://github.com/hicojuxy/TriArc/tree/main/arclab"><b>双卡推理选型</b><span>同一组硬件，35B 和 2B 模型给了相反的配置建议。</span></a>
-      <a href="pilot.html"><b>企业试点与成本测算</b><span>调整节省工时、抽查比例与错误返工率，看看何时能保本。</span></a>
+<p class="takeaway">这次识别得分高于重试线 0.80，程序没有重读。可以打开原图，把 4 改回 1，再核对标题。</p>
+<div class="widget-end"><span>合成标签 · 英文 OCR</span><a href="labelproof/index.html#i21">校正这次误读</a></div>
+</article></div>
     </div>
+  </details>
+</article>
+<article class="entry" id="compare" aria-labelledby="title-compare">
+  <div class="summary">
+    <h2 id="title-compare">比到手</h2>
+    <p>按汇率和运费算出单件到手价，<span>比较哪家最便宜、哪家降得最多。</span></p>
+    <div class="destinations"><a href="compare/index.html">在线比价</a><a href="compare/demo.mp4">42 秒录屏</a></div>
   </div>
-</section>
-<footer id="about"><div class="wrap">
-  <div class="bio"><div><div class="kicker">ABOUT / HICOJUXY</div><h2>把问题带进原型，再回到数据里。</h2><p>电子信息背景。在东软教育科技集团参与环境巡检桌面端开发，在医脉通用 Power Query 和数据透视表复盘公众号 2024 年的 281.8 万次阅读。现在关注 AI 应用产品、智能体和模型评测。</p></div><div class="contact"><a class="button honey" href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com ↗</a><a class="under" href="https://github.com/hicojuxy/ai-pm-portfolio">作品集源码与复现说明 ↗</a><a class="under" href="offline.zip" download="hicojuxy-AI产品经理作品集-离线版.zip">下载离线作品集 ZIP ↓</a></div></div>
-  <div class="footline"><span>hicojuxy · punpunmaau</span><a href="https://github.com/hicojuxy">GitHub 主页 ↗</a><a href="#top">回顶部 ↑</a></div>
-</div></footer>
+  <details class="notes">
+    <summary aria-label="比到手的设计笔记"><span>设计笔记</span><i aria-hidden="true"></i></summary>
+    <div class="detail">
+      <div class="rationale">
+        <h3>把运费算进去，排名就变了</h3>
+        <p>一件商品标价 8.90 美元，运费另收 3 美元。另一家标价 10.20 美元，包邮。按标价看第一家最便宜，按到手价看却是第二家。</p><p>另一个问题出在选工具上。首轮测试中，本地模型把 8 道问降幅的题全当成查最低价。现在，用户可以先确认或改选查询项，三个只读工具只负责核算。</p>
+        <div class="references"><a href="compare/index.html#review">56 道工具选择题</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/projects/compare">产品说明与源码</a><a href="ecommerce.pdf">两页电商选集</a></div>
+      </div>
+      <div class="demo" aria-label="比到手交互示例"><div class="widget counting">
+<div class="widget-title"><span>按每瓶价格比较</span><small>12 条模拟报价</small></div>
+<div aria-label="比较现价与降额" class="switch" id="costMode" role="group">
+<button aria-pressed="true" data-value="lowest">现价最低</button>
+<button aria-pressed="false" data-value="drop">降得最多</button>
+</div>
+<div aria-live="polite"><div class="gridlabel"><span id="costWinner"></span><strong id="costFigure"></strong></div>
+<div id="costRows"></div>
+<p class="takeaway" id="costNote"></p></div>
+<div class="widget-end"><span>同款单瓶 · 含运费 · 不用券</span><a href="compare/index.html">改条件重新算</a></div>
+</div></div>
+    </div>
+  </details>
+</article>
+<article class="entry" id="patchlens" aria-labelledby="title-patchlens">
+  <div class="summary">
+    <h2 id="title-patchlens">PatchLens</h2>
+    <p>对照不同版本的游戏更新公告，<span>判断旧存档能否继续使用。</span></p>
+    <div class="destinations"><a href="https://hicojuxy.github.io/patchlens/">在线问答</a><a href="review.html">检索评测</a></div>
+  </div>
+  <details class="notes">
+    <summary aria-label="PatchLens的设计笔记"><span>设计笔记</span><i aria-hidden="true"></i></summary>
+    <div class="detail">
+      <div class="rationale">
+        <h3>多找对两条，我还是保留了原版</h3>
+        <p>我维护游戏模组时，常常要回头翻旧公告。有次更新修好了卡顿，但另一项文化设置要重新开局才生效。只看版本号，没法答复玩家。</p><p>我把原文按段落保留下来。后来又试着把问题末尾的“哪版修好了”去掉再搜，在 32 道自建题里多找对 2 条引文，却也在没有依据的题里多给了 6 次结果。我保留了原来的检索方式。</p>
+        <div class="references"><a href="study.html">试做 4 道题</a><a href="examples/retrieval.html">首轮 54 题</a><a href="review.html#coverage">公告覆盖范围</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/patchlens.md">需求文档</a></div>
+      </div>
+      <div class="demo" aria-label="PatchLens交互示例"><article aria-label="PatchLens 评测题回放" class="paper">
+
+<div class="paper-head"><span>测试题 <span id="qNumber">N01</span></span><button class="text-control" id="nextQ" type="button">换一题 </button></div>
+<h3 id="question">地区总册决议点开后音乐消失，哪版修好了？</h3>
+<div aria-label="选择检索方式" class="switch" id="answerMode" role="group">
+<button aria-pressed="false" data-value="A" type="button">保留原问题</button>
+<button aria-pressed="true" data-value="B" type="button">删掉尾问</button>
+</div>
+<div aria-atomic="true" aria-live="polite" class="replay"><div class="receipt" id="answerSource">v1.1.8-hotfix.1 · 原文摘录</div><p id="answerText">修复鼠标悬停在八项地区总册决议上时游戏卡住的问题，现有存档也可受益。</p>
+<div class="verdict" id="verdict">误返回。公告修复了卡顿，没提到音乐。</div></div>
+<div class="paper-foot"><span>自建题 · 实测回放</span><a href="review.html#N01" id="jumpRow">复核这道题</a></div>
+</article></div>
+      <div class="more-evidence"><div class="widget measure">
+<div class="widget-title"><span>三个检索方案</span><small>32 道自建题</small></div>
+<div aria-label="切换实验策略" class="switch" id="measureMode" role="group">
+<button aria-pressed="false" data-value="A" type="button">原版</button>
+<button aria-pressed="true" data-value="B" type="button">删尾问</button>
+<button aria-pressed="false" data-value="C" type="button">再核对修复句</button>
+</div>
+<div aria-atomic="true" aria-live="polite">
+<div class="gridlabel"><span>有修复记录 · 引文命中</span><strong id="goodCount">12 / 12</strong></div>
+<div aria-hidden="true" class="twelve" id="goodGrid"></div>
+<div class="gridlabel"><span>没有依据 · 误返回</span><strong id="badCount">11 / 12</strong></div>
+<div aria-hidden="true" class="twelve bad" id="badGrid"></div>
+<p class="takeaway" id="measureText">找回了两道题，却新增了六次误返回。</p>
+</div>
+<div class="widget-end"><span>另 8 道普通题输出不变</span><a href="review.html">看逐题对照</a></div>
+</div></div>
+    </div>
+  </details>
+</article>
+<article class="entry" id="atuan" aria-labelledby="title-atuan">
+  <div class="summary">
+    <h2 id="title-atuan">阿团 <span>Atuan</span></h2>
+    <p>汇总代码提交和项目笔记，<span>生成带原文出处的日报和待办建议。</span></p>
+    <div class="destinations"><a href="examples/handover.html">交接班演示</a><a href="https://github.com/hicojuxy/atuan">本地版源码</a></div>
+  </div>
+  <details class="notes">
+    <summary aria-label="阿团的设计笔记"><span>设计笔记</span><i aria-hidden="true"></i></summary>
+    <div class="detail">
+      <div class="rationale">
+        <h3>谁来决定一条讨论是否算任务？</h3>
+        <p>会议笔记里既有“明天要做”的事，也有“以后可以试试”的想法。我让阿团先列出建议和出处，只把人勾选的条目写进清单。</p><p>确认时会再核对一次记录。如果建议生成后有人改过任务，阿团会保留新内容。重复点击、批量失败回滚等情况共写了 20 项自动化测试。</p>
+        <div class="references"><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/atuan.md">流程与验收</a><a href="https://github.com/hicojuxy/atuan#快速体验">运行说明</a></div>
+      </div>
+      <div class="demo" aria-label="阿团交互示例"><div class="widget approval">
+<div class="widget-title"><span>确认待办</span><small>交互原型</small></div>
+<div aria-label="选择模拟流程" class="switch" id="taskMode" role="group"><button aria-pressed="true" data-value="pick" type="button">选一条写入</button><button aria-pressed="false" data-value="stale" type="button">原记录已修改</button></div>
+<div id="taskView">
+<p class="source-note" id="taskSource">云图笔记 ／ 离线同步评审</p>
+<div id="taskOptions"></div>
+<div class="task-actions"><button class="button" id="approve" type="button">确认写入</button><button class="text-control" id="cancel" type="button">取消提议</button></div>
+<div aria-live="polite" class="status" id="taskStatus">可以先取消勾选一项，再确认。</div>
+</div>
+<div class="widget-end"><span>示例笔记，仅在本页模拟</span><button class="text-control" id="resetTask" type="button">重置</button></div>
+</div></div>
+    </div>
+  </details>
+</article>
+<article class="entry" id="punpun" aria-labelledby="title-punpun">
+  <div class="summary">
+    <h2 id="title-punpun">胖胖 AI</h2>
+    <p>检测设备，加载本地模型，<span>也能连接 Ollama 和 LM Studio。</span></p>
+    <div class="destinations"><a href="https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0">下载桌面版</a><a href="https://hicojuxy.github.io/local-inference-lab/">模型选型记录</a></div>
+  </div>
+  <details class="notes">
+    <summary aria-label="胖胖 AI的设计笔记"><span>设计笔记</span><i aria-hidden="true"></i></summary>
+    <div class="detail">
+      <div class="rationale">
+        <h3>接口返回了，窗口里却没有字</h3>
+        <p>有些模型在前 64 个 token 里只返回了推理片段。接口报成功，用户却没看到回答。我增加了空回复检查，收到可见正文才算首次对话成功。</p><p>我用同一个 2B 模型比较了五种运行方式，分别记录第一次请求、预热后的请求，以及等到第一段正文的时间。</p>
+        <div class="references"><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/punpun.md">首次使用流程</a><a href="https://github.com/hicojuxy/punpun-ai">桌面端源码</a></div>
+      </div>
+      <div class="demo" aria-label="胖胖 AI交互示例"><div class="widget latency">
+<div class="widget-title"><label for="runPlatform">推理路径</label><select id="runPlatform"></select></div>
+<div aria-label="计时口径" class="switch" id="timeMode" role="group"><button aria-pressed="true" data-value="seconds" type="button">完整请求</button><button aria-pressed="false" data-value="first_ms" type="button">等到首段正文</button></div>
+<div aria-atomic="true" aria-live="polite">
+<div class="gridlabel"><span>首次请求</span><strong id="coldNum">5.79 秒</strong></div>
+<div class="bar-track"><div class="bar cold" id="coldBar"></div></div>
+<div class="gridlabel"><span>预热后 · 三次中位数</span><strong id="hotNum">0.25 秒</strong></div>
+<div class="bar-track"><div class="bar" id="hotBar"></div></div>
+<p class="takeaway" id="samples"></p>
+</div>
+<div class="widget-end"><span>Windows 11 · RTX 5070 Ti · 单机实测</span><a href="https://github.com/hicojuxy/punpun-ai/blob/main/docs/runs/vulkan.json" id="runLog">看原始值</a></div>
+</div></div>
+    </div>
+  </details>
+</article>
+  </section>
+  <section id="materials" class="aux">
+    <h2>更多记录</h2>
+    <div class="reading">
+      <a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/research/discovery.md">用户研究与竞品分析</a>
+      <a href="pilot.html">试点成本测算</a>
+      <a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/analytics">埋点与 SQL 验算</a>
+      <a href="examples/registration.html">双渠道报名核验</a>
+      <a href="https://github.com/hicojuxy/local-inference-lab/tree/main/training">模型微调评测</a>
+      <a href="https://github.com/hicojuxy/TriArc/tree/main/arclab">双卡推理测试</a>
+    </div>
+  </section>
+  <section id="about" class="aux">
+    <h2>关于我</h2>
+    <div class="about-copy">
+      <p>我在东软教育参与过环境巡检桌面端的开发，也在医脉通分析过公众号一整年的阅读数据。</p>
+      <p>平时我给游戏做模组，在 Steam 创意工坊发布过 11 款。玩家问我旧存档还能不能用，这也是我做 PatchLens 的起点。</p>
+      <div class="contacts"><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><a href="https://github.com/hicojuxy/hicojuxy">GitHub 主页</a></div>
+    </div>
+  </section>
 </main>
-</body></html>
+<footer class="wrap">
+  <a href="https://github.com/hicojuxy/ai-pm-portfolio">作品集源码</a>
+  <a href="ecommerce.pdf">电商选集 PDF</a>
+  <a href="offline.zip" download="hicojuxy-AI产品经理作品集-离线版.zip">下载离线版</a>
+  <a href="#top">回顶部 ↑</a>
+</footer>
+</body>
+</html>

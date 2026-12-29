@@ -4,6 +4,10 @@
 
 ## 只想看演示
 
+首页的项目名称旁有「设计笔记」。展开后可操作示例、查看测试记录。指向项目的直达链接（例如 [阿团](https://hicojuxy.github.io/ai-pm-portfolio/#atuan)）会自动打开相应笔记。
+
+标题字使用 Noto Serif SC 的静态子集，附[字体许可](docs/assets/serif-license.txt)。离线包会把这份字体内嵌到样式中。网页分享预览可用 `python print/preview.py --channel chrome` 重新导出。
+
 下载[离线作品集](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip)后完整解压，打开最外层的 `index.html`。随附的 `notes/index.html` 汇总了十三份产品文档、原始数据和可读的代码文本。也可以从源码仓库打开 [docs/index.html](docs/index.html)。九个演示页面不需要模型密钥、账户或本地推理服务。若浏览器限制本地文件下载，可在仓库根目录运行以下命令后访问 [本地页面](http://127.0.0.1:8000/)。
 
 ~~~sh

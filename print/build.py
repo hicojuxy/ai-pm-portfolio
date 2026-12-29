@@ -16,7 +16,7 @@ def qr_svg(url,name):
     n=len(cells)
     path=''.join(f'M{x} {y}h1v1h-1z' for y,row in enumerate(cells) for x,hit in enumerate(row) if hit)
     svg=(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n} {n}" shape-rendering="crispEdges">'
-         f'<rect width="{n}" height="{n}" fill="#fff"/><path fill="#103d35" d="{path}"/></svg>\n')
+         f'<rect width="{n}" height="{n}" fill="#fff"/><path fill="#21201d" d="{path}"/></svg>\n')
     (HERE/name).write_text(svg,encoding='utf-8',newline='\n')
 
 
@@ -46,7 +46,7 @@ def build(channel):
               document.title='hicojuxy · AI 产品经理 · 跨境电商作品选集';
               document.querySelectorAll('.page:not(.feature)').forEach(node=>node.remove());
               document.querySelectorAll('.page').forEach((pg,i)=>{
-                pg.querySelector('header span').textContent='AI 产品经理　/　跨境电商作品选集　·　AI 辅助个人项目';
+                pg.querySelector('header span').textContent='跨境电商作品选集';
                 pg.querySelector('footer b').textContent='0'+(i+1)+' / 02';
               });
             }""")

@@ -34,6 +34,18 @@ def check(browser, root, width, live=False):
         return info.value.path().read_text(encoding='utf-8-sig')
 
     visit('index.html')
+    assert loc('h1').inner_text()=='AI 产品经理作品集'
+    assert loc('.entry').count()==5 and loc('.entry details[open]').count()==0
+    assert loc('nav a.pdf').is_visible()
+    assert loc('#labelproof .destinations a').first.is_visible()
+    assert loc('#labelproof .destinations a').last.get_attribute('href')=='labelproof/demo.mp4'
+    for project in ['labelproof','compare','patchlens','atuan','punpun']:
+        click(f'#{project} summary')
+        assert loc(f'#{project} .demo').is_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    click('#atuan summary')
+    assert loc('#atuan .demo').is_hidden()
+    click('#atuan summary')
     for key,phrase,tone in [('pack_count','1 件','冲突'),('capacity_ml','500 mL','冲突'),('color','橙色','相符')]:
         click('#specMode [data-value='+key+']')
         assert phrase in text('#specCompare') and text('#specResult')==tone
