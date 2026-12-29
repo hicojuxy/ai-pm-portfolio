@@ -35,6 +35,7 @@ def check(browser, root, width, live=False):
 
     visit('index.html')
     assert loc('h1').inner_text()=='AI 产品经理作品集'
+    assert loc('.intro').inner_text().strip() == 'AI 产品经理作品集'
     assert loc('.entry').count()==5 and loc('.entry details[open]').count()==0
     assert loc('nav a.pdf').is_visible()
     assert loc('#labelproof .destinations a').first.is_visible()

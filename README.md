@@ -2,8 +2,6 @@
 
 [**在线作品集**](https://hicojuxy.github.io/ai-pm-portfolio/)　 [六页 PDF](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf)　 [电商选集 PDF](https://hicojuxy.github.io/ai-pm-portfolio/ecommerce.pdf)　 [离线版](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip)　 [English](README.en.md)
 
-我是 hicojuxy，学电子信息，做过开发和数据运营。这里收录了我的五个个人项目。打开网页可以直接试用，仓库里有需求文档、代码和测试记录。
-
 ## 对版 LabelProof
 
 对照英文包装图，检查中英文商品标题里的容量、件数和颜色。测试时，OCR 曾把 1 件读成 4 件，碰巧和错误标题一致。我把原图和识别结果放在一起，方便运营人员复核、改正，再生成双语草稿。

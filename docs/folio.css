@@ -30,9 +30,8 @@ nav{gap:32px;font-size:15px}
 .pdf{padding:9px 16px;line-height:1.5;background:var(--ink);color:#fffefa;gap:4px;border-radius:7px;font-size:14px}
 .pdf svg{width:14px;height:14px;margin-left:5px}
 .pdf:hover,.button:hover:not(:disabled){background:#45433c;color:white}
-.intro{display:grid;align-items:center;grid-template-columns:1.35fr 1fr;gap:6%;padding:clamp(66px,7.1vw,100px) 0 clamp(66px,6.6vw,94px)}
+.intro{padding:clamp(46px,5vw,78px) 0 clamp(44px,4.6vw,68px)}
 h1{font:550 clamp(38px,4.25vw,58px)/1.32 var(--book);letter-spacing:-.042em}
-.intro p{color:var(--copy);font-size:clamp(17px,1.37vw,19px);line-height:1.82;max-width:26em}
 .entry,.aux,footer{border-top:1px solid var(--hair)}
 .entry{position:relative}
 .summary,.aux{display:grid;grid-template-columns:31% 1fr;column-gap:3%}
@@ -135,8 +134,7 @@ footer a:last-child{margin-left:auto}
 }
 @media(max-width:1000px){
   .wrap{width:90%}
-  .intro{grid-template-columns:1.1fr 1fr;gap:5%}
-  .intro p,.summary p,.about-copy p{font-size:16px}
+  .summary p,.about-copy p{font-size:16px}
   .summary{grid-template-columns:calc(29% + 34px) 1fr;padding-right:116px}
   .aux{grid-template-columns:26% 1fr}
 }
@@ -145,9 +143,8 @@ footer a:last-child{margin-left:auto}
   .bar{padding:20px 0}
   nav{gap:22px}
   nav a:first-child{display:none}
-  .intro,.summary,.aux,.detail,#patchlens .detail{display:block}
+  .summary,.aux,.detail,#patchlens .detail{display:block}
   .intro{padding:48px 0 46px}
-  .intro p{max-width:31em;margin-top:18px}
   .summary{padding:26px 0 25px}
   h2{font-size:25px}
   .summary h2{padding-right:100px}
@@ -172,9 +169,8 @@ footer a:last-child{margin-left:auto}
   nav{gap:18px;font-size:14px}
   nav a:nth-child(2){display:none}
   .pdf{font-size:13.5px;padding:8px 12px}
-  .intro{padding:38px 0 40px}
+  .intro{padding:32px 0 34px}
   h1{font-size:clamp(29px,8.85vw,42px)}
-  .intro p{font-size:16px;line-height:1.75;margin-top:16px}
   .summary p{font-size:16px}
   .summary h2{font-size:24px}
   .reading{grid-template-columns:1.25fr 1fr;gap:15px 10px}
@@ -199,7 +195,7 @@ footer a:last-child{margin-left:auto}
   .summary,.aux{padding:12px 0}
   h1{font-size:32px}
   h2{font-size:22px}
-  .summary p,.about-copy p,.intro p{font-size:14px}
+  .summary p,.about-copy p{font-size:14px}
   .summary{display:grid;grid-template-columns:29% 1fr;row-gap:6px}
   .entry,.aux,.intro{break-inside:avoid}
 }

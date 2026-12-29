@@ -2,8 +2,6 @@
 
 [Interactive portfolio in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/) · [Six-page PDF in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/portfolio.pdf) · [Offline ZIP](https://hicojuxy.github.io/ai-pm-portfolio/offline.zip) · [中文](README.md) · [Email](mailto:hicojuxy31@gmail.com)
 
-I build AI tools for people who need to check a source, approve a change, or tell whether a model is actually working. My background is in electronics and information technology. These five projects show how I turn a failure I can reproduce into a product decision.
-
 [Two-page e-commerce selection in Chinese](https://hicojuxy.github.io/ai-pm-portfolio/ecommerce.pdf) with links to both working prototypes and walkthroughs.
 
 ## 1 · LabelProof — When a title and the OCR result agree on the wrong count
