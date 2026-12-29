@@ -1,6 +1,11 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
+  if (location.protocol === 'file:') {
+    const pdf = document.querySelector('nav a.pdf');
+    pdf.removeAttribute('download');
+    pdf.querySelector('span').textContent = '打开';
+  }
   const {rows, summary, runs} = window.EVIDENCE;
   function wire(id, callback) {
     const options = [...$(id).querySelectorAll('button[data-value]')];

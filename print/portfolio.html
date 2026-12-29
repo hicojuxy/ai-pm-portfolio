@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="author" content="hicojuxy">
+<title>hicojuxy · AI 产品经理作品集</title><link rel="stylesheet" href="style.css">
+</head><body>
+
+<article class="page cover">
+<div class="content">
+  <header class="band"><div>
+    <div class="identity"><img src="../docs/assets/punpun.svg" alt=""> HICOJUXY &nbsp; / &nbsp; PUNPUNMAAU</div>
+    <h1>AI 产品经理作品集</h1>
+    <p>知识库问答　 /　 工作 Agent　 /　 本地推理</p>
+  </div><a class="qr" href="https://hicojuxy.github.io/ai-pm-portfolio/"><img src="qr.svg" alt="作品集二维码">扫码体验交互版</a></header>
+  <div class="quick"><a href="https://hicojuxy.github.io/ai-pm-portfolio/">打开交互作品集 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio">GitHub 项目库 ↗</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a></div>
+  <p class="bio"><strong>用户需要看到哪些证据，才能放心做下一步？</strong> 我从自己维护的游戏模组出发，做了版本问答工具，后来又把这个问题带进工作助手和本地推理客户端。</p>
+  <section class="project">
+    <div class="num">01</div><div>
+    <h2>PatchLens <small>检索评测与发布决策</small></h2>
+    <p>玩家追问「哪版修好了」时，删掉尾问能多找到 2 道题的正确引文，却也新增 6 次误返回。我用 32 道自建题逐条看变化，决定保留原版。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/review.html">操作评审台 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/patchlens.md">需求文档</a><a href="https://hicojuxy.github.io/patchlens/">在线问答</a></div></div>
+  </section>
+  <section class="project">
+    <div class="num">02</div><div>
+    <h2>阿团 Atuan <small>工作流、工具调用与人工确认</small></h2>
+    <p>把 Git 提交、文档和笔记整理成可核对的复盘。待办逐项勾选后才写入，已被手动修改的记录不会被旧提议覆盖。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/#atuan">体验选择性确认 ↗</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/examples/handover.html">模拟工单交班</a><a href="https://github.com/hicojuxy/atuan">本地版源码</a></div></div>
+  </section>
+  <section class="project">
+    <div class="num">03</div><div>
+    <h2>胖胖 AI <small>本地模型接入与首次使用体验</small></h2>
+    <p>用同一款 2B 模型比较五条推理路径。Vulkan 首次完整请求耗时 5.79 秒，预热后三次的中位数为 0.25 秒。我把首段正文的等待时间单独记录。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/#punpun">切换路径看计时 ↗</a><a href="https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0">桌面预览版</a><a href="https://hicojuxy.github.io/local-inference-lab/">选型实验</a></div></div>
+  </section>
+  <section class="strip">
+    <p><strong>背景与数据实践</strong>　电子信息背景。在东软教育科技集团参与环境巡检桌面端开发。在医脉通使用 Power Query 和数据透视表复盘公众号 2024 年的 281.8 万次阅读。</p>
+    <div class="resource"><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/research/discovery.md">竞品与用户研究方案</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/analytics">SQL 指标验算</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/pilot.html">试点成本测算</a><a href="https://github.com/hicojuxy/local-inference-lab/tree/main/training">LoRA 评测</a></div>
+  </section>
+</div>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>01 / 04</b></footer>
+</article>
+
+<article class="page p2"><div class="content">
+  <header class="head"><b><img class="cat" src="../docs/assets/punpun.svg" alt=""> hicojuxy</b><span>AI PRODUCT MANAGEMENT &nbsp; / &nbsp; 01</span></header>
+  <div class="title">
+    <div class="eyebrow"><i class="leaf"></i> PATCHLENS　/　检索评测</div>
+    <h2>多答对 2 题，该上线吗？</h2>
+    <p>同一份热修公告，两条改动对存档的要求正好相反。我让玩家能从命中句直接看到版本、完整段落和出处，避免只凭「能」或「不能」做决定。</p>
+  </div>
+  <div class="problem">
+    <div><b>地区总册悬停卡顿</b>已有存档可以受益。</div>
+    <div><b>南宋开局文化设置</b>需要新开战役。</div>
+  </div>
+  <h3>一个漏答，带来两种改法</h3>
+  <p>只搜「鼠标放在地区决议上死机了」能找到记录，加上「哪版修好了」反而查不到。我先固定通过条件，再用同一批 32 道定向题比较完整提问、删尾问、删尾问后核对修复句三种策略。</p>
+  <table class="numbers" style="margin-top:12px">
+    <thead><tr><th>策略</th><th>有依据题命中 ↑</th><th>缺证题误返回 ↓</th><th>普通题输出一致</th></tr></thead>
+    <tbody>
+      <tr><td>A　保留原问题</td><td>10 / 12</td><td>5 / 12</td><td>8 / 8</td></tr>
+      <tr><td>B　只搜故障描述</td><td>12 / 12</td><td class="neg">11 / 12</td><td>8 / 8</td></tr>
+      <tr><td>C　再核对修复句</td><td>12 / 12</td><td class="neg">9 / 12</td><td>8 / 8</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">有依据题要求首段正确且引文包含标注短语。缺证题应当不返回结果。12 道有依据题只涉及 6 段公告。实验比较检索和引文，不评估生成模型，也不能外推线上正确率。</p>
+  <div class="callout"><p><b>错例 N01</b>　问题说打开地区总册后音乐消失。B 和 C 都返回了修复悬停卡顿的原句。功能名称相同，故障却不同。即使附上真实出处，也会误导用户。</p></div>
+  <div class="result">
+    <h3>决定 · 两个候选方案都暂缓</h3>
+    <p>放行要求至少净增两道命中，同时不丢失原有命中、不新增误返回、普通题不变。C 虽然净增 4 次误返回，逐题检查却发现新增 5 次、修正 1 次。只看总数会漏掉一个新风险。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/review.html#N01">复查 N01 ↗</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/tree/main/experiments">原始输出与复现</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/examples/retrieval.html">另一组 54 题开发评测</a></div>
+  </div>
+  <h3>先查资料有没有，再查算法找没找到</h3>
+  <p>实验快照只覆盖 15 个正式版中的 14 个，缺 v1.2.0。我做了<a href="https://hicojuxy.github.io/ai-pm-portfolio/review.html#coverage">版本覆盖检查</a>，先核对公告和索引。下一版若只有相关记录，应明确提示尚未确认具体故障。</p>
+</div>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>02 / 04</b></footer>
+</article>
+
+<article class="page p3"><div class="content">
+  <header class="head"><b><img class="cat" src="../docs/assets/punpun.svg" alt=""> hicojuxy</b><span>AI PRODUCT MANAGEMENT &nbsp; / &nbsp; 02</span></header>
+  <div class="title"><div class="eyebrow"><i class="leaf"></i> ATUAN　/　工作 AGENT</div>
+    <h2>笔记写了两件事，我只想接一件。</h2>
+    <p>评审笔记里既有确定的任务，也有尚待讨论的想法。我选择把提取和写入拆开。助手先展示拟新增的事项、来源、项目和日期，由用户在同一张确认单里逐项选择。</p>
+  </div>
+  <div class="visual">
+    <figure><a class="detail" href="https://github.com/hicojuxy/atuan/blob/main/docs/proposal.png"><img src="../docs/assets/atuan.png" alt="阿团工作台的选择性确认"></a><figcaption>阿团演示界面局部 · 点击查看完整界面。</figcaption></figure>
+    <div class="steps">
+      <div><b><span>1</span> 明确任务范围</b><p>清晰命令由规则处理。自由问题可由本地模型提出工具计划，每轮最多选择五项已登记的工具。</p></div>
+      <div><b><span>2</span> 让建议可核对</b><p>展开 Git、文档和笔记来源。勾选「检查断网重试流程」，保留另一项继续讨论。</p></div>
+      <div><b><span>3</span> 再检查一次</b><p>提交前重新读取提议状态和记录版本。已过期的操作被拦下，批量修改使用事务。</p></div>
+    </div>
+  </div>
+  <h3>如何验收助手的写入权限</h3>
+  <table class="simple"><thead><tr><th>用户操作</th><th>预期结果</th></tr></thead><tbody>
+    <tr><td>两项只选一项</td><td>只新增勾选的那一项，不替用户决定另一项。</td></tr>
+    <tr><td>重复确认或取消</td><td>不重复创建任务，取消后清单保持原样。</td></tr>
+    <tr><td>先手动改记录，再点旧提议</td><td>原记录的新内容得以保留，旧操作不能覆盖它。</td></tr>
+    <tr><td>写第二项时失败</td><td>第一项一起回滚，避免出现半批成功。</td></tr>
+  </tbody></table>
+  <p class="fine">本地版 20 项核心自动化测试通过，模型调用使用模拟响应。作品集里的交互原型不读个人项目、不调用模型，也不改真实清单。</p>
+  <div class="result"><h3>扩展到交班 · 当时知道什么？</h3>
+    <p>模拟工单 W102 在 14:55 完成，回执到 15:18 才收到。按 15:00 已知的信息，它值得追问。到 16:00 就能确认已按时完成。先限定当时可见的证据，再生成待办建议。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/#atuan">操作确认原型 ↗</a><a href="https://hicojuxy.github.io/ai-pm-portfolio/examples/handover.html">切换交班时点</a><a href="https://github.com/hicojuxy/ai-pm-portfolio/blob/main/cases/atuan.md">Prompt 与验收</a><a href="https://github.com/hicojuxy/atuan/actions/runs/51623646437">测试记录</a></div>
+  </div>
+</div>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>03 / 04</b></footer>
+</article>
+
+<article class="page p4"><div class="content">
+  <header class="head"><b><img class="cat" src="../docs/assets/punpun.svg" alt=""> hicojuxy</b><span>AI PRODUCT MANAGEMENT &nbsp; / &nbsp; 03</span></header>
+  <div class="title"><div class="eyebrow"><i class="leaf"></i> PUNPUN AI　/　本地推理</div>
+    <h2>接口返回了，用户看到正文了吗？</h2>
+    <p>接入 Ollama 和 LM Studio 时，模型曾在 64 个 token 内只返回推理片段。用户窗口仍然空白。我调整了服务参数，并把收到可见正文作为成功的必要条件。</p>
+  </div>
+  <div class="timing">
+    <figure><a href="https://github.com/hicojuxy/punpun-ai"><img src="../docs/assets/punpun-ui.png" alt="本地模型接入及设备检测界面"></a><figcaption>桌面端可加载 GGUF 或连接已有服务。</figcaption></figure>
+    <div>
+      <h3>同一条 Vulkan 路径</h3>
+      <div class="rule"><div class="row"><span>首次完整请求</span><b>5.79 秒</b></div><div class="track"><i class="full"></i></div></div>
+      <div class="rule"><div class="row"><span>预热后中位数</span><b>0.25 秒</b></div><div class="track"><i style="width:4.32%"></i></div></div>
+      <p class="fine">首次等到首段正文就花了约 4.63 秒。只看预热后的速度，很难还原用户第一次打开窗口时的感受。</p>
+    </div>
+  </div>
+  <h3>五条推理路径，分开记录两种等待</h3>
+  <table class="numbers"><thead><tr><th>引擎与设备</th><th>首次完整请求</th><th>预热后首段正文</th><th>预热后完整请求</th></tr></thead>
+    <tbody id="timings"></tbody>
+  </table>
+  <p class="fine">同一份 Qwen3.5-2B Q4_K_M，Windows 11、i9-14900KS、RTX 5070 Ti 16 GB。输出上限 64 token。预热后三轮分别取中位数。缓存和服务模板可能不同，这组结果只描述当次设备和配置。</p>
+  <div class="result"><h3>下一步 · 首次使用流程怎么验收</h3>
+    <p>把服务连接、等待正文、完成和失败分别显示。只有推理片段时给出可操作的重试建议。按设备分层看首次获得正文的比例、首段时间和取消率，同时核对回答是否可用。</p>
+    <div class="resource"><a href="https://hicojuxy.github.io/ai-pm-portfolio/#punpun">切换实测数据 ↗</a><a href="https://github.com/hicojuxy/punpun-ai/releases/tag/v0.1.0">四种桌面构建</a><a href="https://github.com/hicojuxy/punpun-ai/blob/main/docs/measurements.md">实验记录</a><a href="https://hicojuxy.github.io/local-inference-lab/">模型选型</a></div>
+  </div>
+</div>
+<footer><a href="https://hicojuxy.github.io/ai-pm-portfolio/">hicojuxy.github.io/ai-pm-portfolio/</a><a href="mailto:hicojuxy31@gmail.com">hicojuxy31@gmail.com</a><b>04 / 04</b></footer>
+</article>
+<script src="../docs/evidence.js"></script><script>
+for(const r of window.EVIDENCE.runs){
+  const tr=document.createElement('tr');
+  for(const v of [r.name,r.seconds[0].toFixed(4)+' 秒',r.first_ms[1].toFixed(1)+' 毫秒',r.seconds[1].toFixed(4)+' 秒']){
+    const td=document.createElement('td');td.textContent=v;tr.append(td);
+  }
+  document.querySelector('#timings').append(tr);
+}
+</script>
+</body></html>

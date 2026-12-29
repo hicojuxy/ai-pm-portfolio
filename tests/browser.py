@@ -34,6 +34,14 @@ def check(browser, root, width, live=False):
         return info.value.path().read_text(encoding='utf-8-sig')
 
     visit('index.html')
+    if root.startswith('file:'):
+        assert loc('nav a.pdf').evaluate('e=>e.href')==urljoin(root,'portfolio.pdf')
+        assert not loc('nav a.pdf').evaluate("e=>e.hasAttribute('download')")
+    else:
+        with page.expect_download() as pdf:
+            click('nav a.pdf')
+        assert pdf.value.suggested_filename=='hicojuxy-AI产品经理作品集.pdf'
+        assert pdf.value.path().read_bytes()==(DOCS/'portfolio.pdf').read_bytes()
     assert '误返回' in text('#verdict')
     click('#answerMode [data-value=A]')
     assert '正确拒答' in text('#verdict')
